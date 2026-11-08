@@ -1,0 +1,128 @@
+{
+ "page1_urdu": {
+  "score": {
+   "rows_expected": 7,
+   "rows_returned": 7,
+   "amount_accuracy": 0.57,
+   "type_accuracy": 1.0,
+   "name_accuracy": 1.0
+  },
+  "rows": [
+   {
+    "date": "2 November 2026",
+    "customer": "احمد علی",
+    "item": "چینی 5 کلو",
+    "amount": 850,
+    "type": "udhaar",
+    "confidence": "high"
+   },
+   {
+    "date": "2 November 2026",
+    "customer": "فاطمہ بی بی",
+    "item": "آٹا 10 کلو",
+    "amount": 1300,
+    "type": "udhaar",
+    "confidence": "high"
+   },
+   {
+    "date": "3 November 2026",
+    "customer": "احمد علی",
+    "item": "واپس",
+    "amount": 500,
+    "type": "jama",
+    "confidence": "high"
+   },
+   {
+    "date": "4 November 2026",
+    "customer": "ثنا",
+    "item": "گھی 1 ڈبہ",
+    "amount": 680,
+    "type": "udhaar",
+    "confidence": "high"
+   },
+   {
+    "date": "5 November 2026",
+    "customer": "بلال",
+    "item": "دودھ کے دن",
+    "amount": 1200,
+    "type": "udhaar",
+    "confidence": "high"
+   },
+   {
+    "date": "6 November 2026",
+    "customer": "فاطمہ بی بی",
+    "item": "واپس",
+    "amount": 1300,
+    "type": "jama",
+    "confidence": "high"
+   },
+   {
+    "date": "7 November 2026",
+    "customer": "ثنا",
+    "item": "چاول 2 کلو",
+    "amount": 520,
+    "type": "udhaar",
+    "confidence": "high"
+   }
+  ]
+ },
+ "page3_english": {
+  "score": {
+   "rows_expected": 6,
+   "rows_returned": 6,
+   "amount_accuracy": 1.0,
+   "type_accuracy": 1.0,
+   "name_accuracy": 1.0
+  },
+  "rows": [
+   {
+    "date": "01/09",
+    "customer": "Hamza",
+    "item": "rice 5kg",
+    "amount": 1450,
+    "type": "udhaar",
+    "confidence": "high"
+   },
+   {
+    "date": "03/09",
+    "customer": "Ayesha",
+    "item": "oil 3L",
+    "amount": 1890,
+    "type": "udhaar",
+    "confidence": "high"
+   },
+   {
+    "date": "06/09",
+    "customer": "Hamza",
+    "item": "paid",
+    "amount": 1000,
+    "type": "jama",
+    "confidence": "high"
+   },
+   {
+    "date": "09/09",
+    "customer": "Imran",
+    "item": "biscuits, tea",
+    "amount": 560,
+    "type": "udhaar",
+    "confidence": "high"
+   },
+   {
+    "date": "14/09",
+    "customer": "Ayesha",
+    "item": "paid",
+    "amount": 1890,
+    "type": "jama",
+    "confidence": "high"
+   },
+   {
+    "date": "21/09",
+    "customer": "Imran",
+    "item": "dozen",
+    "amount": 720,
+    "type": "udhaar",
+    "confidence": "high"
+   }
+  ]
+ }
+}

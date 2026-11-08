@@ -1,0 +1,201 @@
+{
+ "page1_urdu": {
+  "language": "ur",
+  "rows": [
+   {
+    "date": "۲ نومبر",
+    "customer": "احمد علی",
+    "item": "چینی ۵ کلو",
+    "amount": "۸۵۰",
+    "type": "ادھار"
+   },
+   {
+    "date": "۲ نومبر",
+    "customer": "فاطمہ بی بی",
+    "item": "آٹا ۱۰ کلو",
+    "amount": "۱۲۰۰",
+    "type": "ادھار"
+   },
+   {
+    "date": "۳ نومبر",
+    "customer": "احمد علی",
+    "item": "واپس",
+    "amount": "۵۰۰",
+    "type": "جمع"
+   },
+   {
+    "date": "۴ نومبر",
+    "customer": "ثنا",
+    "item": "گھی ۱ ڈبہ",
+    "amount": "۶۸۰",
+    "type": "ادھار"
+   },
+   {
+    "date": "۵ نومبر",
+    "customer": "بلال",
+    "item": "دودھ ۷ دن",
+    "amount": "۱۴۰۰",
+    "type": "ادھار"
+   },
+   {
+    "date": "۶ نومبر",
+    "customer": "فاطمہ بی بی",
+    "item": "واپس",
+    "amount": "۱۲۰۰",
+    "type": "جمع"
+   },
+   {
+    "date": "۷ نومبر",
+    "customer": "ثنا",
+    "item": "چاول ۲ کلو",
+    "amount": "۵۲۰",
+    "type": "ادھار"
+   }
+  ],
+  "notes": ""
+ },
+ "page2_roman_urdu": {
+  "language": "ur-Latn",
+  "rows": [
+   {
+    "date": "12/10",
+    "customer": "Usman bhai",
+    "item": "doodh + dahi",
+    "amount": "430",
+    "type": "udhaar"
+   },
+   {
+    "date": "13/10",
+    "customer": "Rashid",
+    "item": "sabun 3, surf",
+    "amount": "610",
+    "type": "udhaar"
+   },
+   {
+    "date": "15/10",
+    "customer": "Usman bhai",
+    "item": "wapis diye",
+    "amount": "400",
+    "type": "jama"
+   },
+   {
+    "date": "18/10",
+    "customer": "Nazia baji",
+    "item": "atta 20kg",
+    "amount": "2350",
+    "type": "udhaar"
+   },
+   {
+    "date": "20/10",
+    "customer": "Rashid",
+    "item": "wapis",
+    "amount": "300",
+    "type": "jama"
+   },
+   {
+    "date": "25/10",
+    "customer": "Kamran",
+    "item": "cigarette + chai patti",
+    "amount": "890",
+    "type": "udhaar"
+   },
+   {
+    "date": "28/10",
+    "customer": "Nazia baji",
+    "item": "wapis",
+    "amount": "1000",
+    "type": "jama"
+   }
+  ],
+  "notes": ""
+ },
+ "page3_english": {
+  "language": "en",
+  "rows": [
+   {
+    "date": "01/09",
+    "customer": "Hamza",
+    "item": "rice 5kg",
+    "amount": "1450",
+    "type": "credit"
+   },
+   {
+    "date": "03/09",
+    "customer": "Ayesha",
+    "item": "oil 3L",
+    "amount": "1890",
+    "type": "credit"
+   },
+   {
+    "date": "06/09",
+    "customer": "Hamza",
+    "item": "paid",
+    "amount": "1000",
+    "type": "paid"
+   },
+   {
+    "date": "09/09",
+    "customer": "Imran",
+    "item": "biscuits, tea",
+    "amount": "560",
+    "type": "credit"
+   },
+   {
+    "date": "14/09",
+    "customer": "Ayesha",
+    "item": "paid",
+    "amount": "1890",
+    "type": "paid"
+   },
+   {
+    "date": "21/09",
+    "customer": "Imran",
+    "item": "eggs 2 dozen",
+    "amount": "720",
+    "type": "credit"
+   }
+  ],
+  "notes": ""
+ },
+ "page4_messy_mixed": {
+  "language": "mixed",
+  "rows": [
+   {
+    "date": "8/11",
+    "customer": "Bilal",
+    "item": "doodh",
+    "amount": "200",
+    "type": "udhaar"
+   },
+   {
+    "date": "8/11",
+    "customer": "Sana",
+    "item": "sugar 2kg",
+    "amount": "340",
+    "type": "udhaar"
+   },
+   {
+    "date": "9/11",
+    "customer": "Ahmad Ali",
+    "item": "wapis",
+    "amount": "350",
+    "type": "jama"
+   },
+   {
+    "date": "10/11",
+    "customer": "Bilal",
+    "item": "bread + anday",
+    "amount": "320",
+    "type": "udhaar"
+   },
+   {
+    "date": "11/11",
+    "customer": "Zubair",
+    "item": "??",
+    "amount": "460",
+    "type": "udhaar"
+   }
+  ],
+  "notes": "Row 4 amount corrected from 300 to 320 (strike-through); row 5 item unreadable ('??') - expect Unclear."
+ }
+}

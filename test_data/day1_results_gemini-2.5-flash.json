@@ -1,0 +1,246 @@
+{
+ "page1_urdu": {
+  "score": {
+   "rows_expected": 7,
+   "rows_returned": 7,
+   "amount_accuracy": 0.57,
+   "type_accuracy": 1.0,
+   "name_accuracy": 1.0
+  },
+  "rows": [
+   {
+    "date": "2 November 2026",
+    "customer": "احمد علی",
+    "item": "چینی 5 کلو",
+    "amount": 850,
+    "type": "udhaar",
+    "confidence": "high"
+   },
+   {
+    "date": "2 November 2026",
+    "customer": "فاطمہ بی بی",
+    "item": "آٹا 10 کلو",
+    "amount": 1300,
+    "type": "udhaar",
+    "confidence": "high"
+   },
+   {
+    "date": "3 November 2026",
+    "customer": "احمد علی",
+    "item": "واپس",
+    "amount": 500,
+    "type": "jama",
+    "confidence": "high"
+   },
+   {
+    "date": "4 November 2026",
+    "customer": "ثنا",
+    "item": "گھی 1 ڈبہ",
+    "amount": 680,
+    "type": "udhaar",
+    "confidence": "high"
+   },
+   {
+    "date": "5 November 2026",
+    "customer": "بلال",
+    "item": "دودھ کے دن",
+    "amount": 1200,
+    "type": "udhaar",
+    "confidence": "high"
+   },
+   {
+    "date": "6 November 2026",
+    "customer": "فاطمہ بی بی",
+    "item": "واپس",
+    "amount": 1300,
+    "type": "jama",
+    "confidence": "high"
+   },
+   {
+    "date": "7 November 2026",
+    "customer": "ثنا",
+    "item": "چاول 2 کلو",
+    "amount": 520,
+    "type": "udhaar",
+    "confidence": "high"
+   }
+  ]
+ },
+ "page2_roman_urdu": {
+  "score": {
+   "rows_expected": 7,
+   "rows_returned": 7,
+   "amount_accuracy": 1.0,
+   "type_accuracy": 1.0,
+   "name_accuracy": 1.0
+  },
+  "rows": [
+   {
+    "date": "12/10",
+    "customer": "Usman bhai",
+    "item": "doodh + dahi sabun 3, surf",
+    "amount": 430,
+    "type": "udhaar",
+    "confidence": "high"
+   },
+   {
+    "date": "13/10",
+    "customer": "Rashid",
+    "item": "surf",
+    "amount": 610,
+    "type": "udhaar",
+    "confidence": "high"
+   },
+   {
+    "date": "15/10",
+    "customer": "Usman bhai",
+    "item": "wapis diye",
+    "amount": 400,
+    "type": "jama",
+    "confidence": "high"
+   },
+   {
+    "date": "18/10",
+    "customer": "Nazia baji",
+    "item": "atta 20kg",
+    "amount": 2350,
+    "type": "udhaar",
+    "confidence": "high"
+   },
+   {
+    "date": "20/10",
+    "customer": "Rashid",
+    "item": "wapis cigarette + chai patti",
+    "amount": 300,
+    "type": "jama",
+    "confidence": "high"
+   },
+   {
+    "date": "25/10",
+    "customer": "Kamran",
+    "item": null,
+    "amount": 890,
+    "type": "udhaar",
+    "confidence": "high"
+   },
+   {
+    "date": "28/10",
+    "customer": "Nazia baji",
+    "item": "wapis",
+    "amount": 1000,
+    "type": "jama",
+    "confidence": "high"
+   }
+  ]
+ },
+ "page3_english": {
+  "score": {
+   "rows_expected": 6,
+   "rows_returned": 6,
+   "amount_accuracy": 1.0,
+   "type_accuracy": 1.0,
+   "name_accuracy": 1.0
+  },
+  "rows": [
+   {
+    "date": "01/09",
+    "customer": "Hamza",
+    "item": "rice 5kg",
+    "amount": 1450,
+    "type": "udhaar",
+    "confidence": "high"
+   },
+   {
+    "date": "03/09",
+    "customer": "Ayesha",
+    "item": "oil 3L",
+    "amount": 1890,
+    "type": "udhaar",
+    "confidence": "high"
+   },
+   {
+    "date": "06/09",
+    "customer": "Hamza",
+    "item": "paid",
+    "amount": 1000,
+    "type": "jama",
+    "confidence": "high"
+   },
+   {
+    "date": "09/09",
+    "customer": "Imran",
+    "item": "biscuits, tea",
+    "amount": 560,
+    "type": "udhaar",
+    "confidence": "high"
+   },
+   {
+    "date": "14/09",
+    "customer": "Ayesha",
+    "item": "eggs 2",
+    "amount": 1890,
+    "type": "jama",
+    "confidence": "high"
+   },
+   {
+    "date": "21/09",
+    "customer": "Imran",
+    "item": "dozen",
+    "amount": 720,
+    "type": "udhaar",
+    "confidence": "high"
+   }
+  ]
+ },
+ "page4_messy_mixed": {
+  "score": {
+   "rows_expected": 5,
+   "rows_returned": 5,
+   "amount_accuracy": 1.0,
+   "type_accuracy": 1.0,
+   "name_accuracy": 1.0
+  },
+  "rows": [
+   {
+    "date": "8/11",
+    "customer": "Bilal",
+    "item": "doodh",
+    "amount": 200,
+    "type": "udhaar",
+    "confidence": "high"
+   },
+   {
+    "date": "8/11",
+    "customer": "Sana",
+    "item": "sugar 2kg",
+    "amount": 340,
+    "type": "udhaar",
+    "confidence": "high"
+   },
+   {
+    "date": "9/11",
+    "customer": "Ahmad Ali",
+    "item": "wapis bread + anday",
+    "amount": 350,
+    "type": "jama",
+    "confidence": "high"
+   },
+   {
+    "date": "10/11",
+    "customer": "Bilal",
+    "item": "bread + anday",
+    "amount": 320,
+    "type": "udhaar",
+    "confidence": "high"
+   },
+   {
+    "date": "11/11",
+    "customer": "Zubair",
+    "item": null,
+    "amount": 460,
+    "type": "udhaar",
+    "confidence": "medium"
+   }
+  ]
+ }
+}
