@@ -83,7 +83,7 @@ Implement the Ghost Khata ledger-core backend in Python/FastAPI, progressing fro
     - _Satisfies: Req 7, Req 8, Req 9_
     - _Proved by: test_balances.py, test_summary.py, test_audit.py — response shapes_
 
-- [ ] 4. Service layer
+- [x] 4. Service layer
   - [x] 4.1 Create `app/services/audit_writer.py` — `write_audit` helper
     - Implement `write_audit(session, action_type, record_id, record_type, actor, before, after)` exactly as shown in the design
     - Serialise `before`/`after` dicts to JSON strings; caller commits the transaction
@@ -107,7 +107,7 @@ Implement the Ghost Khata ledger-core backend in Python/FastAPI, progressing fro
     - _Satisfies: Req 7.3–7.6_
     - _Proved by: test_balances.py — FIFO edge case section_
 
-  - [~] 4.4 [PBT] PBT-12c — Balance equals sum(udhaar) minus sum(jama)
+  - [x] 4.4 [PBT] PBT-12c — Balance equals sum(udhaar) minus sum(jama)
     - Generate list of confirmed entries (mixed udhaar/jama); call `GET /balances/{customer_id}`
     - Assert `balance_paisa == sum(udhaar) - sum(jama)` using integer arithmetic
     - _Satisfies: Req 7.1, 12.3_
@@ -125,13 +125,13 @@ Implement the Ghost Khata ledger-core backend in Python/FastAPI, progressing fro
     - _Satisfies: Req 7.3, 7.9_
     - _Proved by: PBT-7b_
 
-  - [~] 4.7 [PBT] PBT-7c — Advance state implies days_overdue is zero
+  - [x] 4.7 [PBT] PBT-7c — Advance state implies days_overdue is zero
     - Generate entries where sum(jama) > sum(udhaar); call `GET /balances/{customer_id}`
     - Assert `is_advance == True`, `balance_paisa < 0`, `days_overdue == 0`
     - _Satisfies: Req 7.6, 7.10_
     - _Proved by: PBT-7c_
 
-- [ ] 5. Customer and alias routes
+- [x] 5. Customer and alias routes
   - [x] 5.1 Implement `app/routers/customers.py` — customer CRUD endpoints
     - `POST /customers` → 201 `CustomerRead`, write `customer.create` audit; validate name is non-empty/non-whitespace → 422
     - `GET /customers` → 200 `list[CustomerRead]` (exclude deleted)
@@ -177,7 +177,7 @@ Implement the Ghost Khata ledger-core backend in Python/FastAPI, progressing fro
     - _Satisfies: Req 2.3, Req 2.4_
     - _Proved by: test_customers.py merge section_
 
-  - [-] 5.6 Write unit tests for merge (test_customers.py)
+  - [x] 5.6 Write unit tests for merge (test_customers.py)
     - Merge two customers: all entries reassigned to target, source soft-deleted
     - Aliases from source reassigned to target
     - Audit records created for each reassigned entry and alias with actor "system"
@@ -187,7 +187,7 @@ Implement the Ghost Khata ledger-core backend in Python/FastAPI, progressing fro
     - _Satisfies: Req 2.3, Req 2.4_
     - _Proved by: test_customers.py_
 
-  - [~] 5.7 [PBT] PBT-12b — No duplicate confirmed photo-sourced entries
+  - [x] 5.7 [PBT] PBT-12b — No duplicate confirmed photo-sourced entries
     - Generate arbitrary `(customer_id, amount_paisa, entry_type, entry_date, photo_source)` tuples
     - Confirm first entry; attempt to confirm second identical entry; assert HTTP 409 `DUPLICATE_ENTRY`
     - _Satisfies: Req 5.1, 5.2_
@@ -196,8 +196,8 @@ Implement the Ghost Khata ledger-core backend in Python/FastAPI, progressing fro
 - [x] 6. Checkpoint — customer routes
   - Ensure all customer, alias, and merge tests pass. Ask the user if questions arise.
 
-- [ ] 7. Entry routes
-  - [~] 7.1 Implement `app/routers/entries.py` — entry creation and listing
+- [x] 7. Entry routes
+  - [x] 7.1 Implement `app/routers/entries.py` — entry creation and listing
     - `POST /entries` → 201 `EntryRead`; photo-sourced always `"proposed"` regardless of caller-supplied status; manual with `initial_status="confirmed"` → `"confirmed"` + `entry.create_confirmed` audit; default manual → `"proposed"` + `entry.create` audit
     - `GET /entries` → 200 `list[EntryRead]` filterable by `customer_id`, `status`; exclude deleted
     - `GET /entries/{id}` → 200 or 404 `ENTRY_NOT_FOUND`
@@ -205,24 +205,24 @@ Implement the Ghost Khata ledger-core backend in Python/FastAPI, progressing fro
     - _Satisfies: Req 3.1–3.8, Req 4.6_
     - _Proved by: test_entries.py creation and listing section_
 
-  - [~] 7.2 Write unit tests for entry creation (test_entries.py)
+  - [x] 7.2 Write unit tests for entry creation (test_entries.py)
     - Photo-sourced entry → always proposed regardless of status field
     - Manual entry, no initial_status → proposed
     - Manual entry, initial_status=confirmed → confirmed, audit record action_type `entry.create_confirmed`
-    - Photo-sourced with status=confirmed in payload → 422 `INVALID_SOURCE_STATUS`
+    - Photo-sourced with initial_status=confirmed in payload → 201, created as proposed (silently overridden, Req 3.2)
     - Missing confidence fields for photo-sourced → 422
     - amount_paisa=0 → 422, negative → 422, float (e.g. 100.5) → 422
     - Reference soft-deleted customer → 404
     - _Satisfies: Req 3, Req 11_
     - _Proved by: test_entries.py_
 
-  - [~] 7.3 Implement entry edit and soft-delete endpoints
+  - [x] 7.3 Implement entry edit and soft-delete endpoints
     - `PATCH /entries/{id}` → 200 `EntryRead`; update allowed fields (amount_paisa, entry_type, entry_date, notes); write `entry.update` audit with before/after snapshots; 422 if amount_paisa ≤ 0; 404 if not found
     - `DELETE /entries/{id}` → 204; soft-delete; write `entry.delete` audit; 404 if not found
     - _Satisfies: Req 6.1–6.6_
     - _Proved by: test_entries.py edit/delete section_
 
-  - [~] 7.4 Write unit tests for entry edit and soft-delete (test_entries.py)
+  - [x] 7.4 Write unit tests for entry edit and soft-delete (test_entries.py)
     - Edit each permitted field; audit record captures before/after
     - Edit amount_paisa to 0 → 422, entry unchanged
     - Edit amount_paisa to negative → 422
@@ -232,13 +232,13 @@ Implement the Ghost Khata ledger-core backend in Python/FastAPI, progressing fro
     - _Satisfies: Req 6_
     - _Proved by: test_entries.py_
 
-  - [~] 7.5 Implement confirm and unconfirm endpoints
+  - [x] 7.5 Implement confirm and unconfirm endpoints
     - `POST /entries/{id}/confirm` → 200 `EntryRead`; transition proposed → confirmed; run duplicate check only for photo-sourced (`source.startswith("page:")`); write `entry.confirm` audit; 409 `ALREADY_CONFIRMED` if already confirmed; 409 `DUPLICATE_ENTRY` if photo-sourced duplicate; 404 if not found
     - `POST /entries/{id}/unconfirm` → 200 `EntryRead`; photo-sourced confirmed → proposed; write `entry.unconfirm` audit; 409 `MANUAL_UNCONFIRM` if manual; 409 `ALREADY_PROPOSED` if already proposed; 404 if not found
     - _Satisfies: Req 4.1–4.5, Req 5.1–5.3, Req 13.1–13.5_
     - _Proved by: test_entries.py confirm/unconfirm section_
 
-  - [~] 7.6 Write unit tests for confirm and unconfirm (test_entries.py)
+  - [x] 7.6 Write unit tests for confirm and unconfirm (test_entries.py)
     - Confirm proposed → confirmed, audit record created
     - Confirm already-confirmed → 409 `ALREADY_CONFIRMED`
     - Confirm photo-sourced duplicate → 409 `DUPLICATE_ENTRY`
@@ -251,29 +251,29 @@ Implement the Ghost Khata ledger-core backend in Python/FastAPI, progressing fro
     - _Satisfies: Req 4, Req 5, Req 13_
     - _Proved by: test_entries.py_
 
-  - [~] 7.7 [PBT] PBT-12g — Confirm-then-unconfirm restores every balance
+  - [x] 7.7 [PBT] PBT-12g — Confirm-then-unconfirm restores every balance
     - Record balance before confirmation; confirm a photo-sourced entry; unconfirm it; re-fetch balance
     - Assert balance after unconfirm equals balance before confirm
     - _Satisfies: Req 13.1, 13.4, 12.7_
     - _Proved by: PBT-12g_
 
-  - [~] 7.8 [PBT] PBT-12f — Soft-delete is balance-neutral
+  - [x] 7.8 [PBT] PBT-12f — Soft-delete is balance-neutral
     - Create and confirm arbitrary entries; record balance; soft-delete one confirmed entry; re-fetch balance
     - Assert new balance equals balance computed without the deleted entry
     - _Satisfies: Req 6.4, 6.5, 12.6_
     - _Proved by: PBT-12f_
 
-  - [~] 7.9 [PBT] PBT-11a — amount_paisa serialisation round-trip preserves integer
+  - [x] 7.9 [PBT] PBT-11a — amount_paisa serialisation round-trip preserves integer
     - Generate arbitrary positive integer `amount_paisa`; create and confirm entry; fetch via `GET /entries/{id}`
     - Assert `response["amount_paisa"]` is a JSON integer with exactly the same value; no float, no truncation
     - _Satisfies: Req 11.1, 11.2, 11.4_
     - _Proved by: PBT-11a_
 
-- [~] 8. Checkpoint — entry routes
+- [x] 8. Checkpoint — entry routes
   - Ensure all entry creation, edit, delete, confirm, and unconfirm tests pass. Ask the user if questions arise.
 
-- [ ] 9. Balance, summary, and audit routes
-  - [~] 9.1 Implement `app/routers/balances.py` — balance endpoints
+- [x] 9. Balance, summary, and audit routes
+  - [x] 9.1 Implement `app/routers/balances.py` — balance endpoints
     - `GET /balances` → 200 `list[BalanceRecord]` for all non-deleted customers, sorted by `days_overdue DESC`
     - `GET /balances/{customer_id}` → 200 `BalanceRecord`; 404 `CUSTOMER_NOT_FOUND` if not found
     - Both endpoints call `compute_balance_and_overdue` from `services/balance.py`
@@ -281,7 +281,7 @@ Implement the Ghost Khata ledger-core backend in Python/FastAPI, progressing fro
     - _Satisfies: Req 7.1–7.7_
     - _Proved by: test_balances.py_
 
-  - [~] 9.2 Write unit tests for balance endpoints (test_balances.py)
+  - [x] 9.2 Write unit tests for balance endpoints (test_balances.py)
     - Proposed entries excluded; only confirmed entries count toward balance
     - Advance customer (jama > udhaar): balance negative, days_overdue=0, is_advance=True
     - Days_overdue computed from oldest UNPAID udhaar (not any udhaar)
@@ -291,7 +291,7 @@ Implement the Ghost Khata ledger-core backend in Python/FastAPI, progressing fro
     - _Satisfies: Req 4.2, Req 7_
     - _Proved by: test_balances.py_
 
-  - [~] 9.3 Implement `app/routers/summary.py` — monthly summary endpoint
+  - [x] 9.3 Implement `app/routers/summary.py` — monthly summary endpoint
     - `GET /summary?year=&month=&customer_id=` → 200 `MonthlySummary`
     - Compute all four integer fields from confirmed entries only; use `func.sum` (integer columns, no floats)
     - 422 `INVALID_MONTH_FORMAT` if year/month missing or non-integer; 404 if `customer_id` specified but not found
@@ -300,7 +300,7 @@ Implement the Ghost Khata ledger-core backend in Python/FastAPI, progressing fro
     - _Satisfies: Req 8.1–8.6_
     - _Proved by: test_summary.py_
 
-  - [~] 9.4 Write unit tests for monthly summary (test_summary.py)
+  - [x] 9.4 Write unit tests for monthly summary (test_summary.py)
     - Four fields correct for a month with known entries
     - Month with no confirmed entries → all zeros
     - `total_outstanding_paisa` includes all confirmed entries on or before month end (not just current month)
@@ -310,13 +310,13 @@ Implement the Ghost Khata ledger-core backend in Python/FastAPI, progressing fro
     - _Satisfies: Req 8_
     - _Proved by: test_summary.py_
 
-  - [~] 9.5 [PBT] PBT-12d — Monthly net_change equals udhaar_total minus jama_total
+  - [x] 9.5 [PBT] PBT-12d — Monthly net_change equals udhaar_total minus jama_total
     - Generate confirmed entries across a single calendar month; call `GET /summary`
     - Assert `net_change_paisa == udhaar_total_paisa - jama_total_paisa` using integer arithmetic
     - _Satisfies: Req 8.1, 8.2, 12.4_
     - _Proved by: PBT-12d_
 
-  - [~] 9.6 Implement `app/routers/audit.py` — read-only audit trail endpoints
+  - [x] 9.6 Implement `app/routers/audit.py` — read-only audit trail endpoints
     - `GET /entries/{id}/audit` → 200 `list[AuditRecordRead]`; 404 if entry not found
     - `GET /customers/{id}/audit` → 200 `list[AuditRecordRead]`; 404 if customer not found
     - No write endpoints exposed for audit records
@@ -324,7 +324,7 @@ Implement the Ghost Khata ledger-core backend in Python/FastAPI, progressing fro
     - _Satisfies: Req 9.3, Req 9.6_
     - _Proved by: test_audit.py_
 
-  - [~] 9.7 Write unit tests for audit trail (test_audit.py)
+  - [x] 9.7 Write unit tests for audit trail (test_audit.py)
     - Audit record created for every action type in the action type table
     - `snapshot_before` and `snapshot_after` contain all changed fields with correct values
     - No HTTP `PUT`/`PATCH`/`DELETE` routes exist for `/audit_records` — verify 405/404
@@ -334,24 +334,24 @@ Implement the Ghost Khata ledger-core backend in Python/FastAPI, progressing fro
     - _Satisfies: Req 9, Req 10_
     - _Proved by: test_audit.py_
 
-  - [~] 9.8 [PBT] PBT-12e — Audit snapshot completeness
+  - [x] 9.8 [PBT] PBT-12e — Audit snapshot completeness
     - For each mutating action type (create, confirm, unconfirm, edit, delete, merge), generate arbitrary field values and perform the action
     - Assert that every field that changed appears in `snapshot_before` and/or `snapshot_after`
     - _Satisfies: Req 9.1, 9.2, 12.5_
     - _Proved by: PBT-12e_
 
-- [~] 10. Checkpoint — balance, summary, and audit routes
+- [x] 10. Checkpoint — balance, summary, and audit routes
   - Ensure all balance, summary, and audit tests pass. Ask the user if questions arise.
 
-- [ ] 11. Integer money invariant validation
-  - [~] 11.1 Audit all API response serialisation for integer money
+- [x] 11. Integer money invariant validation
+  - [x] 11.1 Audit all API response serialisation for integer money
     - Verify that every endpoint that returns `amount_paisa` (entries, balances, summary) serialises it as a JSON integer, not a float
     - Add a regression test that hits each endpoint type and asserts `isinstance(response_json["amount_paisa"], int)` (not float)
     - _Satisfies: Req 11.1–11.3_
     - _Proved by: test_entries.py — integer money section_
 
-- [ ] 12. [OPTIONAL/LATER] Alembic migrations
-  - [~] 12.1 Initialise Alembic and create initial migration
+- [x] 12. [OPTIONAL/LATER] Alembic migrations
+  - [x] 12.1 Initialise Alembic and create initial migration
     - Note: The app uses Base.metadata.create_all for development and testing. Set up Alembic only when preparing for production deployment.
     - Run `alembic init alembic` in `backend/`; configure `env.py` to import `Base` and use `DATABASE_URL`
     - Generate initial migration with `alembic revision --autogenerate -m "initial schema"`
@@ -359,20 +359,20 @@ Implement the Ghost Khata ledger-core backend in Python/FastAPI, progressing fro
     - _Satisfies: Req 1–13 (persistence layer)_
     - _Proved by: migration applies cleanly against a fresh SQLite file_
 
-- [ ] 13. Property-based tests (test_properties.py)
-  - [~] 13.1 [PBT] PBT-12a — Customer create-retrieve round-trip
+- [x] 13. Property-based tests (test_properties.py)
+  - [x] 13.1 [PBT] PBT-12a — Customer create-retrieve round-trip
     - Use `st.text(min_size=1, max_size=200)` for name (covers Urdu, Roman Urdu, English)
     - Property: `POST /customers` then `GET /customers/{id}` returns same name
     - _Satisfies: Req 1.1, 1.2, 1.3_
     - _Proved by: PBT-12a_
 
-  - [~] 13.2 [PBT] Run full property-based test suite with max_examples=500
+  - [x] 13.2 [PBT] Run full property-based test suite with max_examples=500
     - Update `pyproject.toml` `[tool.hypothesis]` to set `max_examples = 500`
     - Run `pytest tests/test_properties.py --tb=short -q` and confirm all PBTs pass with 500 examples
     - _Satisfies: Req 12_
     - _Proved by: All PBT tests (PBT-7a/7b/7c, PBT-11a, PBT-12a through PBT-12g)_
 
-- [~] 14. Final checkpoint — full suite
+- [x] 14. Final checkpoint — full suite
   - Run `pytest --tb=short -q` and ensure all tests (unit + property) pass. Ask the user if any questions arise.
 
 ## Notes

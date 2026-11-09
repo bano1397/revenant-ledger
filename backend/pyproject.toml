@@ -8,5 +8,7 @@ requires-python = ">=3.12"
 testpaths = ["tests"]
 addopts = "--tb=short -q"
 
+# NOTE: Hypothesis does not read this table. It documents the value; the effective
+# setting is the "ghost-khata" profile registered in tests/conftest.py.
 [tool.hypothesis]
-max_examples = 200
+max_examples = 500

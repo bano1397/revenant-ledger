@@ -21,7 +21,7 @@ _entry_st = st.tuples(
 )
 
 
-@settings(max_examples=200, deadline=None)
+@settings(deadline=None)
 @given(entries=st.lists(_entry_st, max_size=30))
 def test_pbt_7a_fifo_allocated_jama_never_exceeds_total_udhaar(entries):
     """PBT-7a: allocated jama <= total confirmed udhaar.

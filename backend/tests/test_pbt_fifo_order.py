@@ -67,7 +67,7 @@ def _result(rows: list[dict]):
         engine.dispose()
 
 
-@settings(max_examples=200, deadline=None)
+@settings(deadline=None)
 @given(data=st.data(), raw=st.lists(_entry, min_size=0, max_size=15))
 def test_fifo_result_is_insertion_order_independent(data, raw):
     # Unique source per photo entry avoids the confirmed-photo unique index.

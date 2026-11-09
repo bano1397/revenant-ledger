@@ -248,3 +248,179 @@ def test_delete_alias_via_wrong_customer_not_found(client):
     assert r.json()["error_code"] == "ALIAS_NOT_FOUND"
     # Alias still belongs to the owner
     assert len(client.get(f"/customers/{owner['id']}/aliases").json()) == 1
+
+
+# --- Merge --------------------------------------------------------------------
+# Req 2.3, 2.4
+
+
+def _merge(client, source_id: str, target_id: str, body_source_id: str | None = None):
+    return client.post(
+        f"/customers/{source_id}/merge",
+        json={
+            "source_customer_id": body_source_id or source_id,
+            "target_customer_id": target_id,
+        },
+    )
+
+
+def _entries_of(db, customer_id: str) -> list[Entry]:
+    db.expire_all()
+    return db.query(Entry).filter(Entry.customer_id == customer_id).all()
+
+
+def _balance(db, customer_id: str) -> int:
+    from datetime import date
+
+    from app.services.balance import compute_balance_and_overdue
+
+    db.expire_all()
+    return compute_balance_and_overdue(customer_id, db, date.today()).balance_paisa
+
+
+def test_merge_reassigns_entries_and_soft_deletes_source(client, db):
+    source = _create(client, "Ali")
+    target = _create(client, "Ali Khan")
+    _add_confirmed_entry(db, source["id"], "udhaar", 5000)
+    _add_confirmed_entry(db, source["id"], "jama", 1000)
+    _add_confirmed_entry(db, target["id"], "udhaar", 2000)
+
+    r = _merge(client, source["id"], target["id"])
+    assert r.status_code == 200, r.text
+    assert r.json()["id"] == target["id"]
+
+    assert client.get(f"/customers/{source['id']}").status_code == 404
+    assert len(_entries_of(db, target["id"])) == 3
+    assert _entries_of(db, source["id"]) == []
+    assert _balance(db, target["id"]) == (5000 - 1000) + 2000
+
+
+def test_merge_does_not_move_soft_deleted_entries(client, db):
+    source = _create(client, "Ali")
+    target = _create(client, "Ali Khan")
+    _add_confirmed_entry(db, source["id"], "udhaar", 5000)
+    _add_confirmed_entry(db, source["id"], "udhaar", 7000)
+    gone = db.query(Entry).filter(Entry.amount_paisa == 7000).one()
+    gone.deleted = True
+    db.commit()
+    gone_id = gone.id
+
+    assert _merge(client, source["id"], target["id"]).status_code == 200
+
+    db.expire_all()
+    assert db.get(Entry, gone_id).customer_id == source["id"]
+    assert [e.amount_paisa for e in _entries_of(db, target["id"])] == [5000]
+    assert _balance(db, target["id"]) == 5000
+    assert _audits(db, gone_id, "entry.reassign") == []
+
+
+def test_merge_reassigns_aliases_and_drops_duplicates(client):
+    source = _create(client, "Ali")
+    target = _create(client, "Ali Khan")
+    _add_alias(client, source["id"], "Ali bhai")
+    _add_alias(client, source["id"], "علی")
+    _add_alias(client, target["id"], "Ali bhai")  # duplicate of a source alias
+
+    assert _merge(client, source["id"], target["id"]).status_code == 200
+
+    aliases = client.get(f"/customers/{target['id']}/aliases").json()
+    assert sorted(a["alias"] for a in aliases) == ["Ali bhai", "علی"]
+    assert all(a["customer_id"] == target["id"] for a in aliases)
+
+
+def test_merge_writes_audit_records(client, db):
+    source = _create(client, "Ali")
+    target = _create(client, "Ali Khan")
+    _add_confirmed_entry(db, source["id"], "udhaar", 5000)
+    entry = db.query(Entry).filter(Entry.customer_id == source["id"]).one()
+    entry_id = entry.id
+    moved_alias = _add_alias(client, source["id"], "Ali bhai")
+    dup_source_alias = _add_alias(client, source["id"], "Ali sahib")
+    _add_alias(client, target["id"], "Ali sahib")
+
+    assert _merge(client, source["id"], target["id"]).status_code == 200
+
+    e_recs = _audits(db, entry_id, "entry.reassign")
+    assert len(e_recs) == 1
+    assert e_recs[0].actor == "system"
+    assert e_recs[0].record_type == "entry"
+    assert json.loads(e_recs[0].snapshot_before)["customer_id"] == source["id"]
+    assert json.loads(e_recs[0].snapshot_after)["customer_id"] == target["id"]
+
+    a_recs = _audits(db, moved_alias["id"], "alias.reassign")
+    assert len(a_recs) == 1
+    assert a_recs[0].actor == "system"
+    assert json.loads(a_recs[0].snapshot_after)["customer_id"] == target["id"]
+
+    dup_recs = _audits(db, dup_source_alias["id"], "alias.reassign")
+    assert len(dup_recs) == 1
+    assert dup_recs[0].actor == "system"
+    assert dup_recs[0].snapshot_after is None
+
+    t_recs = _audits(db, target["id"], "customer.merge_target")
+    assert len(t_recs) == 1
+    assert t_recs[0].actor == "system"
+    assert json.loads(t_recs[0].snapshot_after)["merged_from"] == source["id"]
+
+
+def test_merge_self_rejected(client):
+    cust = _create(client)
+    r = _merge(client, cust["id"], cust["id"])
+    assert r.status_code == 400
+    assert r.json()["error_code"] == "SELF_MERGE"
+    assert client.get(f"/customers/{cust['id']}").status_code == 200
+
+
+def test_merge_nonexistent_source(client):
+    target = _create(client)
+    r = _merge(client, "missing-source", target["id"])
+    assert r.status_code == 404
+    assert r.json()["error_code"] == "CUSTOMER_NOT_FOUND"
+
+
+def test_merge_nonexistent_target(client):
+    source = _create(client)
+    r = _merge(client, source["id"], "missing-target")
+    assert r.status_code == 404
+    assert r.json()["error_code"] == "CUSTOMER_NOT_FOUND"
+    assert client.get(f"/customers/{source['id']}").status_code == 200
+
+
+def test_merge_body_source_mismatch(client):
+    source = _create(client, "Ali")
+    target = _create(client, "Ali Khan")
+    other = _create(client, "Bilal")
+    r = _merge(client, source["id"], target["id"], body_source_id=other["id"])
+    assert r.status_code == 400
+    assert r.json()["error_code"] == "MERGE_SOURCE_MISMATCH"
+    assert client.get(f"/customers/{source['id']}").status_code == 200
+
+
+def test_merge_duplicate_confirmed_photo_entry_rolls_back(client, db):
+    source = _create(client, "Ali")
+    target = _create(client, "Ali Khan")
+    for cid in (source["id"], target["id"]):
+        db.add(
+            Entry(
+                customer_id=cid, entry_type="udhaar", amount_paisa=5000,
+                entry_date="2025-11-01", status="confirmed", source="page:p1:row1",
+            )
+        )
+    db.commit()
+    alias = _add_alias(client, source["id"], "Ali bhai")
+    src_entry_id = db.query(Entry).filter(Entry.customer_id == source["id"]).one().id
+
+    r = _merge(client, source["id"], target["id"])
+    assert r.status_code == 409
+    assert r.json()["error_code"] == "DUPLICATE_ENTRY"
+
+    # Nothing changed: source alive, entry and alias still on source, no audits.
+    assert client.get(f"/customers/{source['id']}").status_code == 200
+    assert len(_entries_of(db, source["id"])) == 1
+    assert len(_entries_of(db, target["id"])) == 1
+    assert [a["id"] for a in client.get(f"/customers/{source['id']}/aliases").json()] == [
+        alias["id"]
+    ]
+    assert _audits(db, src_entry_id, "entry.reassign") == []
+    assert _audits(db, alias["id"], "alias.reassign") == []
+    assert _audits(db, target["id"], "customer.merge_target") == []

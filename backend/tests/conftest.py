@@ -6,6 +6,14 @@ import os
 os.environ.setdefault("DATABASE_URL", "sqlite:///:memory:")
 
 import pytest
+from hypothesis import settings
+
+# Hypothesis does NOT read pyproject.toml; the effective example count lives here.
+# Individual tests must not hard-code max_examples so this profile applies.
+# Keep in sync with [tool.hypothesis] max_examples in pyproject.toml (documentation only).
+settings.register_profile("ghost-khata", max_examples=500, deadline=None)
+settings.load_profile("ghost-khata")
+
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker

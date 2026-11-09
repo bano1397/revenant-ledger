@@ -231,6 +231,17 @@ def merge_customer(
             db, "entry.reassign", entry.id, "entry", SYSTEM_ACTOR,
             before, _entry_snapshot(entry),
         )
+    try:
+        # Surface unique-index violations (duplicate confirmed photo entry) here
+        # rather than at a later autoflush outside the guarded block.
+        db.flush()
+    except IntegrityError:
+        db.rollback()
+        raise app_error(
+            409,
+            "DUPLICATE_ENTRY",
+            "Merge would create a duplicate confirmed photo entry on the target",
+        )
 
     target_aliases = {
         a.alias

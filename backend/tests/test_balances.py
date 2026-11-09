@@ -167,3 +167,106 @@ def test_other_customers_entries_excluded(db):
     _add(db, other, "udhaar", 999, "2025-11-01")
     r = compute_balance_and_overdue(cid, db, TODAY)
     assert r.balance_paisa == 0
+
+
+# --- Balance endpoints ---
+# Req 4.2, 7. Dates are relative to date.today() because the endpoints use it.
+
+from datetime import timedelta
+
+
+def _named_customer(db, name, deleted=False) -> str:
+    c = Customer(name=name, deleted=deleted)
+    db.add(c)
+    db.commit()
+    return c.id
+
+
+def _ago(days: int) -> str:
+    return (date.today() - timedelta(days=days)).isoformat()
+
+
+def test_endpoint_excludes_proposed_entries(client, db):
+    cid = _named_customer(db, "Ali")
+    _add(db, cid, "udhaar", 500, _ago(10))
+    _add(db, cid, "udhaar", 900, _ago(20), status="proposed")
+    _add(db, cid, "jama", 200, _ago(5), status="proposed")
+    body = client.get(f"/balances/{cid}").json()
+    assert body["balance_paisa"] == 500
+    assert body["days_overdue"] == 10
+
+
+def test_endpoint_advance_customer(client, db):
+    cid = _named_customer(db, "Bilal")
+    _add(db, cid, "udhaar", 300, _ago(10))
+    _add(db, cid, "jama", 800, _ago(5))
+    body = client.get(f"/balances/{cid}").json()
+    assert body["balance_paisa"] == -500
+    assert body["days_overdue"] == 0
+    assert body["is_advance"] is True
+
+
+def test_endpoint_days_overdue_from_oldest_unpaid_udhaar(client, db):
+    cid = _named_customer(db, "Chand")
+    _add(db, cid, "udhaar", 500, _ago(40))  # fully paid
+    _add(db, cid, "udhaar", 300, _ago(15))  # oldest unpaid
+    _add(db, cid, "udhaar", 200, _ago(3))
+    _add(db, cid, "jama", 500, _ago(30))
+    body = client.get(f"/balances/{cid}").json()
+    assert body["balance_paisa"] == 500
+    assert body["days_overdue"] == 15
+    assert body["oldest_unpaid_date"] == _ago(15)
+
+
+def test_endpoint_zero_balance_customer(client, db):
+    cid = _named_customer(db, "Danish")
+    _add(db, cid, "udhaar", 500, _ago(10))
+    _add(db, cid, "jama", 500, _ago(2))
+    body = client.get(f"/balances/{cid}").json()
+    assert body["balance_paisa"] == 0
+    assert body["days_overdue"] == 0
+    assert body["is_advance"] is False
+
+
+def test_list_sorted_by_days_overdue_desc_and_excludes_deleted(client, db):
+    old = _named_customer(db, "Old")
+    newer = _named_customer(db, "Newer")
+    adv = _named_customer(db, "Advance")
+    zero = _named_customer(db, "Zero")
+    gone = _named_customer(db, "Gone", deleted=True)
+    _add(db, newer, "udhaar", 100, _ago(5))
+    _add(db, old, "udhaar", 100, _ago(50))
+    _add(db, adv, "udhaar", 100, _ago(30))
+    _add(db, adv, "jama", 300, _ago(1))
+    _add(db, gone, "udhaar", 100, _ago(90))
+    resp = client.get("/balances")
+    assert resp.status_code == 200
+    rows = resp.json()
+    ids = [r["customer_id"] for r in rows]
+    assert gone not in ids
+    assert ids[:2] == [old, newer]
+    assert set(ids[2:]) == {adv, zero}
+    assert [r["days_overdue"] for r in rows] == [50, 5, 0, 0]
+
+
+def test_balance_unknown_customer_404(client):
+    resp = client.get("/balances/does-not-exist")
+    assert resp.status_code == 404
+    assert "CUSTOMER_NOT_FOUND" in resp.text
+
+
+def test_balance_soft_deleted_customer_404(client, db):
+    cid = _named_customer(db, "Gone", deleted=True)
+    resp = client.get(f"/balances/{cid}")
+    assert resp.status_code == 404
+    assert "CUSTOMER_NOT_FOUND" in resp.text
+
+
+def test_balance_paisa_is_json_integer(client, db):
+    cid = _named_customer(db, "Eman")
+    _add(db, cid, "udhaar", 12345, _ago(1))
+    single = client.get(f"/balances/{cid}").json()
+    listed = client.get("/balances").json()[0]
+    for body in (single, listed):
+        assert type(body["balance_paisa"]) is int
+        assert body["balance_paisa"] == 12345
