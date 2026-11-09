@@ -6,28 +6,28 @@ Implement the Ghost Khata ledger-core backend in Python/FastAPI, progressing fro
 
 ## Tasks
 
-- [ ] 1. Project scaffolding and configuration
-  - [ ] 1.1 Create `backend/` directory layout, `pyproject.toml`, and `requirements.txt`
+- [x] 1. Project scaffolding and configuration
+  - [x] 1.1 Create `backend/` directory layout, `pyproject.toml`, and `requirements.txt`
     - Create `backend/` with `app/`, `tests/` sub-directories matching the design layout
     - Add `pyproject.toml` with `[project]` metadata, `[tool.pytest.ini_options]` (`testpaths = ["tests"]`, `addopts = "--tb=short -q"`), and `[tool.hypothesis]` (`max_examples = 200`)
     - Pin dependencies: `fastapi`, `uvicorn[standard]`, `sqlalchemy>=2.0`, `alembic`, `pydantic>=2.0`, `psycopg2-binary`, `pytest`, `hypothesis`, `httpx`
     - _Satisfies: Req 11, Req 12_
     - _Proved by: test suite runs without import errors_
 
-  - [ ] 1.2 Create `app/database.py` with sync SQLAlchemy engine and `get_db` dependency
+  - [x] 1.2 Create `app/database.py` with sync SQLAlchemy engine and `get_db` dependency
     - Implement `Base`, `engine`, `SessionLocal`, and `get_db()` generator exactly as shown in the design
     - Read `DATABASE_URL` from environment; support both `sqlite:///` and `postgresql+psycopg2://` URLs
     - _Satisfies: Req 7.2 (balance not stored), Req 11_
     - _Proved by: conftest.py fixture creates in-memory SQLite successfully_
 
-  - [ ] 1.3 Create `app/main.py` FastAPI entry point with global error handler
+  - [x] 1.3 Create `app/main.py` FastAPI entry point with global error handler
     - Instantiate `FastAPI` app; register a global `HTTPException` handler that serialises `detail` as `{"error_code": ..., "message": ...}`
     - Define `app_error(status_code, error_code, message) -> HTTPException` helper in `app/errors.py`
     - Ensure stack traces are never propagated to the caller
     - _Satisfies: Req 10.1–10.6_
     - _Proved by: test_error_responses.py_
 
-  - [ ] 1.4 Create `tests/conftest.py` with synchronous pytest fixtures
+  - [x] 1.4 Create `tests/conftest.py` with synchronous pytest fixtures
     - Implement `db` fixture: in-memory SQLite engine, `Base.metadata.create_all`, yield session, dispose
     - Implement `client` fixture: override `get_db`, return `TestClient(app)`
     - _Satisfies: Req 12 (test infrastructure)_

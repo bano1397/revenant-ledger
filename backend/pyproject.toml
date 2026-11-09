@@ -1,0 +1,12 @@
+[project]
+name = "ghost-khata-backend"
+version = "0.1.0"
+description = "Ghost Khata ledger-core backend (FastAPI + SQLAlchemy)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--tb=short -q"
+
+[tool.hypothesis]
+max_examples = 200
