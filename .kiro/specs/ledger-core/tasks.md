@@ -97,7 +97,7 @@ Implement the Ghost Khata ledger-core backend in Python/FastAPI, progressing fro
     - _Satisfies: Req 7.1–7.7_
     - _Proved by: test_balances.py edge cases; PBT-12c, PBT-7a, PBT-7b, PBT-7c_
 
-  - [ ]* 4.3 Write unit tests for `compute_balance_and_overdue` edge cases
+  - [x] 4.3 Write unit tests for `compute_balance_and_overdue` edge cases
     - No entries → balance 0, days_overdue 0
     - Only udhaar → oldest unpaid = first udhaar date
     - Total jama > total udhaar → is_advance True, days_overdue 0
@@ -113,13 +113,13 @@ Implement the Ghost Khata ledger-core backend in Python/FastAPI, progressing fro
     - _Satisfies: Req 7.1, 12.3_
     - _Proved by: PBT-12c_
 
-  - [~] 4.5 [PBT] PBT-7a — FIFO-allocated jama never exceeds total udhaar
+  - [-] 4.5 [PBT] PBT-7a — FIFO-allocated jama never exceeds total udhaar
     - Generate arbitrary confirmed udhaar and jama entries; call `compute_balance_and_overdue` directly
     - Assert total allocated jama ≤ total confirmed udhaar amount
     - _Satisfies: Req 7.3, 7.8_
     - _Proved by: PBT-7a_
 
-  - [~] 4.6 [PBT] PBT-7b — FIFO result is insertion-order independent
+  - [-] 4.6 [PBT] PBT-7b — FIFO result is insertion-order independent
     - Generate a set of confirmed entries; insert them in two different orders into separate in-memory sessions
     - Assert `oldest_unpaid_date` and `balance_paisa` are identical in both sessions
     - _Satisfies: Req 7.3, 7.9_

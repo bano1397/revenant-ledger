@@ -232,6 +232,11 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228651896
+      },
+      {
+        "executionId": "3f159b45-239a-4ed6-9698-bdd9ef1539fa",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794229905245
       }
     ],
     "4.6 [PBT] PBT-7b — FIFO result is insertion-order independent": [
@@ -239,6 +244,11 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228651925
+      },
+      {
+        "executionId": "3f159b45-239a-4ed6-9698-bdd9ef1539fa",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794229905289
       }
     ],
     "4.7 [PBT] PBT-7c — Advance state implies days_overdue is zero": [
@@ -407,6 +417,23 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228652691
+      }
+    ],
+    "4.3 Write unit tests for `compute_balance_and_overdue` edge cases": [
+      {
+        "executionId": "3f159b45-239a-4ed6-9698-bdd9ef1539fa",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794229443204
+      },
+      {
+        "executionId": "3f159b45-239a-4ed6-9698-bdd9ef1539fa",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794229449399
+      },
+      {
+        "executionId": "3f159b45-239a-4ed6-9698-bdd9ef1539fa",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794229886385
       }
     ]
   }
