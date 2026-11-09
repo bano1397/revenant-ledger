@@ -1,0 +1,368 @@
+{
+  "pbtResults": {
+    "1.2 Write model-resolution tests and the single-literal test": {
+      "status": "passed",
+      "lastRunTimestamp": 1794244603267
+    }
+  },
+  "executionHistory": {
+    "1.1 Create package skeleton, config, errors and test harness": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244175955
+      },
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244189915
+      },
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244554342
+      }
+    ],
+    "1.2 Write model-resolution tests and the single-literal test": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176000
+      },
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244562764
+      }
+    ],
+    "2.1 Implement `digits.py` (Digit_Normaliser)": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176036
+      }
+    ],
+    "2.2 Write property test for the Digit_Normaliser": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176068
+      }
+    ],
+    "2.3 Implement `money.py` (Money_Text_Parser)": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176099
+      }
+    ],
+    "2.4 Write property test for money text conversion": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176126
+      }
+    ],
+    "2.5 Write property test for unparseable money": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176153
+      }
+    ],
+    "3.1 Implement `dates.py` (Date_Parser and formatter)": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176176
+      }
+    ],
+    "3.2 Write property test for date round-trip and digit sets": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176205
+      }
+    ],
+    "3.3 Write property tests for month names, year handling and invalid dates": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176232
+      }
+    ],
+    "4.1 Implement `schema.py`": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176277
+      }
+    ],
+    "4.2 Write property test for schema round-trip": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176296
+      }
+    ],
+    "4.3 Write property test for invalid schemas": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176316
+      }
+    ],
+    "4.4 Write unit tests for the schema validator": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176341
+      }
+    ],
+    "5. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176381
+      }
+    ],
+    "6.1 Implement `models.py`": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176411
+      }
+    ],
+    "6.2 Write property test for ReadResult JSON round-trip": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176435
+      }
+    ],
+    "6.3 Write property test for float rejection in money values": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176459
+      }
+    ],
+    "6.4 Implement `boxes.py`": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176482
+      }
+    ],
+    "6.5 Write box_2d conversion unit tests and property test": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176507
+      }
+    ],
+    "6.6 Write property test for bounding box sanitising": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176530
+      }
+    ],
+    "6.7 Implement `cells.py`": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176558
+      }
+    ],
+    "6.8 Write property test for cell normalisation": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176586
+      }
+    ],
+    "6.9 Implement `arithmetic.py`": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176613
+      }
+    ],
+    "6.10 Write property test for the mismatch rule": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176641
+      }
+    ],
+    "6.11 Write property test for exclusion and row immutability": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176673
+      }
+    ],
+    "7. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176699
+      }
+    ],
+    "8.1 Implement `images.py`": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176724
+      }
+    ],
+    "8.2 Write property test and unit tests for image handling": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176762
+      }
+    ],
+    "8.3 Implement `readers/base.py` and `readers/fake.py`": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176785
+      }
+    ],
+    "8.4 Implement `pipeline.py`": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176813
+      }
+    ],
+    "8.5 Write property tests for ordering and box ranges through the pipeline": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176838
+      }
+    ],
+    "8.6 Write property tests for proposed-only rows and reader failures": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176865
+      }
+    ],
+    "8.7 Write pipeline unit tests": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176901
+      }
+    ],
+    "9.1 Implement `decisions.py`": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176945
+      }
+    ],
+    "9.2 Write property test for decisions": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244176971
+      }
+    ],
+    "10.1 Implement `readers/gemini.py`": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244177000
+      }
+    ],
+    "10.2 Write property tests for key handling and prompt content": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244177038
+      }
+    ],
+    "10.3 Write GeminiReader unit tests with a fake client": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244177064
+      }
+    ],
+    "11.1 Create bundled YAML files and `bundled.py`": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244177089
+      }
+    ],
+    "11.2 Write bundled schema tests": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244177116
+      }
+    ],
+    "12. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244177140
+      }
+    ],
+    "13.1 Implement `mcp_server.py`": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244177169
+      }
+    ],
+    "13.2 Write property tests for MCP tools": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244177191
+      }
+    ],
+    "13.3 Write MCP unit and smoke tests": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244177217
+      }
+    ],
+    "14.1 Create `POWER/POWER.md`, `POWER/mcp.json` and the console script": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244177287
+      }
+    ],
+    "14.2 Write Power packaging tests": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244177324
+      }
+    ],
+    "14.3 Write static and independence checks": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244177371
+      }
+    ],
+    "15. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244177389
+      }
+    ]
+  }
+}
