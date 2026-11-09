@@ -237,6 +237,11 @@
         "executionId": "3f159b45-239a-4ed6-9698-bdd9ef1539fa",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794229905245
+      },
+      {
+        "executionId": "3f159b45-239a-4ed6-9698-bdd9ef1539fa",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230242425
       }
     ],
     "4.6 [PBT] PBT-7b — FIFO result is insertion-order independent": [
@@ -249,6 +254,11 @@
         "executionId": "3f159b45-239a-4ed6-9698-bdd9ef1539fa",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794229905289
+      },
+      {
+        "executionId": "3f159b45-239a-4ed6-9698-bdd9ef1539fa",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230242495
       }
     ],
     "4.7 [PBT] PBT-7c — Advance state implies days_overdue is zero": [
@@ -263,6 +273,16 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228651995
+      },
+      {
+        "executionId": "3f159b45-239a-4ed6-9698-bdd9ef1539fa",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230250435
+      },
+      {
+        "executionId": "67c41071-725f-4cda-b338-e1419a0ee663",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230352771
       }
     ],
     "5.3 Implement alias endpoints in `app/routers/customers.py`": [
@@ -270,6 +290,16 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228652020
+      },
+      {
+        "executionId": "67c41071-725f-4cda-b338-e1419a0ee663",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230358961
+      },
+      {
+        "executionId": "67c41071-725f-4cda-b338-e1419a0ee663",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230616300
       }
     ],
     "5.5 Implement merge endpoint — `POST /customers/{id}/merge`": [
@@ -277,6 +307,16 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228652046
+      },
+      {
+        "executionId": "67c41071-725f-4cda-b338-e1419a0ee663",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230616610
+      },
+      {
+        "executionId": "67c41071-725f-4cda-b338-e1419a0ee663",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230722757
       }
     ],
     "5.7 [PBT] PBT-12b — No duplicate confirmed photo-sourced entries": [
@@ -291,6 +331,16 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228652106
+      },
+      {
+        "executionId": "74a59d0d-a65d-4429-b402-53a258eae37e",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230755878
+      },
+      {
+        "executionId": "74a59d0d-a65d-4429-b402-53a258eae37e",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230831686
       }
     ],
     "7.1 Implement `app/routers/entries.py` — entry creation and listing": [

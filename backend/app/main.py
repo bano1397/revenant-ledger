@@ -9,9 +9,12 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.routers import customers
+
 logger = logging.getLogger("ghost_khata")
 
 app = FastAPI(title="Ghost Khata ledger-core")
+app.include_router(customers.router)
 
 
 def _error_body(error_code: str, message: str) -> dict[str, str]:
