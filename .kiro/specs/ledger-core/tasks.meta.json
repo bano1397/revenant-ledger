@@ -225,6 +225,11 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228651868
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230994560
       }
     ],
     "4.5 [PBT] PBT-7a — FIFO-allocated jama never exceeds total udhaar": [
@@ -266,6 +271,11 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228651954
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230994605
       }
     ],
     "5.1 Implement `app/routers/customers.py` — customer CRUD endpoints": [
@@ -324,6 +334,11 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228652074
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230994711
       }
     ],
     "6. Checkpoint — customer routes": [
@@ -348,6 +363,11 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228652134
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230994738
       }
     ],
     "7.3 Implement entry edit and soft-delete endpoints": [
@@ -355,6 +375,11 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228652163
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230994797
       }
     ],
     "7.5 Implement confirm and unconfirm endpoints": [
@@ -362,6 +387,11 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228652192
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230994847
       }
     ],
     "7.7 [PBT] PBT-12g — Confirm-then-unconfirm restores every balance": [
@@ -369,6 +399,11 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228652224
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230994898
       }
     ],
     "7.8 [PBT] PBT-12f — Soft-delete is balance-neutral": [
@@ -376,6 +411,11 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228652263
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230994921
       }
     ],
     "7.9 [PBT] PBT-11a — amount_paisa serialisation round-trip preserves integer": [
@@ -383,6 +423,11 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228652298
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230994943
       }
     ],
     "8. Checkpoint — entry routes": [
@@ -390,6 +435,11 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228652335
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230994964
       }
     ],
     "9.1 Implement `app/routers/balances.py` — balance endpoints": [
@@ -397,6 +447,11 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228652376
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230994988
       }
     ],
     "9.3 Implement `app/routers/summary.py` — monthly summary endpoint": [
@@ -404,6 +459,11 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228652428
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230995043
       }
     ],
     "9.5 [PBT] PBT-12d — Monthly net_change equals udhaar_total minus jama_total": [
@@ -411,6 +471,11 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228652451
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230995101
       }
     ],
     "9.6 Implement `app/routers/audit.py` — read-only audit trail endpoints": [
@@ -418,6 +483,11 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228652478
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230995122
       }
     ],
     "9.8 [PBT] PBT-12e — Audit snapshot completeness": [
@@ -425,6 +495,11 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228652504
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230995187
       }
     ],
     "10. Checkpoint — balance, summary, and audit routes": [
@@ -432,6 +507,11 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228652532
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230995224
       }
     ],
     "11.1 Audit all API response serialisation for integer money": [
@@ -439,6 +519,11 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228652565
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230995254
       }
     ],
     "12.1 Initialise Alembic and create initial migration": [
@@ -446,6 +531,11 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228652595
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230995282
       }
     ],
     "13.1 [PBT] PBT-12a — Customer create-retrieve round-trip": [
@@ -453,6 +543,11 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228652627
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230995323
       }
     ],
     "13.2 [PBT] Run full property-based test suite with max_examples=500": [
@@ -460,6 +555,11 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228652662
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230995352
       }
     ],
     "14. Final checkpoint — full suite": [
@@ -467,6 +567,11 @@
         "executionId": "e981eb9f-0b6f-48d5-b158-1f9fd61fea6f",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794228652691
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230995380
       }
     ],
     "4.3 Write unit tests for `compute_balance_and_overdue` edge cases": [
@@ -484,6 +589,94 @@
         "executionId": "3f159b45-239a-4ed6-9698-bdd9ef1539fa",
         "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
         "timestamp": 1794229886385
+      }
+    ],
+    "5.2 Write unit tests for customer CRUD (test_customers.py)": [
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230994637
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794231001737
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794231134683
+      }
+    ],
+    "5.4 Write unit tests for alias management (test_customers.py)": [
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230994661
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794231140159
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794231382767
+      }
+    ],
+    "5.6 Write unit tests for merge (test_customers.py)": [
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230994687
+      },
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794231383249
+      }
+    ],
+    "7.2 Write unit tests for entry creation (test_entries.py)": [
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230994771
+      }
+    ],
+    "7.4 Write unit tests for entry edit and soft-delete (test_entries.py)": [
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230994826
+      }
+    ],
+    "7.6 Write unit tests for confirm and unconfirm (test_entries.py)": [
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230994876
+      }
+    ],
+    "9.2 Write unit tests for balance endpoints (test_balances.py)": [
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230995014
+      }
+    ],
+    "9.4 Write unit tests for monthly summary (test_summary.py)": [
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230995069
+      }
+    ],
+    "9.7 Write unit tests for audit trail (test_audit.py)": [
+      {
+        "executionId": "9c712f2d-8707-49ac-971d-2f23e52e3580",
+        "chatSessionId": "sess_7c200499-fb00-4c2b-8c8e-db0270fdab56",
+        "timestamp": 1794230995148
       }
     ]
   }
