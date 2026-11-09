@@ -2,7 +2,9 @@
 
 ## Introduction
 
-Ghost Reader is a reusable Python 3.12+ package (`ghost_reader/`), separate from the Ghost Khata app. It reads a photo of any handwritten register page (shop khata, dairy milk book, school attendance, mosque donations) and returns structured rows. The register layout is described by a Register_Schema in YAML. A Gemini 2.5 Flash vision model does the reading, behind an interface so tests can use a fake reader. Every cell carries a value, a confidence, and the bounding box of its line so the host app can crop the original handwriting. Output rows are always proposals that a human must confirm. Ghost Reader is also exposed as an MCP server (`ghost-reader-mcp`) packaged as a Kiro Power.
+Ghost Reader is a reusable Python 3.12+ package (`ghost_reader/`), separate from the Ghost Khata app. It reads a photo of any handwritten register page (shop khata, dairy milk book, school attendance, mosque donations) and returns structured rows. The register layout is described by a Register_Schema in YAML. A Gemini vision model does the reading, behind an interface so tests can use a fake reader. The default model is Gemini 2.5 Flash, and the model is configurable through the optional environment variable `GHOST_READER_MODEL`. Every cell carries a value, a confidence, and the bounding box of its line so the host app can crop the original handwriting. Output rows are always proposals that a human must confirm. Ghost Reader is also exposed as an MCP server (`ghost-reader-mcp`) packaged as a Kiro Power.
+
+Note (not a requirement): in day-1 testing with the default model, amounts on Urdu-script pages were read correctly 57% of the time, versus 100% on Roman Urdu and English pages. This is why the model is configurable, and why unclear flagging, the arithmetic check, and mandatory human review matter most for Urdu-script pages.
 
 ## Glossary
 
@@ -12,7 +14,11 @@ Ghost Reader is a reusable Python 3.12+ package (`ghost_reader/`), separate from
 - **Column_Type**: One of `text`, `integer_money`, `date`, `enum`.
 - **Language_Hint**: One of `urdu`, `roman_urdu`, `english`, declared in a Register_Schema.
 - **Page_Reader**: The interface `PageReader` that takes a page image and a Register_Schema and returns raw cell readings.
-- **Gemini_Reader**: The Page_Reader implementation that calls Gemini 2.5 Flash vision.
+- **Gemini_Reader**: The Page_Reader implementation that calls a Gemini vision model (default Gemini 2.5 Flash, configurable).
+- **GHOST_READER_MODEL**: The optional environment variable that selects the Gemini model name used by the Gemini_Reader.
+- **Model_Resolver**: The component that chooses the Gemini model name: explicit argument first, then `GHOST_READER_MODEL`, then the default model name; a blank or whitespace-only value at any level falls back to the next level.
+- **Box_2D**: Gemini's native line location, a list `[y_min, x_min, y_max, x_max]` of four integers on a 0 to 1000 scale, normalised to page height for y and page width for x.
+- **Box_Converter**: The component that converts a Box_2D into a Bounding_Box on the 0 to 1 scale, before the Bounding_Box is clamped and swapped.
 - **Fake_Reader**: A Page_Reader implementation that returns canned readings for tests, with no network call.
 - **Cell**: One value in a row, with `value`, `confidence`, and `unclear` flag.
 - **Confidence**: One of `high`, `medium`, `low`.
@@ -77,17 +83,20 @@ Ghost Reader is a reusable Python 3.12+ package (`ghost_reader/`), separate from
 #### Acceptance Criteria
 
 1. THE Ghost_Reader SHALL define a Page_Reader interface with a method that accepts image bytes and a Register_Schema and returns raw cell readings, where each reading carries a value (or null) and a `confidence` of `high`, `medium` or `low`.
-2. THE Gemini_Reader SHALL implement the Page_Reader interface using the Gemini 2.5 Flash vision model.
+2. THE Gemini_Reader SHALL implement the Page_Reader interface using a Gemini vision model whose name the Model_Resolver selects: the explicit argument if it is not blank, else the value of `GHOST_READER_MODEL` if it is not blank, else the default model name `gemini-2.5-flash`.
 3. THE Gemini_Reader SHALL read the API key from the environment variable `GEMINI_API_KEY` and SHALL NOT contain the key value in source code, logs, or error messages.
 4. IF the environment variable `GEMINI_API_KEY` is missing, empty, or contains only whitespace, THEN THE Gemini_Reader SHALL raise a configuration error that names the variable, does not include any key value, and makes zero network calls.
 5. THE Ghost_Reader SHALL provide a Fake_Reader that implements the Page_Reader interface and returns configured readings without a network call.
-6. WHEN the Gemini_Reader sends a request, THE Gemini_Reader SHALL include the column names, Column_Types, allowed enum values, and Language_Hints from the Register_Schema in the prompt.
+6. WHEN the Gemini_Reader sends a request, THE Gemini_Reader SHALL include the column names, Column_Types, allowed enum values, and Language_Hints from the Register_Schema in the prompt, and SHALL ask the model to report each row's location as a `box_2d` in the Box_2D native format.
 7. THE Gemini_Reader SHALL instruct the model to return null for any value that cannot be read, and to avoid guessing, so that no value is invented.
-8. WHEN the Gemini_Reader receives a model response, THE Gemini_Reader SHALL request a structured JSON response and validate it with a Pydantic model before returning any reading.
+8. WHEN the Gemini_Reader receives a model response, THE Gemini_Reader SHALL request a structured JSON response whose schema declares `box_2d` as the per-row location in the Box_2D native format, and validate it with a Pydantic model before returning any reading.
 9. IF the model response is not valid JSON or fails Pydantic validation, THEN THE Gemini_Reader SHALL raise a read error that includes the validation failure details and returns zero rows (no partial rows).
 10. IF the Gemini API call fails or does not complete within 60 seconds, THEN THE Gemini_Reader SHALL raise a read error whose failure kind is exactly one of timeout, rate limit, authentication, or network, with no retry and no partial rows.
 11. THE Ghost_Reader SHALL send page images only to the Gemini API and to no other third-party endpoint.
-12. THE `.env.example` file SHALL list `GEMINI_API_KEY` by name with no value.
+12. THE `.env.example` file SHALL list `GEMINI_API_KEY` by name with no value, and SHALL list `GHOST_READER_MODEL` by name with no value as an optional variable.
+13. IF an explicit model argument or `GHOST_READER_MODEL` is unset, empty, or only whitespace, THEN THE Model_Resolver SHALL skip that level and use the next level.
+14. THE Ghost_Reader SHALL define the default model name in exactly one place in the source tree, and every other source file SHALL reference that definition.
+15. THE Read_Result SHALL record the model name used for the read in an optional `model` field, containing the name only and never an API key.
 
 ### Requirement 4: Image input handling
 
@@ -149,6 +158,9 @@ Ghost Reader is a reusable Python 3.12+ package (`ghost_reader/`), separate from
 6. IF a Page_Reader returns no Bounding_Box for a row, or returns a Bounding_Box with fewer than four coordinates, THEN THE Ghost_Reader SHALL set the row's Bounding_Box to the full page `{x_min: 0, y_min: 0, x_max: 1, y_max: 1}` and SHALL add one warning to that row indicating the line location is unknown, while keeping all other fields of the row unchanged.
 7. IF a Page_Reader returns a Bounding_Box coordinate that is not a finite number (NaN, positive or negative infinity, null, or a non-numeric value), THEN THE Ghost_Reader SHALL treat the Bounding_Box as missing and apply criterion 6.
 8. WHEN rows are returned, THE Ghost_Reader SHALL order the rows by y_min ascending, using the original Page_Reader order to break ties, and the order SHALL be computed after clamping, swapping and full-page substitution have been applied.
+9. WHEN a Page_Reader returns a Box_2D `[y_min, x_min, y_max, x_max]` of four finite numbers, THE Box_Converter SHALL divide each value by 1000 and reorder the values to x_min, y_min, x_max, y_max, before the clamping of criterion 4 and the swapping of criterion 5 are applied.
+10. IF a Box_2D is not a list or tuple of exactly four finite numbers, none of which is a boolean, THEN THE Box_Converter SHALL treat the Bounding_Box as missing and criterion 6 SHALL apply.
+11. WHEN a Box_2D value is below 0 or above 1000, THE Box_Converter SHALL convert it without change of range, so that criterion 4 clamps the resulting coordinate to 0 or 1.
 
 ### Requirement 8: Human confirmation, rows always proposed
 
@@ -188,7 +200,7 @@ Ghost Reader is a reusable Python 3.12+ package (`ghost_reader/`), separate from
 #### Acceptance Criteria
 
 1. WHEN a page read completes successfully, THE Ghost_Reader SHALL return exactly one Pydantic Read_Result model.
-2. THE Read_Result SHALL contain the schema name (a non-empty string of 1 to 100 characters), a list of Proposed_Rows (0 to 200 items), an Arithmetic_Flag that is either present or null, and a list of warnings (0 to 50 items, each a string of 1 to 300 characters).
+2. THE Read_Result SHALL contain the schema name (a non-empty string of 1 to 100 characters), a list of Proposed_Rows (0 to 200 items), an Arithmetic_Flag that is either present or null, an optional `model` field (null, or the model name as a string of 1 to 100 characters), and a list of warnings (0 to 50 items, each a string of 1 to 300 characters).
 3. IF a page contains no readable rows, THEN THE Ghost_Reader SHALL return a Read_Result with an empty row list and at least one warning indicating that no rows were found, and SHALL NOT invent any row.
 4. FOR ALL valid Read_Result values, THE Ghost_Reader SHALL serialise the Read_Result to JSON and deserialise that JSON to a Read_Result equal to the original in every field, including unclear markers, per-field confidence values (high, medium or low), and integer paisa amounts.
 5. THE Ghost_Reader SHALL assign each Proposed_Row in a Read_Result a line number that is a 1-based integer, starts at 1, increases by exactly 1 per row, and follows the top-to-bottom order of rows on the page.
@@ -237,11 +249,11 @@ Ghost Reader is a reusable Python 3.12+ package (`ghost_reader/`), separate from
 
 1. THE Kiro_Power SHALL contain a `POWER.md` file that includes a name, a description of at most 300 characters, at least 3 keywords, and usage instructions for each of the three Ghost Reader tools.
 2. THE Kiro_Power SHALL contain an MCP server configuration that starts `ghost-reader-mcp` as a local process communicating over stdio.
-3. THE Kiro_Power SHALL name `GEMINI_API_KEY` as a required environment variable in `POWER.md` and in the MCP server configuration, and neither file SHALL contain a value for it.
+3. THE Kiro_Power SHALL name `GEMINI_API_KEY` as a required environment variable and `GHOST_READER_MODEL` as an optional environment variable in `POWER.md` and in the MCP server configuration, and neither file SHALL contain a value for either variable other than an environment placeholder.
 4. THE `POWER.md` file SHALL state that every row returned by Ghost Reader has the status `proposed` and requires explicit human confirmation before it is saved.
 5. THE `POWER.md` file SHALL include exactly one worked example of reading a khata page with the `khata.yaml` schema, showing the input (a ledger page photo) and the resulting rows, each with a `confidence` of `high`, `medium` or `low` per field.
 6. THE Kiro_Power SHALL declare `ghost-reader-mcp` as a console script entry point of the Python package, so that running `ghost-reader-mcp` from a shell after package installation starts the MCP server.
-7. THE repository SHALL contain no value of `GEMINI_API_KEY` in any committed file, and `.env.example` SHALL list the variable name only.
+7. THE repository SHALL contain no value of `GEMINI_API_KEY` in any committed file, and `.env.example` SHALL list the names `GEMINI_API_KEY` and `GHOST_READER_MODEL` only, with no values.
 8. IF `GEMINI_API_KEY` is not set when `ghost-reader-mcp` starts, THEN THE MCP_Server SHALL still start and write a warning to stderr naming `GEMINI_API_KEY` as the missing variable, without printing any key value, so that `list_schemas` and `validate_schema` remain usable.
 
 ### Requirement 14: Package independence
@@ -273,3 +285,7 @@ Ghost Reader is a reusable Python 3.12+ package (`ghost_reader/`), separate from
 8. THE Ghost_Reader test suite SHALL run each Hypothesis property test with a minimum of 100 generated examples and complete the full set of property tests within 120 seconds.
 9. IF a Hypothesis property test finds a counterexample, THEN THE Ghost_Reader test suite SHALL fail that test and report the minimal failing input.
 10. THE Ghost_Reader test suite SHALL include a Hypothesis property test asserting that, FOR ALL integer rupee amounts from 0 to 9,999,999,999, any per-digit choice of ASCII, Arabic-Indic or Persian/Urdu digits, and any combination of Currency_Markers (`Rs`, `rs.`, `RS`, `روپے`, `/-`) with surrounding whitespace, THE Money_Text_Parser SHALL return exactly the rupee amount multiplied by 100 as an integer Paisa value, as specified in Requirement 2.
+11. THE Ghost_Reader test suite SHALL include unit tests asserting that the Box_Converter maps `[100, 200, 300, 400]` to x_min 0.2, y_min 0.1, x_max 0.4, y_max 0.3, maps `[0, 0, 1000, 1000]` to the full page, and treats malformed Box_2D values (wrong length, null, string, NaN, infinity, boolean) as missing.
+12. THE Ghost_Reader test suite SHALL include a Hypothesis property test asserting that, FOR ALL four integers from 0 to 1000 given as `[y_min, x_min, y_max, x_max]`, THE Box_Converter SHALL return x_min, y_min, x_max and y_max equal to the matching input divided by 1000, correctly reordered, with every coordinate within 0 to 1.
+13. THE Ghost_Reader test suite SHALL include a Hypothesis property test asserting that, FOR ALL combinations of explicit argument and `GHOST_READER_MODEL` value (each unset, empty, whitespace-only, or a name), THE Model_Resolver SHALL return the explicit argument if not blank, else the environment value if not blank, else the default model name, and the result SHALL never be blank.
+14. THE Ghost_Reader test suite SHALL include a test asserting that the default model name literal appears exactly once in the source tree of the package.
