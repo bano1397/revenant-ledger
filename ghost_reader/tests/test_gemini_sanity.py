@@ -82,6 +82,8 @@ def test_classify_error():
     assert classify_error(E(504)) == "timeout"
     assert classify_error(E(403)) == "authentication"
     assert classify_error(E(400, "API key not valid")) == "authentication"
+    assert classify_error(E(503)) == "busy"
+    assert classify_error(E(404)) == "model_unavailable"
     assert classify_error(E(500)) == "network"
     assert classify_error(TimeoutError()) == "timeout"
     assert classify_error(ValueError("x")) == "network"

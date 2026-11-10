@@ -3,10 +3,12 @@ name = "ghost-khata-backend"
 version = "0.1.0"
 description = "Ghost Khata ledger-core backend (FastAPI + SQLAlchemy)"
 requires-python = ">=3.12"
+# Documents the same pins as requirements.txt (ghost-reader is installed with `-e ../ghost_reader`).
+dependencies = ["ghost-reader==0.1.0", "python-multipart==0.0.33", "Pillow==12.3.0"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--tb=short -q"
+addopts = "--tb=short --basetemp=.pytest_tmp"
 
 # NOTE: Hypothesis does not read this table. It documents the value; the effective
 # setting is the "ghost-khata" profile registered in tests/conftest.py.

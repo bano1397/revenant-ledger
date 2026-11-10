@@ -1,5 +1,18 @@
 """Error types raised by Ghost Reader."""
 
+from typing import Literal
+
+ReadErrorKind = Literal[
+    "timeout",
+    "rate_limit",
+    "authentication",
+    "network",
+    "busy",
+    "model_unavailable",
+    "invalid_response",
+    "too_many_rows",
+]
+
 
 class GhostReaderError(Exception):
     """Base class for all Ghost Reader errors."""
@@ -25,8 +38,9 @@ class ImageError(GhostReaderError):
 class ReadError(GhostReaderError):
     """The vision model call failed or returned unusable output.
 
-    ``kind`` names the failure, for example ``timeout``, ``rate_limit``,
-    ``authentication``, ``network``, ``invalid_response`` or ``too_many_rows``.
+    ``kind`` names the failure: ``timeout``, ``rate_limit``, ``authentication``,
+    ``network``, ``busy`` (HTTP 503), ``model_unavailable`` (HTTP 404),
+    ``invalid_response`` or ``too_many_rows``.
     """
 
     def __init__(self, message: str = "", kind: str = "read_error", details: str | None = None) -> None:

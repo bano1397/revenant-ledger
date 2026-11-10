@@ -128,7 +128,11 @@ def _status_of(exc: BaseException) -> int | None:
 
 
 def classify_error(exc: BaseException) -> str:
-    """Map an exception to timeout, rate_limit, authentication or network."""
+    """Map an exception to one of six kinds.
+
+    The kinds are ``timeout``, ``rate_limit``, ``authentication``, ``network``,
+    ``busy`` (HTTP 503) and ``model_unavailable`` (HTTP 404).
+    """
     status = _status_of(exc)
     if status in (408, 504):
         return "timeout"
@@ -136,6 +140,10 @@ def classify_error(exc: BaseException) -> str:
         return "rate_limit"
     if status in (401, 403):
         return "authentication"
+    if status == 503:
+        return "busy"
+    if status == 404:
+        return "model_unavailable"
     names = " ".join(c.__name__.lower() for c in type(exc).__mro__)
     if isinstance(exc, TimeoutError) or "timeout" in names or "deadlineexceeded" in names:
         return "timeout"

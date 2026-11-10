@@ -268,7 +268,7 @@ class GeminiReader:
 - **Prompt.** Built from the schema: column names, types, enum values, language hints. It tells the model to return `null` for anything unreadable and never to guess, to report each line's location as `box_2d` in Gemini's native format `[y_min, x_min, y_max, x_max]` with integers from 0 to 1000 (normalised to page height for y and page width for x), to report confidence as `high`, `medium` or `low`, and to include the written page total if present (Req 3.6, 3.7).
 - **Request.** Image part plus prompt, `response_mime_type="application/json"`, a JSON schema derived from `RawPage`. The response schema declares per row a `box_2d` array of 4 integers (not our own 0..1 `bbox`), the cells, and the optional written total. The model's `box_2d` is stored as-is in `RawRow.box_2d`; conversion happens later in `boxes.box_2d_to_bbox`, not in the reader.
 - **Response.** `RawPage.model_validate_json(response.text)`. Failure → `ReadError(kind="invalid_response", details=...)` with no partial rows (Req 3.8, 3.9).
-- **Failures.** One attempt, no retry, 60 s timeout. Exceptions map to `ReadError(kind=...)` where kind is exactly `timeout`, `rate_limit`, `authentication`, or `network` (Req 3.10).
+- **Failures.** One attempt, no retry, 60 s timeout. Exceptions map to `ReadError(kind=...)` where kind is exactly `timeout`, `rate_limit`, `authentication`, `network`, `busy` (HTTP 503) or `model_unavailable` (HTTP 404) (Req 3.10). `invalid_response` and `too_many_rows` are raised elsewhere.
 - **Network scope.** Only the Gemini client is used; no other HTTP code exists in the package (Req 3.11).
 - The `google-genai` import is inside the class, so importing `ghost_reader` works without network or key.
 
@@ -527,7 +527,7 @@ Notes:
 class GhostReaderError(Exception): ...
 class ConfigError(GhostReaderError): ...                 # missing key
 class ImageError(GhostReaderError):  code: Literal["empty","too_large","unsupported_format","undecodable"]
-class ReadError(GhostReaderError):   kind: Literal["timeout","rate_limit","authentication","network","invalid_response","too_many_rows"]
+class ReadError(GhostReaderError):   kind: Literal["timeout","rate_limit","authentication","network","busy","model_unavailable","invalid_response","too_many_rows"]
 class DecisionError(GhostReaderError): fields: list[str]
 class SchemaValidationError(GhostReaderError): errors: list[SchemaError]
 ```
@@ -722,7 +722,7 @@ Consolidations made after the prework:
 | --- | --- | --- |
 | Empty, oversize, non-image, or corrupt image | `ImageError` with a code and message listing JPEG, PNG, WebP or the 10 MB limit; reader not called; nothing saved | 4.2 to 4.4, 4.7 |
 | Missing/blank `GEMINI_API_KEY` | `ConfigError` naming the variable, no client built; MCP startup still succeeds with a stderr warning | 3.4, 12.11, 12.12, 13.8 |
-| Gemini timeout (60 s), rate limit, auth failure, network failure | `ReadError(kind=...)`, one attempt, no retry, no partial rows | 3.10, 10.6 |
+| Gemini timeout (60 s), rate limit, auth failure, network failure, busy (503), model unavailable (404) | `ReadError(kind=...)`, one attempt, no retry, no partial rows | 3.10, 10.6 |
 | Model output is not JSON or fails Pydantic | `ReadError(kind="invalid_response")` with validation details | 3.9 |
 | Unreadable cell, bad enum, bad date, bad money | Cell becomes unclear (`value=None`, `confidence="low"`, `raw_text` kept) | 2.7 to 2.9, 5.x, 6.x |
 | Bad or missing `box_2d` (wrong length, NaN, inf, bool, string) | `box_2d_to_bbox` returns `None`; full-page box with a row warning | 7.6, 7.7 |

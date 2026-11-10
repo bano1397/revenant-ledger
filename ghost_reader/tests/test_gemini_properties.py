@@ -157,7 +157,7 @@ def test_client_errors_never_contain_key(key, cls, code, prefix, suffix, twice) 
         reader.read(PNG, SCHEMA)
     assert len(factory.client.calls) == 1
     _assert_clean(ei.value, reader, key)
-    assert ei.value.kind in {"timeout", "rate_limit", "authentication", "network"}
+    assert ei.value.kind in {"timeout", "rate_limit", "authentication", "network", "busy", "model_unavailable"}
 
 
 # Feature: ghost-reader, Property 22: Errors never contain the API key
@@ -221,7 +221,7 @@ def test_short_keys_are_redacted_but_messages_survive(key: str, code) -> None:
         reader.read(PNG, SCHEMA)
     assert ei.value.message.strip() != ""
     assert ei.value.details and ei.value.details.strip() != ""
-    assert ei.value.kind in {"timeout", "rate_limit", "authentication", "network"}
+    assert ei.value.kind in {"timeout", "rate_limit", "authentication", "network", "busy", "model_unavailable"}
     assert key not in ei.value.message
     assert key not in (ei.value.details or "")
     # A short key can occur in the class name by chance; repr must simply carry no key field.

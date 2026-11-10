@@ -142,6 +142,8 @@ def test_raw_page_keeps_box_2d_raw_then_pipeline_converts():
         (StatusError(429), "rate_limit"),
         (StatusError(401), "authentication"),
         (StatusError(403), "authentication"),
+        (StatusError(503), "busy"),
+        (StatusError(404), "model_unavailable"),
         (StatusError(400, "API key not valid. Please pass a valid API key."), "authentication"),
         (ConnectionError("down"), "network"),
         (StatusError(500), "network"),
@@ -165,6 +167,8 @@ def test_exception_maps_to_kind_with_single_call(exc, kind):
         (StatusError(429), "rate_limit"),
         (StatusError(401), "authentication"),
         (StatusError(403), "authentication"),
+        (StatusError(503), "busy"),
+        (StatusError(404), "model_unavailable"),
         (StatusError(400, "API key not valid"), "authentication"),
         (StatusError(400, "bad request"), "network"),
         (ConnectionError(), "network"),
@@ -290,3 +294,13 @@ def test_live_smoke(monkeypatch):
     result = read_page(PNG, SCHEMA, GeminiReader())
     assert result.model
     assert all(r.status == "proposed" for r in result.rows)
+
+
+@pytest.mark.parametrize("status", [503, 404])
+def test_busy_and_model_unavailable_leak_no_key(status):
+    client = FakeClient(exc=StatusError(status, f"upstream said {KEY}"))
+    with pytest.raises(ReadError) as ei:
+        _reader(client).read(PNG, SCHEMA)
+    assert len(client.calls) == 1
+    assert KEY not in ei.value.message
+    assert KEY not in (ei.value.details or "")

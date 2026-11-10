@@ -208,6 +208,8 @@ Ghost Reader is built in Python 3.12+ as a standalone package under `ghost_reade
     - Prompt contains the no-guess instruction and the `box_2d` format; structured JSON requested with `box_2d` in the response schema; each fake exception maps to its kind with exactly one client call; `GeminiReader().model` follows `resolve_model`
     - _Requirements: 3.2, 3.6, 3.7, 3.8, 3.10_
 
+  - Note: the page-review change (`.kiro/specs/page-review`, task 1) later added two classifier kinds, HTTP 503 as `busy` and HTTP 404 as `model_unavailable` (Req 3.10). The checkboxes above are unchanged.
+
 - [x] 11. Add bundled schemas
   - [x] 11.1 Create bundled YAML files and `bundled.py`
     - `schemas/khata.yaml`: date (date), customer (text), item (text), amount (integer_money), type (enum `udhaar`, `jama`); hints `urdu`, `roman_urdu`, `english`; description of at most 200 characters

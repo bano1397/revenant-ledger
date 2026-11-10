@@ -91,7 +91,7 @@ Note (not a requirement): in day-1 testing with the default model, amounts on Ur
 7. THE Gemini_Reader SHALL instruct the model to return null for any value that cannot be read, and to avoid guessing, so that no value is invented.
 8. WHEN the Gemini_Reader receives a model response, THE Gemini_Reader SHALL request a structured JSON response whose schema declares `box_2d` as the per-row location in the Box_2D native format, and validate it with a Pydantic model before returning any reading.
 9. IF the model response is not valid JSON or fails Pydantic validation, THEN THE Gemini_Reader SHALL raise a read error that includes the validation failure details and returns zero rows (no partial rows).
-10. IF the Gemini API call fails or does not complete within 60 seconds, THEN THE Gemini_Reader SHALL raise a read error whose failure kind is exactly one of timeout, rate limit, authentication, or network, with no retry and no partial rows.
+10. IF the Gemini API call fails or does not complete within 60 seconds, THEN THE Gemini_Reader SHALL raise a read error whose failure kind is exactly one of timeout, rate limit, authentication, network, busy, or model unavailable, with no retry and no partial rows.
 11. THE Ghost_Reader SHALL send page images only to the Gemini API and to no other third-party endpoint.
 12. THE `.env.example` file SHALL list `GEMINI_API_KEY` by name with no value, and SHALL list `GHOST_READER_MODEL` by name with no value as an optional variable.
 13. IF an explicit model argument or `GHOST_READER_MODEL` is unset, empty, or only whitespace, THEN THE Model_Resolver SHALL skip that level and use the next level.

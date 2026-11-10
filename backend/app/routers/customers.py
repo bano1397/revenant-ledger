@@ -19,19 +19,19 @@ from app.schemas.customer import (
 )
 from app.services.audit_writer import write_audit
 from app.services.balance import compute_balance_and_overdue
+from app.services.customer_service import (
+    alias_snapshot,
+    create_alias_record,
+    create_customer_record,
+    customer_snapshot,
+)
 
 router = APIRouter(prefix="/customers", tags=["customers"])
 
 ACTOR = "shopkeeper"
 
 
-def _snapshot(c: Customer) -> dict:
-    return {
-        "id": c.id,
-        "name": c.name,
-        "created_at": c.created_at.isoformat() if c.created_at else None,
-        "deleted": bool(c.deleted),
-    }
+_snapshot = customer_snapshot
 
 
 def _get_active_customer(db: Session, customer_id: str) -> Customer:
@@ -43,12 +43,7 @@ def _get_active_customer(db: Session, customer_id: str) -> Customer:
 
 @router.post("", response_model=CustomerRead, status_code=201)
 def create_customer(body: CustomerCreate, db: Session = Depends(get_db)) -> Customer:
-    customer = Customer(name=body.name)
-    db.add(customer)
-    db.flush()  # assigns id and defaults
-    write_audit(
-        db, "customer.create", customer.id, "customer", ACTOR, None, _snapshot(customer)
-    )
+    customer = create_customer_record(db, body.name, ACTOR)
     db.commit()
     db.refresh(customer)
     return customer
@@ -111,13 +106,7 @@ def delete_customer(
 # --- Aliases (Req 2.1, 2.2) -------------------------------------------------
 
 
-def _alias_snapshot(a: CustomerAlias) -> dict:
-    return {
-        "id": a.id,
-        "customer_id": a.customer_id,
-        "alias": a.alias,
-        "created_at": a.created_at.isoformat() if a.created_at else None,
-    }
+_alias_snapshot = alias_snapshot
 
 
 @router.post("/{customer_id}/aliases", response_model=AliasRead, status_code=201)
@@ -125,24 +114,7 @@ def create_alias(
     customer_id: str, body: AliasCreate, db: Session = Depends(get_db)
 ) -> CustomerAlias:
     customer = _get_active_customer(db, customer_id)
-    existing = (
-        db.query(CustomerAlias)
-        .filter(
-            CustomerAlias.customer_id == customer.id,
-            CustomerAlias.alias == body.alias,
-        )
-        .first()
-    )
-    if existing is not None:
-        raise app_error(
-            409, "ALIAS_ALREADY_EXISTS", "Alias already exists for this customer"
-        )
-    alias = CustomerAlias(customer_id=customer.id, alias=body.alias)
-    db.add(alias)
-    db.flush()
-    write_audit(
-        db, "alias.create", alias.id, "alias", ACTOR, None, _alias_snapshot(alias)
-    )
+    alias = create_alias_record(db, customer, body.alias)
     db.commit()
     db.refresh(alias)
     return alias

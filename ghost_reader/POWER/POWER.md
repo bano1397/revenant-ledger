@@ -63,6 +63,8 @@ Reads one page image into proposed rows.
 
 Give exactly one of `image_path` or `image_base64`, and exactly one of `schema_name` or `schema_yaml`. The output holds either `result` or `error` (`{type, message}`).
 
+Model-call failures come back as these error types: `timeout`, `rate_limit`, `authentication`, `network`, `busy` (Gemini HTTP 503, try again shortly), `model_unavailable` (Gemini HTTP 404, the model name is not available), `invalid_response` and `too_many_rows`. The message never holds the API key.
+
 ### list_schemas
 
 Lists the bundled schemas. It takes no arguments (`{}`); the output is `{"schemas": [{"name", "description"}], "errors": []}`.

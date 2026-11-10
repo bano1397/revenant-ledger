@@ -201,7 +201,7 @@ def test_config_error_never_contains_a_key_value(monkeypatch: pytest.MonkeyPatch
 # --- reader and image errors ----------------------------------------------
 
 
-@pytest.mark.parametrize("kind", ["timeout", "rate_limit", "authentication", "network", "invalid_response"])
+@pytest.mark.parametrize("kind", ["timeout", "rate_limit", "authentication", "network", "invalid_response", "busy", "model_unavailable"])
 def test_read_errors_become_tool_errors(kind: str) -> None:
     out = _run(
         ReadPageInput(image_base64=PNG_B64, schema_name="khata"),
@@ -209,6 +209,19 @@ def test_read_errors_become_tool_errors(kind: str) -> None:
     )
     assert out.result is None and out.error is not None
     assert out.error.type == kind and kind in out.error.message
+    assert FAKE_KEY not in out.model_dump_json()
+
+
+@pytest.mark.parametrize("kind", ["busy", "model_unavailable"])
+def test_new_kinds_leak_no_key_from_environment(kind: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("GEMINI_API_KEY", FAKE_KEY)
+    out = _run(
+        ReadPageInput(image_base64=PNG_B64, schema_name="khata"),
+        FakeReader(error=ReadError(f"Gemini request failed: {kind}", kind=kind)),
+    )
+    assert out.result is None and out.error is not None
+    assert out.error.type == kind
+    assert FAKE_KEY not in out.model_dump_json()
 
 
 def test_empty_image_is_tool_error() -> None:

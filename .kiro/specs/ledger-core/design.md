@@ -327,7 +327,7 @@ class AuditRecord(Base):
     id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
     action_type = Column(String, nullable=False)          # e.g. "entry.confirm"
     record_id = Column(String, nullable=False)            # ID of the affected record
-    record_type = Column(String, nullable=False)          # "customer" | "entry" | "alias"
+    record_type = Column(String, nullable=False)          # "customer" | "entry" | "alias" | "page" | "page_row" | "import"
     actor = Column(String, nullable=False)                # "shopkeeper" | "system"
     timestamp = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
     snapshot_before = Column(Text, nullable=True)         # JSON string
@@ -760,6 +760,8 @@ def write_audit(
 | `entry.update` | PATCH /entries/{id} |
 | `entry.delete` | DELETE /entries/{id} |
 | `entry.reassign` | merge cascade — actor "system" |
+
+The page-review spec writes further action types with the same `write_audit` helper: `page.upload`, `page.create`, `page.read_failed` (record type `page`), `page_row.create`, `page_row.update`, `page_row.confirm`, `page_row.reject`, `page_row.restore`, `page_row.link_customer` (record type `page_row`) and `import.create` (record type `import`). Actors are `"shopkeeper"` or `"system"`. See the ledger-core requirements Glossary for the table.
 
 ### JSON Snapshot Format
 

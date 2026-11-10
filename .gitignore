@@ -13,6 +13,11 @@ dev.db
 .hypothesis/
 *.db
 
+# Page review runtime data
+backend/corrections/
+backend/page_images/
+.pytest_tmp/
+
 # Node
 node_modules/
 .next/

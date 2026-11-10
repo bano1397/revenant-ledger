@@ -1,6 +1,8 @@
 """FastAPI application entry point for ledger-core."""
 
 import logging
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from http import HTTPStatus
 from typing import Any
 
@@ -9,11 +11,57 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.routers import audit, balances, customers, entries, summary
+from app import dependencies
+from app.config import BODY_SLACK_BYTES, MAX_IMAGE_BYTES, MAX_IMPORT_BYTES
+from app.middleware import BodySizeLimitMiddleware
+from app.services import import_service
+from app.routers import (
+    audit,
+    balances,
+    customers,
+    entries,
+    imports,
+    matches,
+    pages,
+    summary,
+)
 
 logger = logging.getLogger("ghost_khata")
 
-app = FastAPI(title="Ghost Khata ledger-core")
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    """Startup recovery of interrupted page reads; never blocks startup."""
+    try:
+        settings = dependencies.get_settings()
+        if settings.recover_on_startup:
+            session_factory = dependencies.get_session_factory()
+            import_service.recover(session_factory)
+            runner = dependencies.get_import_runner(
+                session_factory,
+                dependencies.get_image_store(settings),
+                dependencies.get_gateway(
+                    dependencies.get_reader_factory(settings),
+                    dependencies.get_sleeper(),
+                    settings,
+                ),
+                dependencies.get_clock(),
+            )
+            runner.kick()
+    except Exception as exc:  # a missing schema or config only logs
+        logger.warning("startup recovery skipped: %s", type(exc).__name__)
+    yield
+
+
+app = FastAPI(title="Ghost Khata ledger-core", lifespan=lifespan)
+app.add_middleware(
+    BodySizeLimitMiddleware,
+    max_image_bytes=MAX_IMAGE_BYTES,
+    max_import_bytes=MAX_IMPORT_BYTES,
+    slack_bytes=BODY_SLACK_BYTES,
+)
+app.include_router(pages.router)
+app.include_router(imports.router)
+app.include_router(matches.router)
 app.include_router(customers.router)
 app.include_router(entries.router)
 app.include_router(balances.router)
@@ -21,8 +69,37 @@ app.include_router(summary.router)
 app.include_router(audit.router)
 
 
-def _error_body(error_code: str, message: str) -> dict[str, str]:
-    return {"error_code": error_code, "message": message}
+_PASS_THROUGH_KEYS = (
+    "message_ur",
+    "page_id",
+    "retry_after_seconds",
+    "missing_fields",
+    "rejected_files",
+)
+_PAGE_REVIEW_PREFIXES = ("/pages", "/imports", "/customer-matches")
+
+
+def _error_body(
+    error_code: str, message: str, extra: dict[str, Any] | None = None
+) -> dict[str, Any]:
+    body: dict[str, Any] = {"error_code": error_code, "message": message}
+    if extra:
+        for key in _PASS_THROUGH_KEYS:
+            if key in extra and extra[key] is not None:
+                body[key] = extra[key]
+    return body
+
+
+def _catalog_message_ur(error_code: str) -> str | None:
+    """Urdu text for a code, or None when the catalog is unavailable or lacks it."""
+    try:
+        from app.services.messages import CATALOG
+    except ImportError:
+        return None
+    for code, message in CATALOG.items():
+        if str(code) == error_code:
+            return message.ur
+    return None
 
 
 def _generic_code(status_code: int) -> str:
@@ -42,7 +119,7 @@ async def http_exception_handler(
         and isinstance(detail.get("error_code"), str)
         and isinstance(detail.get("message"), str)
     ):
-        body = _error_body(detail["error_code"], detail["message"])
+        body = _error_body(detail["error_code"], detail["message"], detail)
     else:
         message = detail if isinstance(detail, str) else "Request failed"
         body = _error_body(_generic_code(exc.status_code), message)
@@ -70,6 +147,9 @@ def _classify(err: dict[str, Any]) -> tuple[str, str]:
         if kind == "int_from_float" or isinstance(err.get("input"), float):
             return "FLOAT_MONEY_VALUE", f"Field '{field}' must be an integer number of paisa, not a decimal"
         return "INVALID_AMOUNT", f"Field '{field}' must be a positive integer number of paisa"
+    if kind == "extra_forbidden":
+        # An unknown key is never a bad date, even if its name contains "date".
+        return "VALIDATION_ERROR", f"Field '{field}' is not allowed"
     if "date" in field:
         return "INVALID_DATE_FORMAT", f"Field '{field}' must be a date in YYYY-MM-DD format"
     if "month" in field:
@@ -86,7 +166,12 @@ async def validation_exception_handler(
         code, message = _classify(errors[0])
     else:
         code, message = "VALIDATION_ERROR", "Request validation failed"
-    return JSONResponse(status_code=422, content=_error_body(code, message))
+    extra: dict[str, Any] | None = None
+    if request.url.path.startswith(_PAGE_REVIEW_PREFIXES):
+        message_ur = _catalog_message_ur(code)
+        if message_ur is not None:
+            extra = {"message_ur": message_ur}
+    return JSONResponse(status_code=422, content=_error_body(code, message, extra))
 
 
 @app.exception_handler(Exception)

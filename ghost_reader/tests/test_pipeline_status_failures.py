@@ -118,7 +118,7 @@ def test_property_11_no_database_or_file_io(page: RawPage) -> None:
 
 _READ_ERRORS = [
     ReadError("boom", kind=k)
-    for k in ("timeout", "rate_limit", "authentication", "network", "invalid_response")
+    for k in ("timeout", "rate_limit", "authentication", "network", "invalid_response", "busy", "model_unavailable")
 ]
 _ANY_ERROR = st.one_of(
     st.sampled_from(_READ_ERRORS),

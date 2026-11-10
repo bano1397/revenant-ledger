@@ -16,7 +16,7 @@ Scope for this spec: single-shopkeeper mode. Authentication and multi-tenancy ar
 - **Customer**: A person or entity that has a running credit/payment relationship with the shopkeeper.
 - **Alias**: An alternate name or spelling used to refer to a Customer (e.g., a nickname or Roman-Urdu transliteration of an Urdu name).
 - **Entry**: A single ledger line representing either an udhaar (credit given) or a jama (payment received).
-- **Source**: The origin of an Entry — either `"manual"` (typed directly by the shopkeeper) or a photo reference string (e.g., `"photo:page3:row7"`).
+- **Source**: The origin of an Entry — either `"manual"` (typed directly by the shopkeeper) or a photo reference string (e.g., `"page:<page_id>:row<n>"`).
 - **Proposed_Entry**: An Entry in `"proposed"` status that has not yet been confirmed; excluded from all balance calculations.
 - **Confirmed_Entry**: An Entry in `"confirmed"` status that is included in balance calculations.
 - **Udhaar**: An Entry of type `"udhaar"` — credit given to a customer (money owed to the shopkeeper).
@@ -34,6 +34,21 @@ Scope for this spec: single-shopkeeper mode. Authentication and multi-tenancy ar
 - **Force_Flag**: An explicit boolean parameter in an API request that overrides a safety check (e.g., deleting a customer with a non-zero Balance).
 - **amount_paisa**: The canonical money field — an integer count of paisa (1 rupee = 100 paisa). Floats are never used for money.
 - **ISO_8601_Date**: A date string in `YYYY-MM-DD` format.
+
+**Audit_Record action types added by page-review.** These are written by the page-review spec (see its requirements 1.22, 1.23, 3.19, 3.23, 3.24 and 4.9) and use the same Audit_Record fields as the ledger-core action types. Their Actor is `"shopkeeper"` or `"system"`, as set by page-review.
+
+| Action type | Record type |
+| --- | --- |
+| `page.upload` | `page` |
+| `page.create` | `page` |
+| `page.read_failed` | `page` |
+| `page_row.create` | `page_row` |
+| `page_row.update` | `page_row` |
+| `page_row.confirm` | `page_row` |
+| `page_row.reject` | `page_row` |
+| `page_row.restore` | `page_row` |
+| `page_row.link_customer` | `page_row` |
+| `import.create` | `import` |
 
 ---
 

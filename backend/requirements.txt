@@ -7,3 +7,6 @@ psycopg2-binary==2.9.13
 pytest==9.2.0
 hypothesis==6.170.15
 httpx==0.28.1
+-e ../ghost_reader
+python-multipart==0.0.33
+Pillow==12.3.0
