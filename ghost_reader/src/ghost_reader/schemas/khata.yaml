@@ -1,0 +1,20 @@
+name: khata
+description: Customer credit ledger (khata). Each line is a date, customer, item, amount and whether credit was given (udhaar) or payment received (jama).
+columns:
+  - name: date
+    type: date
+  - name: customer
+    type: text
+  - name: item
+    type: text
+  - name: amount
+    type: integer_money
+  - name: type
+    type: enum
+    values:
+      - udhaar
+      - jama
+language_hints:
+  - urdu
+  - roman_urdu
+  - english

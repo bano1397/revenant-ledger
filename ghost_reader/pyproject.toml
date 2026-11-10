@@ -21,6 +21,9 @@ test = [
     "hypothesis>=6.100,<7",
 ]
 
+[project.scripts]
+ghost-reader-mcp = "ghost_reader.mcp_server:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
@@ -30,3 +33,6 @@ ghost_reader = ["schemas/*.yaml"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--basetemp=.pytest_tmp"
+markers = [
+    "live: calls the real Gemini API; skipped unless GEMINI_API_KEY and GHOST_READER_LIVE are set",
+]

@@ -23,11 +23,29 @@ class ImageError(GhostReaderError):
 
 
 class ReadError(GhostReaderError):
-    """The vision model call failed or returned unusable output."""
+    """The vision model call failed or returned unusable output.
+
+    ``kind`` names the failure, for example ``timeout``, ``rate_limit``,
+    ``authentication``, ``network``, ``invalid_response`` or ``too_many_rows``.
+    """
+
+    def __init__(self, message: str = "", kind: str = "read_error", details: str | None = None) -> None:
+        super().__init__(message or kind)
+        self.kind = kind
+        self.details = details
+        self.message = message or kind
 
 
 class DecisionError(GhostReaderError):
-    """A review decision is invalid or cannot be applied."""
+    """A review decision is invalid or cannot be applied.
+
+    ``fields`` lists the offending column names (empty when not field-specific).
+    """
+
+    def __init__(self, message: str = "", fields: list[str] | None = None) -> None:
+        super().__init__(message or "invalid decision")
+        self.message = message or "invalid decision"
+        self.fields: list[str] = list(fields or [])
 
 
 class SchemaValidationError(GhostReaderError):

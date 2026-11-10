@@ -1,0 +1,15 @@
+name: milk_register
+description: Dairy milk register. Each line is a date, customer, litres delivered (as written) and the amount charged.
+columns:
+  - name: date
+    type: date
+  - name: customer
+    type: text
+  - name: litres
+    type: text
+  - name: amount
+    type: integer_money
+language_hints:
+  - urdu
+  - roman_urdu
+  - english

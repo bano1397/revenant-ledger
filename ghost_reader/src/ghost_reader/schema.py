@@ -19,6 +19,7 @@ from pydantic_core import InitErrorDetails, PydanticCustomError
 MAX_SCHEMA_BYTES = 102_400
 MAX_PAISA = 999_999_999_999
 _RULE_ERROR = "schema_rule"
+_CROSS_ERROR = "schema_cross_rule"
 _VALUE_ERROR_PREFIX = "Value error, "
 
 PaisaDefault = Annotated[StrictInt, Field(ge=0, le=MAX_PAISA)]
@@ -78,9 +79,11 @@ class Column(BaseModel):
         return out
 
 
-def _rule_error(title: str, problems: list[tuple[tuple[Any, ...], str]]) -> ValidationError:
+def _rule_error(
+    title: str, problems: list[tuple[tuple[Any, ...], str]], kind: str = _RULE_ERROR
+) -> ValidationError:
     details = [
-        InitErrorDetails(type=PydanticCustomError(_RULE_ERROR, msg), loc=loc, input=None)
+        InitErrorDetails(type=PydanticCustomError(kind, msg), loc=loc, input=None)
         for loc, msg in problems
     ]
     return ValidationError.from_exception_data(title, details)
@@ -133,7 +136,7 @@ class RegisterSchema(BaseModel):
     def _check_cross_rules(self) -> RegisterSchema:
         problems = _cross_problems(self.model_dump(mode="json"))
         if problems:
-            raise _rule_error("RegisterSchema", problems)
+            raise _rule_error("RegisterSchema", problems, _CROSS_ERROR)
         return self
 
 
@@ -197,7 +200,7 @@ def validate_schema_yaml(text: str) -> SchemaValidation:
         schema = RegisterSchema.model_validate(data)
     except ValidationError as exc:
         # Cross-field rules are reported from raw data below, so skip their model-level copies.
-        errors.extend(_describe(data, e) for e in exc.errors() if e["type"] != _RULE_ERROR)
+        errors.extend(_describe(data, e) for e in exc.errors() if e["type"] != _CROSS_ERROR)
     errors.extend(
         SchemaError(path=".".join(str(p) for p in loc), message=msg, line=None)
         for loc, msg in _cross_problems(data)
