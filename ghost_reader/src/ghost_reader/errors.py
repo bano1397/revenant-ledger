@@ -10,7 +10,16 @@ class ConfigError(GhostReaderError):
 
 
 class ImageError(GhostReaderError):
-    """The input image is missing, unreadable or unsupported."""
+    """The input image is missing, unreadable or unsupported.
+
+    ``code`` is one of ``empty``, ``too_large``, ``unsupported_format`` or
+    ``undecodable``.
+    """
+
+    def __init__(self, code: str = "invalid_image", message: str = "") -> None:
+        super().__init__(message or code)
+        self.code = code
+        self.message = message or code
 
 
 class ReadError(GhostReaderError):

@@ -3,6 +3,10 @@
     "1.2 Write model-resolution tests and the single-literal test": {
       "status": "passed",
       "lastRunTimestamp": 1794244603267
+    },
+    "2.2 Write property test for the Digit_Normaliser": {
+      "status": "passed",
+      "lastRunTimestamp": 1794248436260
     }
   },
   "executionHistory": {
@@ -33,6 +37,11 @@
         "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
         "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
         "timestamp": 1794244562764
+      },
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244876221
       }
     ],
     "2.1 Implement `digits.py` (Digit_Normaliser)": [
@@ -40,6 +49,16 @@
         "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
         "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
         "timestamp": 1794244176036
+      },
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244884889
+      },
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794247596607
       }
     ],
     "2.2 Write property test for the Digit_Normaliser": [
@@ -47,6 +66,16 @@
         "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
         "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
         "timestamp": 1794244176068
+      },
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794248386517
+      },
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794249973706
       }
     ],
     "2.3 Implement `money.py` (Money_Text_Parser)": [
@@ -54,6 +83,11 @@
         "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
         "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
         "timestamp": 1794244176099
+      },
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794249974174
       }
     ],
     "2.4 Write property test for money text conversion": [
@@ -96,6 +130,16 @@
         "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
         "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
         "timestamp": 1794244176277
+      },
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794247614018
+      },
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794247791786
       }
     ],
     "4.2 Write property test for schema round-trip": [
@@ -131,6 +175,16 @@
         "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
         "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
         "timestamp": 1794244176411
+      },
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794247798004
+      },
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794247872652
       }
     ],
     "6.2 Write property test for ReadResult JSON round-trip": [
@@ -152,6 +206,16 @@
         "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
         "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
         "timestamp": 1794244176482
+      },
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794247878658
+      },
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794247966081
       }
     ],
     "6.5 Write box_2d conversion unit tests and property test": [
@@ -215,6 +279,16 @@
         "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
         "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
         "timestamp": 1794244176724
+      },
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794247973019
+      },
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794248376788
       }
     ],
     "8.2 Write property test and unit tests for image handling": [
@@ -362,6 +436,13 @@
         "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
         "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
         "timestamp": 1794244177389
+      }
+    ],
+    "1. Scaffold the package and configuration": [
+      {
+        "executionId": "60a52d79-258d-428c-a691-f8800b0cbf3f",
+        "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
+        "timestamp": 1794244876254
       }
     ]
   }

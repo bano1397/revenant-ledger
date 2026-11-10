@@ -6,7 +6,7 @@ Ghost Reader is built in Python 3.12+ as a standalone package under `ghost_reade
 
 ## Tasks
 
-- [ ] 1. Scaffold the package and configuration
+- [x] 1. Scaffold the package and configuration
   - [x] 1.1 Create package skeleton, config, errors and test harness
     - Create `ghost_reader/pyproject.toml` with `requires-python >=3.12`, bounded runtime deps (`pydantic`, `pyyaml`, `pillow`, `google-genai`, `mcp`), test extras (`pytest`, `hypothesis`), package data for `schemas/*.yaml`
     - Create `src/ghost_reader/__init__.py`, `errors.py` (GhostReaderError, ConfigError, ImageError, ReadError, DecisionError, SchemaValidationError)
@@ -16,7 +16,7 @@ Ghost Reader is built in Python 3.12+ as a standalone package under `ghost_reade
     - Update the repo `.env.example` to list `GEMINI_API_KEY=` and `GHOST_READER_MODEL=` with no values and a comment that blank means the package default
     - _Requirements: 3.2, 3.12, 3.13, 3.14, 13.7, 14.2, 14.5, 14.6, 15.8_
 
-  - [-] 1.2 Write model-resolution tests and the single-literal test
+  - [x] 1.2 Write model-resolution tests and the single-literal test
     - **Property 27: Model resolution precedence**
     - **Validates: Requirements 3.2, 3.13, 15.13**
     - Hypothesis test over explicit argument and `GHOST_READER_MODEL` each drawn from `None`, empty, whitespace, or a name; result is never blank
@@ -26,15 +26,15 @@ Ghost Reader is built in Python 3.12+ as a standalone package under `ghost_reade
     - _Requirements: 3.13, 3.14, 14.6, 15.13, 15.14_
 
 - [ ] 2. Implement digit normalisation and money parsing
-  - [~] 2.1 Implement `digits.py` (Digit_Normaliser)
+  - [x] 2.1 Implement `digits.py` (Digit_Normaliser)
     - `normalise_digits(text)` using one `str.maketrans` table mapping U+0660 to U+0669 and U+06F0 to U+06F9 to ASCII; length-preserving, all other characters unchanged
     - _Requirements: 2.4, 6.1_
 
-  - [~] 2.2 Write property test for the Digit_Normaliser
+  - [x] 2.2 Write property test for the Digit_Normaliser
     - **Property 4: Digit_Normaliser is digit-wise and leaves other characters alone**
     - **Validates: Requirements 2.4, 6.1**
 
-  - [~] 2.3 Implement `money.py` (Money_Text_Parser)
+  - [-] 2.3 Implement `money.py` (Money_Text_Parser)
     - `MoneyParse` model and `parse_money_text(text)`: normalise digits, strip Currency_Markers (`Rs`, `Rs.` case-insensitive, `روپے`, `/-`) and whitespace, strip `,` and `،`, require ASCII digits only, then `int(digits) * 100`; no floats anywhere
     - Return `paisa=None` with `raw_text` kept for empty, non-digit, negative, decimal, or over 999,999,999,999 paisa input
     - _Requirements: 2.1, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9_
@@ -65,7 +65,7 @@ Ghost Reader is built in Python 3.12+ as a standalone package under `ghost_reade
     - **Validates: Requirements 6.2, 6.3, 6.5, 6.6, 6.7, 6.8**
 
 - [ ] 4. Implement the Register_Schema and validator
-  - [~] 4.1 Implement `schema.py`
+  - [x] 4.1 Implement `schema.py`
     - `ColumnType`, `LanguageHint`, `Column` (enum values 1 to 100 unique, `StrictInt` `default`/`example` for money), `RegisterSchema` (1 to 50 columns, unique names case-sensitive, 0 to 3 unique hints, `total_of` rules for more than one money column)
     - `validate_schema_yaml(text)` returning `SchemaValidation(schema_, errors)`: empty / over 100 KB / non-mapping checks, `yaml.safe_load` with 1-based line number from `MarkedYAMLError`, all Pydantic errors collected with field paths, no schema object when any error exists
     - `dump_schema_yaml(schema)` using `yaml.safe_dump(allow_unicode=True, sort_keys=False)`
@@ -89,7 +89,7 @@ Ghost Reader is built in Python 3.12+ as a standalone package under `ghost_reade
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 6. Implement models, boxes, cells and arithmetic
-  - [~] 6.1 Implement `models.py`
+  - [x] 6.1 Implement `models.py`
     - Frozen Pydantic models: `BBox` (0 to 1, no inf/nan, min <= max), `Cell` (`unclear == (value is None)`, unclear implies `low`), `ProposedRow`, `ArithmeticFlag`, `ReadResult` (including optional `model`, row limit 200, warning limits, line numbers 1..n); `PaisaInt` as `StrictInt` in range
     - Add `validate_cell_for_column(cell, column)`
     - _Requirements: 2.1, 2.2, 5.1, 5.2, 7.1, 7.2, 7.3, 10.1, 10.2, 10.4, 10.5, 3.15_
@@ -104,7 +104,7 @@ Ghost Reader is built in Python 3.12+ as a standalone package under `ghost_reade
     - **Validates: Requirements 2.2, 2.3, 15.1**
     - Cover Money_Column cell values in `Cell`/`ReadResult`, and `default`/`example` in the schema validator; error names the column
 
-  - [~] 6.4 Implement `boxes.py`
+  - [x] 6.4 Implement `boxes.py`
     - `box_2d_to_bbox(box_2d)`: accept only a list/tuple of exactly four finite non-bool numbers `[y_min, x_min, y_max, x_max]`, divide by 1000 and reorder to x_min, y_min, x_max, y_max; otherwise return `None`; never raises; no range clamping here
     - `sanitise_bbox(raw)` returning `(BBox, location_known)`: accept mapping or four-number list; non-finite, non-numeric or short input gives the full page and `location_known=False`; clamp to [0, 1] then swap inverted pairs
     - _Requirements: 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.9, 7.10, 7.11_
@@ -145,7 +145,7 @@ Ghost Reader is built in Python 3.12+ as a standalone package under `ghost_reade
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 8. Implement image handling, reader interface, fake reader and pipeline
-  - [~] 8.1 Implement `images.py`
+  - [x] 8.1 Implement `images.py`
     - `prepare_image(data)`: empty, over 10,485,760 bytes, unsupported format (by content via Pillow), or undecodable data raises `ImageError` with the matching code and message (lists JPEG, PNG, WebP; 10 MB limit; retake the photo); JPEG with EXIF orientation 2 to 8 is transposed upright and re-encoded, otherwise bytes are returned unchanged
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7_
 
