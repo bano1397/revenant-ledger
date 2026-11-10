@@ -2,7 +2,7 @@
 
 from collections.abc import Mapping
 
-DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_MODEL = "gemini-3.8-flash"
 MODEL_ENV_VAR = "GHOST_READER_MODEL"
 
 

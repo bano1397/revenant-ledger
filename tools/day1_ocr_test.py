@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "test_data"
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 
 PROMPT = """You are reading one page of a handwritten shop ledger (khata) from Pakistan.
 It may be in Urdu (Nastaliq, right-to-left, Urdu digits), Roman Urdu or English.

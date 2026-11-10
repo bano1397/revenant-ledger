@@ -83,7 +83,7 @@ Note (not a requirement): in day-1 testing with the default model, amounts on Ur
 #### Acceptance Criteria
 
 1. THE Ghost_Reader SHALL define a Page_Reader interface with a method that accepts image bytes and a Register_Schema and returns raw cell readings, where each reading carries a value (or null) and a `confidence` of `high`, `medium` or `low`.
-2. THE Gemini_Reader SHALL implement the Page_Reader interface using a Gemini vision model whose name the Model_Resolver selects: the explicit argument if it is not blank, else the value of `GHOST_READER_MODEL` if it is not blank, else the default model name `gemini-2.5-flash`.
+2. THE Gemini_Reader SHALL implement the Page_Reader interface using a Gemini vision model whose name the Model_Resolver selects: the explicit argument if it is not blank, else the value of `GHOST_READER_MODEL` if it is not blank, else the default model name `gemini-3.8-flash`.
 3. THE Gemini_Reader SHALL read the API key from the environment variable `GEMINI_API_KEY` and SHALL NOT contain the key value in source code, logs, or error messages.
 4. IF the environment variable `GEMINI_API_KEY` is missing, empty, or contains only whitespace, THEN THE Gemini_Reader SHALL raise a configuration error that names the variable, does not include any key value, and makes zero network calls.
 5. THE Ghost_Reader SHALL provide a Fake_Reader that implements the Page_Reader interface and returns configured readings without a network call.

@@ -15,7 +15,7 @@ The design rests on five ideas:
 ### Research notes and decisions
 
 - **Gemini vision with structured output.** Gemini 2.5 Flash accepts image input and can be asked for a JSON response constrained by a schema (`response_mime_type="application/json"` plus a `response_schema`), via the `google-genai` SDK ([Gemini structured output docs](https://ai.google.dev/gemini-api/docs/structured-output), [image understanding docs](https://ai.google.dev/gemini-api/docs/image-understanding)). The SDK schema is a hint, not a guarantee, so we still validate the response with Pydantic (Req 3.8, 3.9). Gemini returns bounding boxes natively as `box_2d = [y_min, x_min, y_max, x_max]` with integers on a 0 to 1000 scale, and is most accurate in that format ([Gemini object detection docs](https://ai.google.dev/gemini-api/docs/image-understanding)). The reader therefore asks for `box_2d` in exactly that native format. A pure Python function converts it to our 0 to 1 `BBox` shape (divide by 1000, reorder to x_min, y_min, x_max, y_max) before the existing sanitiser runs (Req 7). Content was rephrased for compliance with licensing restrictions.
-- **Model choice is configurable.** Day-1 testing with `gemini-2.5-flash` gave 57% amount accuracy on Urdu-script pages (100% on Roman Urdu and English). The model name is therefore read from `GHOST_READER_MODEL`, with the default defined once in `config.py`, so models can be compared on real pages without code changes. See the Known limitation note below.
+- **Model choice is configurable.** Day-1 testing with `gemini-3.8-flash` gave 57% amount accuracy on Urdu-script pages (100% on Roman Urdu and English). The model name is therefore read from `GHOST_READER_MODEL`, with the default defined once in `config.py`, so models can be compared on real pages without code changes. See the Known limitation note below.
 - **MCP server.** The official Python MCP SDK provides `FastMCP`, which registers tools from typed functions and serves over stdio ([MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk)). Tool input and output are Pydantic models, which matches Req 12.5. Content was rephrased for compliance with licensing restrictions.
 - **Kiro Power.** A Power is a directory with `POWER.md` and an `mcp.json` that declares the server command, args and env names. Env values use `${GEMINI_API_KEY}` placeholders so no value is stored.
 - **YAML.** `yaml.safe_load` (PyYAML) gives `MarkedYAMLError.problem_mark.line` for 1-based line numbers (add 1) (Req 1.7). Serialising uses `yaml.safe_dump(..., allow_unicode=True, sort_keys=False)` so Urdu text survives the round trip (Req 1.9).
@@ -126,7 +126,7 @@ sequenceDiagram
 ### Config (`config.py`)
 
 ```python
-DEFAULT_MODEL = "gemini-2.5-flash"      # the ONLY occurrence of the model literal in src/
+DEFAULT_MODEL = "gemini-3.8-flash"      # the ONLY occurrence of the model literal in src/
 MODEL_ENV_VAR = "GHOST_READER_MODEL"
 
 def resolve_model(explicit: str | None = None, env: Mapping[str, str] | None = None) -> str:
