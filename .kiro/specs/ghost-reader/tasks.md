@@ -241,7 +241,7 @@ Ghost Reader is built in Python 3.12+ as a standalone package under `ghost_reade
     - Subprocess smoke test: launch `ghost-reader-mcp` with no key, confirm the stderr warning and a tool list within 5 seconds
     - _Requirements: 12.1, 12.2, 12.3, 12.11, 12.12, 13.8_
 
-- [ ] 14. Package the Kiro Power
+- [x] 14. Package the Kiro Power
   - [x] 14.1 Create `POWER/POWER.md`, `POWER/mcp.json` and the console script
     - `POWER.md`: name, description of at most 300 characters, at least 3 keywords, usage for each of the three tools, a statement that every row is `proposed` and needs human confirmation, `GEMINI_API_KEY` as required and `GHOST_READER_MODEL` as optional, exactly one worked khata example with `confidence` per field
     - `mcp.json`: start `ghost-reader-mcp` over stdio with `env` placeholders `${GEMINI_API_KEY}` and `${GHOST_READER_MODEL}` only
@@ -252,11 +252,11 @@ Ghost Reader is built in Python 3.12+ as a standalone package under `ghost_reade
     - `POWER.md` fields and limits, one khata example, proposed-only statement; `mcp.json` command and placeholders with no values; console script entry present; `.env.example` lists both names with no values
     - _Requirements: 3.12, 13.1 to 13.7_
 
-  - [ ] 14.3 Write static and independence checks
+  - [x] 14.3 Write static and independence checks
     - Scan every `.py` file for imports from the Ghost Khata `app` package (expect zero); scan the repo for key-like values; assert bounded versions for every dependency in `pyproject.toml`; assert the suite makes no outbound connections with `GEMINI_API_KEY` unset
     - _Requirements: 13.7, 14.1, 14.2, 14.4, 14.5_
 
-- [~] 15. Final checkpoint - Ensure all tests pass
+- [x] 15. Final checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes
