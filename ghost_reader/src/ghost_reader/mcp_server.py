@@ -12,6 +12,7 @@ import binascii
 import os
 import sys
 from collections.abc import Callable
+from typing import Annotated
 
 from mcp.server.fastmcp import FastMCP
 from pydantic import BaseModel, Field
@@ -203,7 +204,30 @@ def build_server(reader_factory: ReaderFactory | None = None) -> FastMCP:
         "image_path or image_base64 (max 10 MB) and exactly one of schema_name or schema_yaml "
         "(max 100 KB). Every row is 'proposed' and needs human confirmation."
     ))
-    def read_page(inp: ReadPageInput) -> ReadPageOutput:
+    def read_page(
+        image_path: Annotated[
+            str | None, Field(description="Path to the page photo on disk. Give this or image_base64, not both.")
+        ] = None,
+        image_base64: Annotated[
+            str | None, Field(description="Base64-encoded page photo (max 10 MB). Give this or image_path, not both.")
+        ] = None,
+        schema_name: Annotated[
+            str | None, Field(description="Name of a bundled schema (see list_schemas). Give this or schema_yaml.")
+        ] = None,
+        schema_yaml: Annotated[
+            str | None, Field(description="Inline register schema YAML (max 100 KB). Give this or schema_name.")
+        ] = None,
+        year: Annotated[
+            int | None, Field(description="Year used to complete dates written without a year.")
+        ] = None,
+    ) -> ReadPageOutput:
+        inp = ReadPageInput(
+            image_path=image_path,
+            image_base64=image_base64,
+            schema_name=schema_name,
+            schema_yaml=schema_yaml,
+            year=year,
+        )
         return read_page_tool(inp, reader_factory)
 
     @mcp.tool(name="list_schemas", description="List the bundled register schemas (name and description).")
@@ -211,8 +235,10 @@ def build_server(reader_factory: ReaderFactory | None = None) -> FastMCP:
         return list_schemas_tool()
 
     @mcp.tool(name="validate_schema", description="Validate register schema YAML and list any errors.")
-    def validate_schema(inp: ValidateSchemaInput) -> ValidateSchemaOutput:
-        return validate_schema_tool(inp)
+    def validate_schema(
+        schema_yaml: Annotated[str, Field(description="Register schema YAML text to validate.")],
+    ) -> ValidateSchemaOutput:
+        return validate_schema_tool(ValidateSchemaInput(schema_yaml=schema_yaml))
 
     return mcp
 

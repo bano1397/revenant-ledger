@@ -330,6 +330,16 @@ def test_exactly_three_tools_with_input_schemas() -> None:
     assert "schema_yaml" in json.dumps(by_name["validate_schema"].inputSchema)
 
 
+def test_input_schemas_are_flat_with_no_inp() -> None:
+    tools = {t.name: t for t in asyncio.run(build_server().list_tools())}
+    props = tools["read_page"].inputSchema["properties"]
+    assert {"image_path", "image_base64", "schema_name", "schema_yaml", "year"} <= set(props)
+    assert "schema_yaml" in tools["validate_schema"].inputSchema["properties"]
+    for tool in tools.values():
+        assert "inp" not in tool.inputSchema.get("properties", {})
+        assert "inp" not in tool.inputSchema.get("required", [])
+
+
 def test_call_list_schemas_through_server() -> None:
     data = _call(build_server(), "list_schemas", {})
     out = ListSchemasOutput.model_validate(data)
@@ -339,16 +349,16 @@ def test_call_list_schemas_through_server() -> None:
 def test_call_validate_schema_through_server() -> None:
     server = build_server()
     good = ValidateSchemaOutput.model_validate(
-        _call(server, "validate_schema", {"inp": {"schema_yaml": "name: t\ncolumns:\n  - name: a\n    type: text\n"}})
+        _call(server, "validate_schema", {"schema_yaml": "name: t\ncolumns:\n  - name: a\n    type: text\n"})
     )
     assert good.valid is True
-    bad = ValidateSchemaOutput.model_validate(_call(server, "validate_schema", {"inp": {"schema_yaml": ""}}))
+    bad = ValidateSchemaOutput.model_validate(_call(server, "validate_schema", {"schema_yaml": ""}))
     assert bad.valid is False and bad.errors
 
 
 def test_call_read_page_through_server_with_fake_reader() -> None:
     server = build_server(reader_factory=lambda: FakeReader(_page()))
-    data = _call(server, "read_page", {"inp": {"image_base64": PNG_B64, "schema_name": "khata"}})
+    data = _call(server, "read_page", {"image_base64": PNG_B64, "schema_name": "khata"})
     out = ReadPageOutput.model_validate(data)
     assert out.error is None and out.result is not None
     assert len(out.result.rows) == 2
@@ -392,12 +402,12 @@ async def _smoke(errlog_path: Path) -> dict[str, Any]:
                 seen["list"] = json.loads(listed.content[0].text)
 
                 valid = await session.call_tool(
-                    "validate_schema", {"inp": {"schema_yaml": "name: t\ncolumns:\n  - name: a\n    type: text\n"}}
+                    "validate_schema", {"schema_yaml": "name: t\ncolumns:\n  - name: a\n    type: text\n"}
                 )
                 seen["validate"] = json.loads(valid.content[0].text)
 
                 read = await session.call_tool(
-                    "read_page", {"inp": {"image_base64": PNG_B64, "schema_name": "khata"}}
+                    "read_page", {"image_base64": PNG_B64, "schema_name": "khata"}
                 )
                 seen["read"] = json.loads(read.content[0].text)
     return seen

@@ -43,14 +43,14 @@ Run this from the repository root, or install from the package index if it is pu
 
 ## Tools
 
-Every tool takes a single object parameter named `inp`. Arguments are therefore wrapped like `{"inp": {...}}`.
+Arguments are flat: each field is a top-level argument of the tool, with no wrapper object.
 
 ### read_page
 
 Reads one page image into proposed rows.
 
 ```json
-{"inp": {"image_path": "/path/to/page.jpg", "schema_name": "khata"}}
+{"image_path": "/path/to/page.jpg", "schema_name": "khata"}
 ```
 
 | Field | Type | Notes |
@@ -65,14 +65,14 @@ Give exactly one of `image_path` or `image_base64`, and exactly one of `schema_n
 
 ### list_schemas
 
-Lists the bundled schemas. Call it with `{"inp": {}}` or no arguments; the output is `{"schemas": [{"name", "description"}], "errors": []}`.
+Lists the bundled schemas. It takes no arguments (`{}`); the output is `{"schemas": [{"name", "description"}], "errors": []}`.
 
 ### validate_schema
 
 Checks a register schema before you use it.
 
 ```json
-{"inp": {"schema_yaml": "name: my_register\ncolumns: ..."}}
+{"schema_yaml": "name: my_register\ncolumns: ..."}
 ```
 
 The output is `{"valid": bool, "errors": [{"path", "message"}]}`. All errors are reported at once.
@@ -96,7 +96,7 @@ The page image is sent only to the Gemini API for reading. It is not sent anywhe
 Input: a photo of a khata page and the bundled `khata` schema.
 
 ```json
-{"inp": {"image_path": "/home/user/pages/khata_page_1.jpg", "schema_name": "khata", "year": 2024}}
+{"image_path": "/home/user/pages/khata_page_1.jpg", "schema_name": "khata", "year": 2024}
 ```
 
 Result (shortened to two rows, with the second line partly unreadable):

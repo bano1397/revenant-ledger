@@ -394,7 +394,17 @@ Reads `khata.yaml` and `milk_register.yaml` via `importlib.resources`, validates
 
 Built with `FastMCP("ghost-reader-mcp")`, stdio transport, console script `ghost-reader-mcp = ghost_reader.mcp_server:main`.
 
-Exactly three tools, each with Pydantic input and output models:
+Exactly three tools. Tool parameters are flat, so the generated input schema has each field at the top level and no wrapper object. Each parameter is `Annotated` with a pydantic `Field(description=...)`, so the schema documents it:
+
+```python
+def read_page(image_path: str | None = None, image_base64: str | None = None,
+              schema_name: str | None = None, schema_yaml: str | None = None,
+              year: int | None = None) -> ReadPageOutput: ...
+def list_schemas() -> ListSchemasOutput: ...
+def validate_schema(schema_yaml: str) -> ValidateSchemaOutput: ...
+```
+
+`ReadPageInput` and `ValidateSchemaInput` stay as internal Pydantic models. The FastMCP wrappers build them from the flat parameters and call the plain functions `read_page_tool(inp, reader_factory)` and `validate_schema_tool(inp)`, which keeps the logic unit-testable. Outputs are Pydantic models:
 
 ```python
 class ReadPageInput(BaseModel):
