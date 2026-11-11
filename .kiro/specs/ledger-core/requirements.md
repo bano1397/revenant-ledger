@@ -50,6 +50,16 @@ Scope for this spec: single-shopkeeper mode. Authentication and multi-tenancy ar
 | `page_row.link_customer` | `page_row` |
 | `import.create` | `import` |
 
+**Audit_Record action types added by reminders-and-voice.** These are written by the reminders-and-voice spec (see its Requirement 7, criteria 4, 6 and 13) and use the same Audit_Record fields as the ledger-core action types. Their Actor is `"shopkeeper"`, or `"system"` when a Reminder is discarded because a Customer became Do_Not_Remind.
+
+| Action type | Record type |
+| --- | --- |
+| `reminder_settings.update` | `reminder_settings` |
+| `reminder.draft` | `reminder` |
+| `reminder.edit` | `reminder` |
+| `reminder.approve` | `reminder` |
+| `reminder.discard` | `reminder` |
+
 ---
 
 ## Requirements

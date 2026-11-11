@@ -95,3 +95,59 @@ class BodySizeLimitMiddleware:
             }
         )
         await send({"type": "http.response.body", "body": body})
+
+
+class MediaTypeGuardMiddleware:
+    """Answer 415 before any body byte is read.
+
+    Rejects any request whose Content-Type starts with `audio/`, and any
+    `POST /queries` whose media type is not `application/json` (or is missing).
+    It never calls `receive()`, so nothing is read, stored or forwarded.
+    """
+
+    def __init__(self, app) -> None:
+        self.app = app
+        message, message_ur = render(ErrorCode.UNSUPPORTED_MEDIA_TYPE)
+        self._body = json.dumps(
+            {
+                "error_code": str(ErrorCode.UNSUPPORTED_MEDIA_TYPE),
+                "message": message,
+                "message_ur": message_ur,
+            },
+            ensure_ascii=False,
+        ).encode("utf-8")
+
+    async def __call__(self, scope, receive, send) -> None:
+        if scope["type"] == "http" and self._rejects(scope):
+            await send(
+                {
+                    "type": "http.response.start",
+                    "status": 415,
+                    "headers": [
+                        (b"content-type", b"application/json"),
+                        (b"content-length", str(len(self._body)).encode("ascii")),
+                        (b"connection", b"close"),
+                    ],
+                }
+            )
+            await send({"type": "http.response.body", "body": self._body})
+            return
+        await self.app(scope, receive, send)
+
+    @staticmethod
+    def _media_type(scope) -> str | None:
+        for name, value in scope.get("headers", []):
+            if name.lower() == b"content-type":
+                text = value.decode("latin-1")
+                return text.split(";", 1)[0].strip().lower()
+        return None
+
+    def _rejects(self, scope) -> bool:
+        media = self._media_type(scope)
+        if media is not None and media.startswith("audio/"):
+            return True
+        is_query = (
+            scope.get("method") == "POST"
+            and scope.get("path", "").rstrip("/") == "/queries"
+        )
+        return is_query and media != "application/json"

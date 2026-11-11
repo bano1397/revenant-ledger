@@ -4,6 +4,7 @@ from __future__ import annotations
 import logging
 import math
 import os
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -32,6 +33,8 @@ DEFAULT_BUSY_RETRIES = 2
 MAX_BUSY_RETRIES = 2
 DEFAULT_BUSY_BACKOFF_SECONDS: tuple[float, ...] = (2.0, 6.0)
 DEFAULT_READER_TIMEOUT_SECONDS = 60.0
+DEFAULT_COUNTRY_CODE = "92"
+DEFAULT_QUERY_GEMINI_TIMEOUT_SECONDS = 5.0
 
 
 # --- Settings --------------------------------------------------------------
@@ -46,6 +49,11 @@ class Settings:
     busy_backoff_seconds: tuple[float, ...]
     reader_timeout_seconds: float
     recover_on_startup: bool
+    # reminders-and-voice (defaults keep older constructors working)
+    default_country_code: str = DEFAULT_COUNTRY_CODE
+    query_use_gemini: bool = True
+    query_gemini_timeout_seconds: float = DEFAULT_QUERY_GEMINI_TIMEOUT_SECONDS
+    gemini_query_model: str | None = None
 
 
 def _warn(name: str) -> None:
@@ -123,6 +131,40 @@ def _recover_on_startup() -> bool:
     return True
 
 
+def _default_country_code() -> str:
+    raw = _raw("DEFAULT_COUNTRY_CODE")
+    if raw is None:
+        return DEFAULT_COUNTRY_CODE
+    if re.fullmatch(r"[1-9][0-9]{0,2}", raw) is None:
+        _warn("DEFAULT_COUNTRY_CODE")
+        return DEFAULT_COUNTRY_CODE
+    return raw
+
+
+def _query_use_gemini() -> bool:
+    raw = _raw("QUERY_USE_GEMINI")
+    if raw is None:
+        return True
+    lowered = raw.lower()
+    if lowered in {"true", "1", "yes", "on"}:
+        return True
+    if lowered in {"false", "0", "no", "off"}:
+        return False
+    _warn("QUERY_USE_GEMINI")
+    return True
+
+
+def _query_timeout() -> float:
+    raw = _raw("QUERY_GEMINI_TIMEOUT_SECONDS")
+    if raw is None:
+        return DEFAULT_QUERY_GEMINI_TIMEOUT_SECONDS
+    number = _finite_float(raw)
+    if number is None or number <= 0:
+        _warn("QUERY_GEMINI_TIMEOUT_SECONDS")
+        return DEFAULT_QUERY_GEMINI_TIMEOUT_SECONDS
+    return number
+
+
 def get_settings() -> Settings:
     """Read settings from os.environ on every call (not cached)."""
     return Settings(
@@ -133,6 +175,10 @@ def get_settings() -> Settings:
         busy_backoff_seconds=_busy_backoff(),
         reader_timeout_seconds=_timeout(),
         recover_on_startup=_recover_on_startup(),
+        default_country_code=_default_country_code(),
+        query_use_gemini=_query_use_gemini(),
+        query_gemini_timeout_seconds=_query_timeout(),
+        gemini_query_model=_raw("GEMINI_QUERY_MODEL"),
     )
 
 

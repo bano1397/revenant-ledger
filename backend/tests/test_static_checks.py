@@ -41,7 +41,7 @@ def test_no_hardcoded_keys() -> None:
 
 
 def test_no_analytics_or_third_party_urls() -> None:
-    urls = _hits(_py(APP), r"https?://(?!(localhost|127\.0\.0\.1|testserver)\b)")
+    urls = _hits(_py(APP), r"https?://(?!((localhost|127\.0\.0\.1|testserver)\b|wa\.me/))")
     assert urls == []
     assert _hits(_py(APP), r"(?i)google-analytics|segment\.|mixpanel|sentry|posthog|amplitude") == []
 

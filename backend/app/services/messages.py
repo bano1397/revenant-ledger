@@ -56,6 +56,21 @@ class ErrorCode(StrEnum):
     REPORT_NOT_AVAILABLE = "REPORT_NOT_AVAILABLE"
     INVALID_PAGINATION = "INVALID_PAGINATION"
     INTERNAL_ERROR = "INTERNAL_ERROR"
+    # reminders-and-voice
+    INVALID_PHONE = "INVALID_PHONE"
+    CUSTOMER_DO_NOT_REMIND = "CUSTOMER_DO_NOT_REMIND"
+    NO_BALANCE_DUE = "NO_BALANCE_DUE"
+    DRAFT_ALREADY_OPEN = "DRAFT_ALREADY_OPEN"
+    INVALID_LANGUAGE = "INVALID_LANGUAGE"
+    INVALID_REQUEST = "INVALID_REQUEST"
+    INVALID_STATUS = "INVALID_STATUS"
+    REMINDER_NOT_FOUND = "REMINDER_NOT_FOUND"
+    REMINDER_NOT_DRAFT = "REMINDER_NOT_DRAFT"
+    REMINDER_STALE = "REMINDER_STALE"
+    MESSAGE_TEXT_INVALID = "MESSAGE_TEXT_INVALID"
+    PROOF_NOT_AVAILABLE = "PROOF_NOT_AVAILABLE"
+    QUERY_TEXT_INVALID = "QUERY_TEXT_INVALID"
+    UNSUPPORTED_MEDIA_TYPE = "UNSUPPORTED_MEDIA_TYPE"
     # notice (inside a 200 response)
     CORRECTION_LOG_FAILED = "CORRECTION_LOG_FAILED"
     # skip reasons (confirm-all)
@@ -216,6 +231,49 @@ CATALOG: dict[ErrorCode, Message] = {
     ),
     E.INTERNAL_ERROR: Message(
         "Something went wrong on the server", "سرور پر کوئی خرابی پیش آ گئی ہے"
+    ),
+    E.INVALID_PHONE: Message("The phone number is not valid", "فون نمبر درست نہیں ہے"),
+    E.CUSTOMER_DO_NOT_REMIND: Message(
+        "This customer is marked do not remind",
+        "اس گاہک کو یاد دہانی نہ بھیجنے کا نشان لگا ہوا ہے",
+    ),
+    E.NO_BALANCE_DUE: Message(
+        "This customer has nothing due",
+        "اس گاہک کے ذمے کوئی رقم باقی نہیں ہے",
+    ),
+    E.DRAFT_ALREADY_OPEN: Message(
+        "A draft for this customer is already open",
+        "اس گاہک کا مسودہ پہلے سے کھلا ہوا ہے",
+    ),
+    E.INVALID_LANGUAGE: Message("The language is not supported", "زبان درست نہیں ہے"),
+    E.INVALID_REQUEST: Message("The request is not valid", "درخواست درست نہیں ہے"),
+    E.INVALID_STATUS: Message(
+        "Status must be draft, approved or discarded",
+        "حالت draft، approved یا discarded میں سے ہونی چاہیے",
+    ),
+    E.REMINDER_NOT_FOUND: Message("Reminder not found", "یاد دہانی نہیں ملی"),
+    E.REMINDER_NOT_DRAFT: Message(
+        "Only a draft can be changed", "صرف مسودے میں تبدیلی ہو سکتی ہے"
+    ),
+    E.REMINDER_STALE: Message(
+        "The balance changed after this draft was made. Discard it and make a new draft",
+        "یہ مسودہ بننے کے بعد حساب بدل گیا ہے۔ اسے رد کر کے نیا مسودہ بنائیں",
+    ),
+    E.MESSAGE_TEXT_INVALID: Message(
+        "The message must be 1 to 1,000 characters",
+        "پیغام 1 سے 1,000 حروف کا ہونا چاہیے",
+    ),
+    E.PROOF_NOT_AVAILABLE: Message(
+        "No proof image is available for this reminder",
+        "اس یاد دہانی کے لیے ثبوت کی تصویر موجود نہیں ہے",
+    ),
+    E.QUERY_TEXT_INVALID: Message(
+        "The question must be 1 to 500 characters",
+        "سوال 1 سے 500 حروف کا ہونا چاہیے",
+    ),
+    E.UNSUPPORTED_MEDIA_TYPE: Message(
+        "Send the question as JSON text, not audio",
+        "سوال متن کی صورت میں بھیجیں، آڈیو نہیں",
     ),
     E.CORRECTION_LOG_FAILED: Message(
         "Your change was saved, but the correction record could not be written",

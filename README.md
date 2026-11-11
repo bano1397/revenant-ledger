@@ -18,7 +18,7 @@ Notes for running the page-review feature on Render (free tier).
   - Build: `cd backend && pip install -r requirements.txt && alembic upgrade head`
   - Start: `cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT`
 - **No authentication.** The app runs in single-shopkeeper mode. Do not expose it with data you want kept private.
-- **No CORS yet.** No CORS settings are configured.
+- **CORS.** Set `CORS_ALLOW_ORIGINS` to the allowed frontend origins, comma separated. If unset it defaults to `http://localhost:3000`. Set the Vercel origin in the Render dashboard. An empty value allows no cross-origin request. `Content-Disposition` and `Content-Type` are exposed so the frontend can read the proof file name.
 - **Urdu texts.** The Urdu message catalog texts are a draft, pending native review by Shehar Bano.
 
 New environment variable names (values go in the Render dashboard, never in the repo; see `.env.example`):
@@ -30,6 +30,20 @@ New environment variable names (values go in the Render dashboard, never in the 
 - `READER_BUSY_BACKOFF_SECONDS`
 - `READER_TIMEOUT_SECONDS`
 - `PAGE_REVIEW_RECOVER_ON_STARTUP`
+
+## Reminders and voice questions
+
+Reminders are drafted from fixed Urdu and Roman Urdu templates, edited by the shopkeeper, and approved one at a time. Questions arrive as text (the browser does speech recognition); Gemini reads the intent when available, and an offline parser is used otherwise. Answers always come from ledger balances.
+
+Environment variable names (values go in the Render dashboard; see `.env.example`):
+
+- `DEFAULT_COUNTRY_CODE`: country code for phone numbers that start with 0 (default `92`).
+- `QUERY_USE_GEMINI`: `false` turns Gemini off for questions (default on).
+- `QUERY_GEMINI_TIMEOUT_SECONDS`: wait for Gemini before using the offline parser (default 5).
+- `GEMINI_QUERY_MODEL`: optional model override for questions.
+- `CORS_ALLOW_ORIGINS`: allowed frontend origins (see above).
+
+**Sharing.** The backend never sends a message. Approving a reminder returns a `wa.me` link, the message text and a proof image URL. On mobile the frontend calls `navigator.share` with the text and the PNG when the browser can share files. On desktop it opens the `wa.me` link, and the shopkeeper attaches the downloaded proof image by hand and presses send in WhatsApp.
 
 ## How we used Kiro
 _To be written as the build progresses._

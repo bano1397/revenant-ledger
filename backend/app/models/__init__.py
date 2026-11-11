@@ -6,8 +6,12 @@ from app.models.entry import Entry
 from app.models.import_batch import ImportBatch
 from app.models.page import Page
 from app.models.page_row import PageRow
+from app.models.reminder import Reminder
+from app.models.reminder_settings import ReminderSettings
 
 __all__ = [
+    "Reminder",
+    "ReminderSettings",
     "AuditRecord",
     "AuditReportRow",
     "Customer",

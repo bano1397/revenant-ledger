@@ -5,13 +5,14 @@ Production values live here; tests replace them through
 """
 from __future__ import annotations
 
+import os
 import re
 import threading
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime, timezone
-from typing import Annotated
+from datetime import date, datetime, timezone
+from typing import Annotated, Any
 
 from fastapi import Depends, Query
 from sqlalchemy.orm import Session, sessionmaker
@@ -104,6 +105,38 @@ def get_import_runner(
         if _runner is None:
             _runner = ThreadImportRunner(session_factory, store, gateway, clock)
         return _runner
+
+
+def get_today() -> date:
+    """Today's date; same clock as /balances. Tests override this."""
+    return date.today()
+
+
+ExtractorProvider = Callable[[], Any]
+
+
+def get_extractor_provider(settings: SettingsDep) -> ExtractorProvider:
+    """Return a callable yielding a GeminiExtractor, or None when Gemini is off.
+
+    None when ``query_use_gemini`` is false or ``GEMINI_API_KEY`` is unset or
+    blank. The key is read here from the environment, never stored on Settings.
+    """
+
+    def provider():
+        if not settings.query_use_gemini:
+            return None
+        api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+        if not api_key:
+            return None
+        from app.queries.gemini_extractor import GeminiExtractor
+
+        return GeminiExtractor(
+            api_key,
+            settings.gemini_query_model,
+            settings.query_gemini_timeout_seconds,
+        )
+
+    return provider
 
 
 @dataclass(frozen=True)

@@ -20,6 +20,8 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 INITIAL_REVISION = "d376991b72f7"
 OLD_TABLES = {"audit_records", "customers", "customer_aliases", "entries"}
 NEW_TABLES = {"import_batches", "pages", "page_rows", "audit_reports"}
+PAGE_REVIEW_REVISION = "5f9913f07bfa"
+REMINDER_TABLES = {"reminder_settings", "reminders"}
 
 
 @pytest.fixture
@@ -42,9 +44,9 @@ def _tables(url: str) -> set[str]:
         engine.dispose()
 
 
-def test_upgrade_head_creates_all_eight_tables(db_url, cfg):
+def test_upgrade_head_creates_all_tables(db_url, cfg):
     command.upgrade(cfg, "head")
-    assert _tables(db_url) == OLD_TABLES | NEW_TABLES
+    assert _tables(db_url) == OLD_TABLES | NEW_TABLES | REMINDER_TABLES
 
 
 def test_upgrade_keeps_existing_data_and_new_tables_are_empty(db_url, cfg):
@@ -86,7 +88,47 @@ def test_downgrade_removes_only_new_tables_and_upgrade_works_again(db_url, cfg):
     command.downgrade(cfg, INITIAL_REVISION)
     assert _tables(db_url) == OLD_TABLES
     command.upgrade(cfg, "head")
+    assert _tables(db_url) == OLD_TABLES | NEW_TABLES | REMINDER_TABLES
+
+
+def test_reminders_upgrade_keeps_existing_rows_and_downgrade_drops_only_its_tables(db_url, cfg):
+    command.upgrade(cfg, PAGE_REVIEW_REVISION)
+    engine = create_engine(db_url)
+    with engine.begin() as conn:
+        conn.execute(text(
+            "INSERT INTO customers (id, name, created_at, deleted) "
+            "VALUES ('c1', 'Ali', '2025-01-01 00:00:00', 0)"))
+        conn.execute(text(
+            "INSERT INTO entries (id, customer_id, amount_paisa, entry_type, entry_date, "
+            "source, status, deleted, created_at) "
+            "VALUES ('e1', 'c1', 5000, 'udhaar', '2025-01-02', 'manual', 'confirmed', 0, "
+            "'2025-01-02 00:00:00')"))
+        conn.execute(text(
+            "INSERT INTO import_batches (id, submitted_count, rejected_files, created_at) "
+            "VALUES ('b1', 1, '[]', '2025-01-01 00:00:00')"))
+    engine.dispose()
+
+    command.upgrade(cfg, "head")
+    assert _tables(db_url) == OLD_TABLES | NEW_TABLES | REMINDER_TABLES
+    engine = create_engine(db_url)
+    try:
+        with engine.connect() as conn:
+            assert conn.execute(text("SELECT name FROM customers")).scalars().all() == ["Ali"]
+            assert conn.execute(text("SELECT amount_paisa FROM entries")).scalars().all() == [5000]
+            assert conn.execute(text("SELECT id FROM import_batches")).scalars().all() == ["b1"]
+            for table in REMINDER_TABLES:
+                assert conn.execute(text(f"SELECT COUNT(*) FROM {table}")).scalar_one() == 0
+    finally:
+        engine.dispose()
+
+    command.downgrade(cfg, PAGE_REVIEW_REVISION)
     assert _tables(db_url) == OLD_TABLES | NEW_TABLES
+    engine = create_engine(db_url)
+    try:
+        with engine.connect() as conn:
+            assert conn.execute(text("SELECT name FROM customers")).scalars().all() == ["Ali"]
+    finally:
+        engine.dispose()
 
 
 def test_models_and_migrations_have_no_differences(db_url, cfg):

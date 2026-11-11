@@ -1,0 +1,1421 @@
+{
+  "pbtResults": {
+    "3.3 Write property test for phone normalisation": {
+      "status": "passed",
+      "lastRunTimestamp": 1794378408946
+    },
+    "3.6 Write property test for Display_Date formatting": {
+      "status": "passed",
+      "lastRunTimestamp": 1794378416048
+    },
+    "3.8 Write property test for Proof_Filename safety": {
+      "status": "passed",
+      "lastRunTimestamp": 1794378420209
+    },
+    "3.13 Write property test for the drafted message content": {
+      "status": "passed",
+      "lastRunTimestamp": 1794378780543
+    },
+    "3.16 Write property test for the Share_Link round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1794378782526
+    },
+    "3.14 Write property test for the tone denylist": {
+      "status": "passed",
+      "lastRunTimestamp": 1794378807163
+    },
+    "11.4 Write property test for the Fallback_Parser": {
+      "status": "passed",
+      "lastRunTimestamp": 1794378928223
+    },
+    "11.6 Write property test for the formatter and parser round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1794379238430
+    },
+    "7.3 Write property test for the candidate listing": {
+      "status": "passed",
+      "lastRunTimestamp": 1794379469005
+    },
+    "11.17 Write property test for Gemini outcomes": {
+      "status": "passed",
+      "lastRunTimestamp": 1794380144531
+    },
+    "11.16 Write property test that queries are read-only": {
+      "status": "passed",
+      "lastRunTimestamp": 1794380164372
+    },
+    "11.18 Write property test for match status and figures": {
+      "status": "passed",
+      "lastRunTimestamp": 1794380166478
+    },
+    "9.9 Write property test for the reminder state machine": {
+      "status": "passed",
+      "lastRunTimestamp": 1794380803341
+    },
+    "9.8 Write property test for the oldest unpaid entry and proof presence": {
+      "status": "passed",
+      "lastRunTimestamp": 1794380821272
+    }
+  },
+  "executionHistory": {
+    "1.1 Add the four Settings fields and the two dependency seams": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377159908
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377177544
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377630278
+      }
+    ],
+    "1.2 Add env example names, scrub the new variables in tests and set the CORS origin for tests": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377159933
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377177639
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377630354
+      }
+    ],
+    "1.3 Add the new error codes with their texts and the pass-through body keys": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377159959
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377177728
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377630757
+      }
+    ],
+    "1.4 Refactor `balance.py` onto a pure `fifo_summary` and add `bulk_balance_views`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160048
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377178438
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377631646
+      }
+    ],
+    "2.1 Add the ReminderSettings and Reminder ORM models": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160082
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377179051
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377632310
+      }
+    ],
+    "2.2 Write the Alembic migration and extend the migration tests": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160107
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378015980
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378102777
+      }
+    ],
+    "3.1 Create the reminders package, the shared type and the pure Hypothesis strategies": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160135
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377648013
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378000849
+      }
+    ],
+    "3.2 Implement `reminders/phone.py` (`normalise_phone`)": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160168
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378016031
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378102863
+      }
+    ],
+    "3.3 Write property test for phone normalisation": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160198
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378369513
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378487220
+      }
+    ],
+    "3.4 Implement `reminders/rupee_text.py`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160232
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378016696
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378103807
+      }
+    ],
+    "3.5 Implement `reminders/display_date.py`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160270
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378017688
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378104529
+      }
+    ],
+    "3.6 Write property test for Display_Date formatting": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160336
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378369566
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378487336
+      }
+    ],
+    "3.7 Implement `reminders/slug.py` (Customer_Slug, Proof_Filename, Content-Disposition)": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160372
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378018338
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378105197
+      }
+    ],
+    "3.8 Write property test for Proof_Filename safety": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160410
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378369822
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378488122
+      }
+    ],
+    "3.9 Implement `reminders/bidi.py`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160442
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378121085
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378260849
+      }
+    ],
+    "3.10 Implement `reminders/message_templates.py` (all wording, approved)": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160470
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378121163
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378261609
+      }
+    ],
+    "3.11 Implement `reminders/tone_denylist.py`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160513
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378370428
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378488770
+      }
+    ],
+    "3.12 Implement `reminders/message_builder.py` (`build_message`)": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160539
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378498761
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378613333
+      }
+    ],
+    "3.13 Write property test for the drafted message content": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160563
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378738536
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378873709
+      }
+    ],
+    "3.14 Write property test for the tone denylist": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160589
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378738586
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378873791
+      }
+    ],
+    "3.15 Implement `reminders/share.py` (Share_Link and Share_Object)": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160611
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378371044
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378489448
+      }
+    ],
+    "3.16 Write property test for the Share_Link round trip": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160639
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378738807
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378874504
+      }
+    ],
+    "4. Checkpoint - pure helpers, models and balance refactor": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160668
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794385429583
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794385824290
+      }
+    ],
+    "5.1 Add the DB-backed test helpers and the `reminder_client` fixture": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160697
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378121446
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378262258
+      }
+    ],
+    "5.2 Implement `reminders/repository.py` (`ReminderRepository`)": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160724
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378122238
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378263071
+      }
+    ],
+    "5.3 Implement `reminders/proof.py` (proof resolution and PNG rendering)": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160750
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378498837
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378613410
+      }
+    ],
+    "5.4 Add CORS configuration to `main.py`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160774
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378122904
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378263878
+      }
+    ],
+    "5.5 Add the proof endpoint `GET /reminders/{reminder_id}/proof`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160807
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378739701
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378875302
+      }
+    ],
+    "5.6 Write the CORS test for the proof endpoint": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160838
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379010552
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379163677
+      }
+    ],
+    "6.1 Implement `reminders/snapshots.py`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160876
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378272220
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378359873
+      }
+    ],
+    "6.2 Implement `schemas/reminder.py` (lenient requests, responses, `reminder_read`)": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160920
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378740343
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378876294
+      }
+    ],
+    "6.3 Implement `reminders/validation.py` (ordered request validation)": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160958
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378884445
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378994402
+      }
+    ],
+    "6.4 Implement `reminders/settings_service.py`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377160995
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379010595
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379164008
+      }
+    ],
+    "6.5 Add `routers/reminder_settings.py` and register it": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161035
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379261139
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379388297
+      }
+    ],
+    "6.6 Wire the merge hook into `routers/customers.py`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161076
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379396214
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379494606
+      }
+    ],
+    "7.1 Implement `reminders/candidate_service.py`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161121
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379010737
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379164863
+      }
+    ],
+    "7.2 Add `GET /reminders/candidates`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161171
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379261202
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379388575
+      }
+    ],
+    "7.3 Write property test for the candidate listing": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161228
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379396981
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379495440
+      }
+    ],
+    "8. Checkpoint - settings, proof and candidates": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161253
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794385839891
+      }
+    ],
+    "9.1 Implement `reminder_service.draft`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161278
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379011465
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379165857
+      }
+    ],
+    "9.2 Implement `reminder_service.edit` and `reminder_service.discard`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161302
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379261574
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379389211
+      }
+    ],
+    "9.3 Implement `reminder_service.approve`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161326
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379397789
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379494380
+      }
+    ],
+    "9.4 Implement `reminder_service.get` and `reminder_service.list_reminders`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161357
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379505347
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380061774
+      }
+    ],
+    "9.5 Add the routes `POST /reminders/drafts`, `GET /reminders` and `GET /reminders/{reminder_id}`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161384
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380072534
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380562217
+      }
+    ],
+    "9.6 Add the routes `PATCH /reminders/{reminder_id}`, `POST .../discard` and `POST .../approve`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161410
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380574705
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380651682
+      }
+    ],
+    "9.7 Write the share-object test": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161438
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380658684
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380844180
+      }
+    ],
+    "9.8 Write property test for the oldest unpaid entry and proof presence": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161466
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380659575
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380844783
+      }
+    ],
+    "9.9 Write property test for the reminder state machine": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161495
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380660292
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380845611
+      }
+    ],
+    "10.1 Implement `MediaTypeGuardMiddleware` and register it": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161527
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379398376
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379496390
+      }
+    ],
+    "11.1 Implement `queries/intent.py` and `queries/grammar.py`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161560
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378272274
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378360057
+      }
+    ],
+    "11.2 Add the fake extractor helpers and the query strategies": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161588
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378498894
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378614173
+      }
+    ],
+    "11.3 Implement `queries/fallback_parser.py`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161618
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378499261
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378614990
+      }
+    ],
+    "11.4 Write property test for the Fallback_Parser": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161648
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378884601
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378994622
+      }
+    ],
+    "11.5 Implement `queries/query_formatter.py`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161682
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378885403
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378995287
+      }
+    ],
+    "11.6 Write property test for the formatter and parser round trip": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161717
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379176335
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379252821
+      }
+    ],
+    "11.7 Implement `queries/acceptance.py`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161754
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378499794
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378615497
+      }
+    ],
+    "11.8 Implement `queries/extractor_runner.py`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161793
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378272725
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378360494
+      }
+    ],
+    "11.9 Implement `queries/gemini_extractor.py`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161839
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378631101
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378726344
+      }
+    ],
+    "11.10 Implement `queries/language.py`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161886
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378631209
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378726552
+      }
+    ],
+    "11.11 Implement `queries/answer_text.py` (all answer wording, approved)": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161940
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378631832
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378727377
+      }
+    ],
+    "11.12 Implement `schemas/query.py`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161967
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378632465
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378728412
+      }
+    ],
+    "11.13 Implement `queries/answer_builder.py`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377161995
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378885971
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378996206
+      }
+    ],
+    "11.14 Implement `queries/query_service.py`": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377162020
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379012066
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379166706
+      }
+    ],
+    "11.15 Add `routers/queries.py` and register it": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377162045
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379505391
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380061844
+      }
+    ],
+    "11.16 Write property test that queries are read-only": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377162074
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380072765
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380563065
+      }
+    ],
+    "11.17 Write property test for Gemini outcomes": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377162105
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380073715
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380564001
+      }
+    ],
+    "11.18 Write property test for match status and figures": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377162132
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380074510
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380564910
+      }
+    ],
+    "12. Checkpoint - reminders and queries": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377162164
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794385874114
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794385894516
+      }
+    ],
+    "13.1 Write the reminder integration tests (scenarios c, d, e, f)": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377162192
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380661347
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380846562
+      }
+    ],
+    "13.2 Write the query integration tests (scenarios a, b, g)": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377162225
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380075585
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380565917
+      }
+    ],
+    "13.3 Write the log hygiene test": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377162254
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380662042
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380847360
+      }
+    ],
+    "14.1 Write the Message_Catalog test for the codes of this spec": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377162281
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380854904
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794385413709
+      }
+    ],
+    "14.2 Write the import-guard and static-check tests": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377162309
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380856122
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794385414451
+      }
+    ],
+    "14.3 Add the new audit action types to the ledger-core glossary": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377162337
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380858200
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794385415251
+      }
+    ],
+    "14.4 Update the README and `.env.example` comments": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377162365
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380858412
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794385416159
+      }
+    ],
+    "15. Final checkpoint - entire backend suite": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377162398
+      },
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794385894577
+      }
+    ],
+    "1. Config, env examples, error codes and the shared FIFO summary": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794377631676
+      }
+    ],
+    "2. Models and migration": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378102806
+      }
+    ],
+    "3. Pure helpers with their property tests": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794378874534
+      }
+    ],
+    "5. Test helpers, repository, proof, CORS and the PNG endpoint": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379163704
+      }
+    ],
+    "6. Reminder settings, schemas, validation and merge hook": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379494636
+      }
+    ],
+    "7. Reminder candidates": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379495465
+      }
+    ],
+    "10. Media-type guard": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794379496421
+      }
+    ],
+    "11. Query side: grammar, parser, formatter, extractor": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380564943
+      }
+    ],
+    "9. Reminder service and router": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380845731
+      }
+    ],
+    "13. Integration scenarios and log hygiene": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794380847390
+      }
+    ],
+    "14. Catalog, static checks, ledger-core glossary and README": [
+      {
+        "executionId": "cebe5350-ba73-4884-a522-e95db8848009",
+        "chatSessionId": "sess_f3eb4283-52d6-4211-91de-1b0a28cf6202",
+        "timestamp": 1794385416192
+      }
+    ]
+  }
+}

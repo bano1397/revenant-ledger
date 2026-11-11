@@ -1,6 +1,7 @@
 """FastAPI application entry point for ledger-core."""
 
 import logging
+import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from http import HTTPStatus
@@ -8,12 +9,13 @@ from typing import Any
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app import dependencies
 from app.config import BODY_SLACK_BYTES, MAX_IMAGE_BYTES, MAX_IMPORT_BYTES
-from app.middleware import BodySizeLimitMiddleware
+from app.middleware import BodySizeLimitMiddleware, MediaTypeGuardMiddleware
 from app.services import import_service
 from app.routers import (
     audit,
@@ -23,6 +25,9 @@ from app.routers import (
     imports,
     matches,
     pages,
+    queries,
+    reminder_settings,
+    reminders,
     summary,
 )
 
@@ -59,6 +64,7 @@ app.add_middleware(
     max_import_bytes=MAX_IMPORT_BYTES,
     slack_bytes=BODY_SLACK_BYTES,
 )
+app.add_middleware(MediaTypeGuardMiddleware)
 app.include_router(pages.router)
 app.include_router(imports.router)
 app.include_router(matches.router)
@@ -67,6 +73,26 @@ app.include_router(entries.router)
 app.include_router(balances.router)
 app.include_router(summary.router)
 app.include_router(audit.router)
+app.include_router(reminder_settings.router)
+app.include_router(reminders.router)
+app.include_router(queries.router)
+
+
+def parse_cors_origins(raw: str | None) -> list[str]:
+    """Comma separated origins; unset means the local frontend, empty means none."""
+    if raw is None:
+        raw = "http://localhost:3000"
+    return [o.strip() for o in raw.split(",") if o.strip()]
+
+
+def add_cors(target: FastAPI, raw: str | None) -> None:
+    target.add_middleware(
+        CORSMiddleware,
+        allow_origins=parse_cors_origins(raw),
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        allow_headers=["Content-Type"],
+        expose_headers=["Content-Disposition", "Content-Type"],
+    )
 
 
 _PASS_THROUGH_KEYS = (
@@ -75,6 +101,8 @@ _PASS_THROUGH_KEYS = (
     "retry_after_seconds",
     "missing_fields",
     "rejected_files",
+    "reminder_id",
+    "balance_paisa",
 )
 _PAGE_REVIEW_PREFIXES = ("/pages", "/imports", "/customer-matches")
 
@@ -181,3 +209,7 @@ async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONR
         status_code=500,
         content=_error_body("INTERNAL_ERROR", "Internal server error"),
     )
+
+
+# Added last so CORS is the outermost middleware: 413/415 responses carry CORS headers too.
+add_cors(app, os.environ.get("CORS_ALLOW_ORIGINS"))

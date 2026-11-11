@@ -5,6 +5,7 @@ import socket
 
 # Must be set before any app module is imported.
 os.environ.setdefault("DATABASE_URL", "sqlite:///:memory:")
+os.environ["CORS_ALLOW_ORIGINS"] = "http://localhost:3000"
 
 import pytest
 from hypothesis import settings
@@ -62,6 +63,10 @@ _SCRUBBED_ENV = (
     "READER_BUSY_RETRIES",
     "READER_BUSY_BACKOFF_SECONDS",
     "READER_TIMEOUT_SECONDS",
+    "DEFAULT_COUNTRY_CODE",
+    "QUERY_USE_GEMINI",
+    "QUERY_GEMINI_TIMEOUT_SECONDS",
+    "GEMINI_QUERY_MODEL",
 )
 
 
@@ -244,6 +249,56 @@ def app_client(
             clock=stepping_clock,
             runner=inline_runner,
         )
+    finally:
+        for dependency in overrides:
+            app.dependency_overrides.pop(dependency, None)
+
+
+# --- reminders-and-voice fixtures (task 5.1) ------------------------------------------
+from datetime import date  # noqa: E402
+
+REMINDER_TODAY = date(2026, 6, 15)
+
+
+class ProviderHolder:
+    """Mutable extractor provider; ``None`` extractor means Gemini unavailable.
+
+    Defaults to a ``FakeExtractorProvider`` with no extractor; tests may assign any
+    callable returning an extractor or ``None`` to ``extractor_provider``.
+    """
+
+    def __init__(self) -> None:
+        from tests.helpers.extractors import FakeExtractorProvider
+
+        self.extractor_provider = FakeExtractorProvider(None)
+
+    def __call__(self):
+        return self.extractor_provider()
+
+
+@dataclass(frozen=True)
+class ReminderClient:
+    """``app_client`` plus a fixed clock date and a swappable extractor provider."""
+
+    app: AppClient
+    today: date
+    provider: ProviderHolder
+
+    def __getattr__(self, name: str):
+        return getattr(self.app, name)
+
+
+@pytest.fixture
+def reminder_client(app_client):
+    """app_client with ``get_today`` fixed and ``get_extractor_provider`` overridden."""
+    holder = ProviderHolder()
+    overrides = {
+        deps.get_today: lambda: REMINDER_TODAY,
+        deps.get_extractor_provider: lambda: holder,
+    }
+    app.dependency_overrides.update(overrides)
+    try:
+        yield ReminderClient(app=app_client, today=REMINDER_TODAY, provider=holder)
     finally:
         for dependency in overrides:
             app.dependency_overrides.pop(dependency, None)

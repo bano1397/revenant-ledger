@@ -9,6 +9,7 @@ from app.database import get_db
 from app.errors import app_error
 from app.models.customer import Customer, CustomerAlias
 from app.models.entry import Entry
+from app.reminders.settings_service import carry_do_not_remind
 from app.schemas.customer import (
     AliasCreate,
     AliasRead,
@@ -256,6 +257,8 @@ def merge_customer(
         db, "customer.merge_target", target.id, "customer", SYSTEM_ACTOR,
         target_before, target_after,
     )
+    # Req 1.13: carry Do_Not_Remind to the target inside the same transaction.
+    carry_do_not_remind(db, source.id, target.id)
 
     try:
         db.commit()

@@ -287,6 +287,24 @@ NOT_CATALOG_SERVED = {
     ErrorCode.ALIAS_ALREADY_EXISTS,
     ErrorCode.INTERNAL_ERROR,
 }
+# Added by reminders-and-voice (task 1.3). The endpoints that emit them arrive in later
+# tasks, which add their own API tests; until then they are accounted for here by name.
+REMINDERS_AND_VOICE_CODES = {
+    ErrorCode.INVALID_PHONE,
+    ErrorCode.CUSTOMER_DO_NOT_REMIND,
+    ErrorCode.NO_BALANCE_DUE,
+    ErrorCode.DRAFT_ALREADY_OPEN,
+    ErrorCode.INVALID_LANGUAGE,
+    ErrorCode.INVALID_REQUEST,
+    ErrorCode.INVALID_STATUS,
+    ErrorCode.REMINDER_NOT_FOUND,
+    ErrorCode.REMINDER_NOT_DRAFT,
+    ErrorCode.REMINDER_STALE,
+    ErrorCode.MESSAGE_TEXT_INVALID,
+    ErrorCode.PROOF_NOT_AVAILABLE,
+    ErrorCode.QUERY_TEXT_INVALID,
+    ErrorCode.UNSUPPORTED_MEDIA_TYPE,
+}
 
 
 @pytest.mark.parametrize("code,status,trigger", CASES, ids=[str(c[0]) for c in CASES])
@@ -363,6 +381,11 @@ def test_confirm_all_skip_reasons_use_catalog_codes(app_client):
 
 
 def test_every_error_code_is_accounted_for():
-    covered = {code for code, _, _ in CASES} | OTHER_FIELDS | NOT_CATALOG_SERVED
+    covered = (
+        {code for code, _, _ in CASES}
+        | OTHER_FIELDS
+        | NOT_CATALOG_SERVED
+        | REMINDERS_AND_VOICE_CODES
+    )
     assert covered == set(ErrorCode)
     assert set(CATALOG) == set(ErrorCode)
