@@ -192,6 +192,11 @@ describe("VITE_DEMO_MODE", () => {
   }
 });
 
+// The bundled fixture may be a live_gemini recording or the sample_data fallback.
+const LIVE = (rawFixture as { source: string }).source === "live_gemini";
+const SRC_KEY = LIVE ? "demo.source.live" : "demo.source.sample";
+const NOTE_KEY = LIVE ? "demo.note.live" : "demo.note.sample";
+
 describe("Demo_Badge and chrome", () => {
   for (const lang of LANGUAGES) {
     const m = messages[lang];
@@ -200,7 +205,7 @@ describe("Demo_Badge and chrome", () => {
         const view = renderApp({ path, lang, autoEnter: true });
         const b = await screen.findByTestId("demo-badge");
         expect(b).toHaveTextContent(m["demo.badge"]);
-        expect(b).toHaveTextContent(m["demo.source.sample"]);
+        expect(b).toHaveTextContent(m[SRC_KEY]);
         expect(b.querySelector("svg")).not.toBeNull();
         expect(within(b).queryAllByRole("button")).toEqual([]);
         expect(b.querySelector("a, [aria-label*='close' i]")).toBeNull();
@@ -224,7 +229,7 @@ describe("Demo_Badge and chrome", () => {
       const view = renderApp({ path, autoEnter: true });
       await screen.findByTestId("demo-badge");
       const note = document.querySelector("[data-demo-note]");
-      const expected = path === "/" || path === "/reports" ? null : en["demo.note.sample"];
+      const expected = path === "/" || path === "/reports" ? null : en[NOTE_KEY];
       if (expected === null) expect(note, path).toBeNull();
       else expect(note, path).toHaveTextContent(expected);
       view.unmount();
@@ -237,8 +242,8 @@ describe("Demo_Badge and chrome", () => {
       expect(m["demo.source.sample"]).not.toMatch(/live|لائیو/i);
       expect(m["demo.note.sample"]).not.toMatch(/live|لائیو/i);
     }
-    expect(rawFixture.source).toBe("sample_data");
-    renderApp({ path: "/customers", autoEnter: true });
+    const sample = { ...structuredClone(rawFixture), source: "sample_data", source_label: "sample data", sample_origin: { recorded_output_file: "test_data/day1_results.json", recorded_output_key: "page3_english", fallback_reason: "READER_NOT_CONFIGURED" } };
+    renderApp({ path: "/customers", fixture: sample, autoEnter: true });
     const text = `${badge()?.textContent} ${document.querySelector("[data-demo-note]")?.textContent}`;
     expect(text).toContain(en["demo.source.sample"]);
     expect(text).not.toMatch(/live/i);
