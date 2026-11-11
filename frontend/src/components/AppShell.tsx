@@ -6,6 +6,7 @@ import { useLanguage } from "../state/LanguageProvider";
 import { useNotices } from "../state/NoticeProvider";
 import { BottomNav } from "./BottomNav";
 import { FOCUS_RING } from "./Button";
+import { DemoBadge, DemoExitControl } from "./DemoBadge";
 import { Icon } from "./Icon";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { NoticeBanner } from "./NoticeBanner";
@@ -15,7 +16,7 @@ export const MAIN_ID = "main";
 
 export interface AppShellProps {
   children: ReactNode;
-  /** Demo_Badge, rendered on every screen while Demo Mode is on (Requirement 20.7; supplied in 15.6). */
+  /** Demo_Badge, rendered on every screen while Demo Mode is on (Requirement 20.7). */
   demoBadge?: ReactNode;
 }
 
@@ -24,7 +25,7 @@ export interface AppShellProps {
  * navigation), offline banner, main region and privacy link. The shell has no
  * `h1`; each screen renders exactly one.
  */
-export function AppShell({ children, demoBadge }: AppShellProps) {
+export function AppShell({ children, demoBadge = <DemoBadge /> }: AppShellProps) {
   const { t } = useLanguage();
   const { on: demoOn } = useDemo();
   const { pathname } = useLocation();
@@ -46,9 +47,14 @@ export function AppShell({ children, demoBadge }: AppShellProps) {
             <Icon name="ghost" className="gk-decor text-lantern-300" />
             <span>{t("app.name")}</span>
           </Link>
-          {demoOn && demoBadge !== undefined ? <div data-slot="demo-badge">{demoBadge}</div> : null}
           <LanguageSwitch />
         </div>
+        {demoOn ? (
+          <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-2 px-3 pb-2">
+            <div data-slot="demo-badge">{demoBadge}</div>
+            <DemoExitControl />
+          </div>
+        ) : null}
         <div className="mx-auto max-w-3xl">
           <BottomNav pathname={pathname} />
         </div>
@@ -60,7 +66,8 @@ export function AppShell({ children, demoBadge }: AppShellProps) {
           <NoticeBanner key={n.id} notice={n.notice} onDismiss={() => dismiss(n.id)} />
         ))}
       </div>
-      <main id={MAIN_ID} tabIndex={-1} className="mx-auto w-full max-w-3xl flex-1 px-4 py-4 md:pb-8">
+      {/* Switching Demo Mode remounts the screen, so it re-requests through the new transport. */}
+      <main key={demoOn ? "demo" : "live"} id={MAIN_ID} tabIndex={-1} className="mx-auto w-full max-w-3xl flex-1 px-4 py-4 md:pb-8">
         {children}
       </main>
       <footer className="mx-auto w-full max-w-3xl px-4 pb-24 md:pb-6">

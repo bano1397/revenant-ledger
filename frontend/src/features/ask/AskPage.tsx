@@ -16,6 +16,7 @@ import { useRequest } from "../../state/useRequest";
 import { useSpeechOutput } from "../../state/useSpeechOutput";
 import { AnswerCard } from "./AnswerCard";
 import { useVoiceInput } from "./useVoiceInput";
+import { DemoSampleNote } from "../../components/DemoBadge";
 
 /** A question gets no answer after this long: `NETWORK_ERROR` (Requirement 14.21). */
 export const QUERY_TIMEOUT_MS = 15_000;
@@ -101,6 +102,7 @@ export function AskPage() {
   return (
     <div className="flex flex-col gap-6">
       <h1 className="text-2xl font-bold">{t("shell.title.ask")}</h1>
+      <DemoSampleNote />
 
       <form noValidate onSubmit={ask} className="flex flex-col gap-4">
         <div className="flex items-end gap-2">

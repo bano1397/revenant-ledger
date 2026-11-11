@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { reminders } from "../../api/endpoints";
 import type { Reminder } from "../../api/schemas";
 import { resolveImageUrl } from "../../api/urls";
@@ -7,7 +7,9 @@ import { Icon } from "../../components/Icon";
 import { IsolatedText } from "../../components/IsolatedText";
 import { RupeeText } from "../../components/RupeeText";
 import { classifyShareError, decideShare } from "../../lib/shareDecision";
+import { useDemo } from "../../state/DemoProvider";
 import { useLanguage } from "../../state/LanguageProvider";
+import { DemoShareDialog } from "./DemoShareDialog";
 import { browserShareEnv, downloadBlob, mayShareFiles, openShareLink, proofFile } from "./shareReminder";
 
 export interface ApprovedScreenProps {
@@ -25,6 +27,9 @@ type Proof = { state: "none" } | { state: "loading" } | { state: "ready"; file: 
  */
 export function ApprovedScreen({ reminder }: ApprovedScreenProps) {
   const { t } = useLanguage();
+  const { on: demoOn } = useDemo();
+  const [demoDialog, setDemoDialog] = useState(false);
+  const closeDemoDialog = useCallback(() => setDemoDialog(false), []);
   const approved = reminder.status === "approved";
   const share = reminder.share;
   const proofUrl = share.proof_url;
@@ -88,6 +93,11 @@ export function ApprovedScreen({ reminder }: ApprovedScreenProps) {
 
   function onSend() {
     setShareFailed(false);
+    // Demo Mode: an in-app dialog only; no link, no share sheet (Requirement 20.22).
+    if (demoOn) {
+      setDemoDialog(true);
+      return;
+    }
     if (proofUrl === null || !mayShareFiles(browserShareEnv())) {
       if (link !== null) openShareLink(link);
       return;
@@ -211,6 +221,7 @@ export function ApprovedScreen({ reminder }: ApprovedScreenProps) {
           </div>
         </>
       )}
+      {approved && demoOn && demoDialog && <DemoShareDialog reminder={reminder} onClose={closeDemoDialog} />}
     </div>
   );
 }

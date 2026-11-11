@@ -24,6 +24,7 @@ import { ReviewCard } from "./ReviewCard";
 import { ReviewProvider, useReview } from "./ReviewContext";
 import { UnsavedEditGuard } from "./UnsavedEditGuard";
 import { useInkLift, type InkLiftController } from "./useInkLift";
+import { DemoSampleNote } from "../../components/DemoBadge";
 
 /** Router state accepted by the Page Review route. */
 export interface ReviewLocationState {
@@ -187,6 +188,7 @@ function ReviewScreen() {
       <UnsavedEditGuard />
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl font-bold">{t("shell.title.review")}</h1>
+        <DemoSampleNote />
         {meta !== undefined && <p className="text-paper-200">{meta}</p>}
       </div>
       {load.error !== undefined && (

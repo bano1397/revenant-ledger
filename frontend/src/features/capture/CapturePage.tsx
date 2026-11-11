@@ -12,11 +12,13 @@ import { MAX_PHOTO_MB } from "../../i18n/errorCatalog";
 import { singleFlight } from "../../lib/singleFlight";
 import { ROUTE_PATTERNS } from "../../routes";
 import { PHOTO_TYPES, validatePageNumber, validatePhoto, validateYear } from "../../lib/validators";
+import { useDemo } from "../../state/DemoProvider";
 import { useLanguage } from "../../state/LanguageProvider";
 import { useObjectUrl } from "../../state/useObjectUrl";
 import { useOnline } from "../../state/OnlineProvider";
 import { clearPendingImportFiles, setPendingImportFiles } from "../../state/pendingImportFiles";
 import { PendingPages } from "./PendingPages";
+import { DemoLoadError } from "./DemoLoadError";
 import { ReadingState } from "./ReadingState";
 
 export const PHOTO_ACCEPT = PHOTO_TYPES.join(",");
@@ -47,6 +49,7 @@ export function CapturePage() {
   const { t, formatNumber } = useLanguage();
   const { canMutate } = useOnline();
   const navigate = useNavigate();
+  const demo = useDemo();
   const inputRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [year, setYear] = useState("");
@@ -209,6 +212,13 @@ export function CapturePage() {
     navigate(ROUTE_PATTERNS.reports);
   };
 
+  /** "Try with sample page": Demo Mode on, then the sample page with the Ink_Lift (Requirements 20.1, 20.2). */
+  const onTrySample = () => {
+    const pageId = demo.enter();
+    if (pageId === null) return;
+    const state: ReviewEntryState = { playInk: true };
+    navigate(`/pages/${encodeURIComponent(pageId)}`, { state });
+  };
   const uploading = phase === "uploading";
   // While an error offers its own action ("try again", "read again"), that action is the only way to send again.
   const errorHasActions = error !== null && actionsFor(error, { screen: "capture" }).length > 0;
@@ -282,6 +292,8 @@ export function CapturePage() {
         </>
       )}
 
+      <Button icon="ghost" label={t("demo.trySample")} onClick={onTrySample} data-action="try-sample" fullWidth />
+      {demo.failed && !demo.on && <DemoLoadError />}
       {error !== null && !uploading && (
         <ErrorScreen
           error={error}

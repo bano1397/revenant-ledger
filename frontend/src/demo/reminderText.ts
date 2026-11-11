@@ -116,9 +116,11 @@ export function quoteAll(text: string): string {
   return encodeURIComponent(text).replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
 }
 
-/** `build_share_link`: `https://wa.me/<phone>?text=<encoded>`; no phone gives `wa.me/?text=`. */
+/** WhatsApp share prefix; the only external URL literal in `src/` (Requirement 16.2). */
+export const WA_ME_PREFIX = "https://wa.me/";
+/** `build_share_link`: WA_ME_PREFIX + `<phone>?text=<encoded>`; no phone gives `wa.me/?text=`. */
 export const buildShareLink = (text: string, phone: string | null): string =>
-  `https://wa.me/${phone ?? ""}?text=${quoteAll(text)}`;
+  `${WA_ME_PREFIX}${phone ?? ""}?text=${quoteAll(text)}`;
 
 export const proofUrlFor = (reminderId: string): string => `/reminders/${reminderId}/proof`;
 

@@ -130,6 +130,9 @@ export type DemoAction =
   | { type: "editReminder"; reminderId: string; messageText: unknown }
   | { type: "discardReminder"; reminderId: string }
   | { type: "approveReminder"; reminderId: string }
+  | { type: "addCustomer"; name: unknown }
+  | { type: "renameCustomer"; customerId: string; name: unknown }
+  | { type: "updateSettings"; customerId: string; body: unknown }
   | { type: "reset" };
 
 /** A Backend error: `error_code`, HTTP status and the extra body fields the Backend adds. */
@@ -151,6 +154,8 @@ export type DemoBody =
   | CustomerActionResponse
   | ConfirmAllResponse
   | Reminder
+  | Customer
+  | ReminderSettings
   | null;
 
 export type DemoOutcome = { ok: true; status: 200 | 201; body: DemoBody } | { ok: false; error: DemoError };
@@ -786,6 +791,69 @@ function approveReminder(state: DemoState, reminderId: string): Reminder {
   return clone(syncReminder(r));
 }
 
+// ------------------------------------------------------------------ customers (routers/customers.py)
+
+/** `_non_blank`: any string that is not only whitespace; stored exactly as given. */
+function customerName(name: unknown): string {
+  if (typeof name !== "string" || name.trim() === "") return refuse(422, "VALIDATION_ERROR");
+  return name;
+}
+
+function addCustomer(state: DemoState, name: unknown): Customer {
+  const customer: Customer = {
+    id: nextId(state, "customer"),
+    name: customerName(name),
+    created_at: state.clock.created_at,
+    deleted: false,
+  };
+  state.customers.push(customer);
+  return clone(customer);
+}
+
+function renameCustomer(state: DemoState, customerId: string, name: unknown): Customer {
+  const customer = activeCustomer(state, customerId) ?? refuse(404, "CUSTOMER_NOT_FOUND");
+  customer.name = customerName(name);
+  return clone(customer);
+}
+
+// ------------------------------------------------------------------ reminder settings (settings_service.py)
+
+/** Arabic-Indic and Extended Arabic-Indic digits to ASCII (`normalise_digits`). */
+const asciiDigits = (s: string): string =>
+  s.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (c) => String((c.codePointAt(0) as number) & 0xf));
+
+/** `normalise_phone` with the default country code 92; null when invalid. */
+export function normalisePhone(raw: string, countryCode = "92"): string | null {
+  let s = asciiDigits(raw).replace(/[\s\-()]/g, "");
+  if (s.startsWith("+")) s = s.slice(1);
+  if (!/^[0-9]+$/.test(s)) return null;
+  if (s.startsWith("00")) s = s.slice(2);
+  if (s.startsWith("0")) s = countryCode + s.slice(1);
+  return s.length >= 8 && s.length <= 15 && s[0] !== "0" ? s : null;
+}
+
+function updateSettings(state: DemoState, customerId: string, body: unknown): ReminderSettings {
+  activeCustomer(state, customerId) ?? refuse(404, "CUSTOMER_NOT_FOUND");
+  const b = isObject(body) ? body : {};
+  if (typeof b.do_not_remind !== "boolean") refuse(422, "VALIDATION_ERROR");
+  const dnr = b.do_not_remind as boolean;
+  const old = selectSettings(state, customerId);
+  let phone = old.phone;
+  if ("phone" in b) {
+    if (b.phone === null) phone = null;
+    else if (typeof b.phone === "string") phone = normalisePhone(b.phone) ?? refuse(422, "INVALID_PHONE");
+    else refuse(422, "INVALID_PHONE");
+  }
+  if (dnr && !old.do_not_remind) {
+    for (const r of state.reminders) {
+      if (r.customer_id === customerId && r.status === "draft") syncReminder(Object.assign(r, { status: "discarded" }));
+    }
+  }
+  const view: ReminderSettings = { customer_id: customerId, do_not_remind: dnr, phone, has_phone: phone !== null };
+  state.settings[customerId] = view;
+  return clone(view);
+}
+
 // ------------------------------------------------------------------ reducer and store
 
 function run(state: DemoState, action: Exclude<DemoAction, { type: "reset" }>): { status: 200 | 201; body: DemoBody } {
@@ -812,6 +880,12 @@ function run(state: DemoState, action: Exclude<DemoAction, { type: "reset" }>): 
       return { status: 200, body: discardReminder(state, action.reminderId) };
     case "approveReminder":
       return { status: 200, body: approveReminder(state, action.reminderId) };
+    case "addCustomer":
+      return { status: 201, body: addCustomer(state, action.name) };
+    case "renameCustomer":
+      return { status: 200, body: renameCustomer(state, action.customerId, action.name) };
+    case "updateSettings":
+      return { status: 200, body: updateSettings(state, action.customerId, action.body) };
   }
 }
 

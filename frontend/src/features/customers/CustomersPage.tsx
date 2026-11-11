@@ -15,6 +15,7 @@ import { BalanceCard } from "./BalanceCard";
 import { CustomerSearch } from "./CustomerSearch";
 import { asApiError } from "./errors";
 import { currentMonth, MonthSummary } from "./MonthSummary";
+import { DemoSampleNote } from "../../components/DemoBadge";
 
 const SKELETON_CARDS = 3;
 
@@ -37,6 +38,7 @@ export function CustomersPage() {
   return (
     <div className="flex flex-col gap-5">
       <h1 className="text-2xl font-bold">{t("shell.title.customers")}</h1>
+      <DemoSampleNote />
       <MonthSummary year={month.year} month={month.month} />
       <AddCustomerForm onAdded={() => balances.run()} />
 

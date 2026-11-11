@@ -15,6 +15,7 @@ import { asApiError } from "./asApiError";
 import { DraftOptionsForm, reminderScreenPath } from "./DraftOptionsForm";
 import { HistoryTab } from "./HistoryTab";
 import { ReminderSettingsForm } from "./ReminderSettingsForm";
+import { DemoSampleNote } from "../../components/DemoBadge";
 
 /** Router state another screen may pass to open the form for one customer. */
 export interface RemindersRouteState {
@@ -58,6 +59,7 @@ export function RemindersPage() {
   return (
     <div className="flex flex-col gap-4">
       <h1 className="text-2xl font-bold">{t("shell.title.reminders")}</h1>
+      <DemoSampleNote />
       <p className="text-base text-paper-100">{t("reminders.intro")}</p>
       <div role="tablist" aria-label={t("reminders.tabs.label")} className="flex gap-2 border-b-2 border-night-600">
         {tabs.map((k) => {

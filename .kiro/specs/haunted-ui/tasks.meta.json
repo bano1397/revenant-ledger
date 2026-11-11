@@ -131,6 +131,10 @@
     "15.4.2 Write property test that store reset restores the recorded state": {
       "status": "passed",
       "lastRunTimestamp": 1794408128901
+    },
+    "15.5.1 Write property test that demo responses keep the live shapes": {
+      "status": "passed",
+      "lastRunTimestamp": 1794409096792
     }
   },
   "executionHistory": {
@@ -1311,6 +1315,11 @@
         "executionId": "e6fa2db7-b695-440e-b0f0-8cc6c50a7c09",
         "chatSessionId": "sess_cc139545-6dc3-4c6b-9761-85da6e1d54fa",
         "timestamp": 1794408617991
+      },
+      {
+        "executionId": "e6fa2db7-b695-440e-b0f0-8cc6c50a7c09",
+        "chatSessionId": "sess_cc139545-6dc3-4c6b-9761-85da6e1d54fa",
+        "timestamp": 1794409137866
       }
     ],
     "15.6 Wire Demo Mode into the app": [
@@ -1318,6 +1327,26 @@
         "executionId": "fa706f99-9eb0-46f2-ad58-ac5d945ad967",
         "chatSessionId": "sess_14645d76-3393-40f5-9dc8-0d1eb07d3161",
         "timestamp": 1794390632700
+      },
+      {
+        "executionId": "2ccc8102-7be0-4967-9569-541833cf7a2b",
+        "chatSessionId": "sess_46cac650-7dac-491b-8b3c-d07d84cb7187",
+        "timestamp": 1794409707891
+      },
+      {
+        "executionId": "c0cbff48-67f6-4b9b-a5b2-1806f4ae640d",
+        "chatSessionId": "sess_5d68cd1f-455a-40f4-8105-1d725cf9d2a8",
+        "timestamp": 1794414718697
+      },
+      {
+        "executionId": "c0cbff48-67f6-4b9b-a5b2-1806f4ae640d",
+        "chatSessionId": "sess_5d68cd1f-455a-40f4-8105-1d725cf9d2a8",
+        "timestamp": 1794414726504
+      },
+      {
+        "executionId": "c0cbff48-67f6-4b9b-a5b2-1806f4ae640d",
+        "chatSessionId": "sess_5d68cd1f-455a-40f4-8105-1d725cf9d2a8",
+        "timestamp": 1794416256434
       }
     ],
     "16. Checkpoint - Demo Mode": [
@@ -1325,6 +1354,26 @@
         "executionId": "fa706f99-9eb0-46f2-ad58-ac5d945ad967",
         "chatSessionId": "sess_14645d76-3393-40f5-9dc8-0d1eb07d3161",
         "timestamp": 1794390632734
+      },
+      {
+        "executionId": "c0cbff48-67f6-4b9b-a5b2-1806f4ae640d",
+        "chatSessionId": "sess_5d68cd1f-455a-40f4-8105-1d725cf9d2a8",
+        "timestamp": 1794414495365
+      },
+      {
+        "executionId": "c0cbff48-67f6-4b9b-a5b2-1806f4ae640d",
+        "chatSessionId": "sess_5d68cd1f-455a-40f4-8105-1d725cf9d2a8",
+        "timestamp": 1794414719426
+      },
+      {
+        "executionId": "c0cbff48-67f6-4b9b-a5b2-1806f4ae640d",
+        "chatSessionId": "sess_5d68cd1f-455a-40f4-8105-1d725cf9d2a8",
+        "timestamp": 1794416266084
+      },
+      {
+        "executionId": "c0cbff48-67f6-4b9b-a5b2-1806f4ae640d",
+        "chatSessionId": "sess_5d68cd1f-455a-40f4-8105-1d725cf9d2a8",
+        "timestamp": 1794416408468
       }
     ],
     "17.1 Write the source guard tests": [
@@ -1332,6 +1381,16 @@
         "executionId": "fa706f99-9eb0-46f2-ad58-ac5d945ad967",
         "chatSessionId": "sess_14645d76-3393-40f5-9dc8-0d1eb07d3161",
         "timestamp": 1794390632764
+      },
+      {
+        "executionId": "519540a5-5394-4f7c-93e1-a7f474406ad9",
+        "chatSessionId": "sess_b1b38432-de22-4292-897a-6bb0a71f46fe",
+        "timestamp": 1794410084784
+      },
+      {
+        "executionId": "519540a5-5394-4f7c-93e1-a7f474406ad9",
+        "chatSessionId": "sess_b1b38432-de22-4292-897a-6bb0a71f46fe",
+        "timestamp": 1794410416932
       }
     ],
     "17.2 Write the accessibility checks": [
@@ -1339,6 +1398,16 @@
         "executionId": "fa706f99-9eb0-46f2-ad58-ac5d945ad967",
         "chatSessionId": "sess_14645d76-3393-40f5-9dc8-0d1eb07d3161",
         "timestamp": 1794390632794
+      },
+      {
+        "executionId": "519540a5-5394-4f7c-93e1-a7f474406ad9",
+        "chatSessionId": "sess_b1b38432-de22-4292-897a-6bb0a71f46fe",
+        "timestamp": 1794410085587
+      },
+      {
+        "executionId": "519540a5-5394-4f7c-93e1-a7f474406ad9",
+        "chatSessionId": "sess_b1b38432-de22-4292-897a-6bb0a71f46fe",
+        "timestamp": 1794410417640
       }
     ],
     "18.1 Build the Mock_Backend HTTP server": [
@@ -1363,6 +1432,16 @@
         "executionId": "fa706f99-9eb0-46f2-ad58-ac5d945ad967",
         "chatSessionId": "sess_14645d76-3393-40f5-9dc8-0d1eb07d3161",
         "timestamp": 1794390632852
+      },
+      {
+        "executionId": "519540a5-5394-4f7c-93e1-a7f474406ad9",
+        "chatSessionId": "sess_b1b38432-de22-4292-897a-6bb0a71f46fe",
+        "timestamp": 1794410430589
+      },
+      {
+        "executionId": "519540a5-5394-4f7c-93e1-a7f474406ad9",
+        "chatSessionId": "sess_b1b38432-de22-4292-897a-6bb0a71f46fe",
+        "timestamp": 1794411115976
       }
     ],
     "18.3 Write the Lighthouse script": [
@@ -1370,6 +1449,16 @@
         "executionId": "fa706f99-9eb0-46f2-ad58-ac5d945ad967",
         "chatSessionId": "sess_14645d76-3393-40f5-9dc8-0d1eb07d3161",
         "timestamp": 1794390632880
+      },
+      {
+        "executionId": "519540a5-5394-4f7c-93e1-a7f474406ad9",
+        "chatSessionId": "sess_b1b38432-de22-4292-897a-6bb0a71f46fe",
+        "timestamp": 1794411116887
+      },
+      {
+        "executionId": "519540a5-5394-4f7c-93e1-a7f474406ad9",
+        "chatSessionId": "sess_b1b38432-de22-4292-897a-6bb0a71f46fe",
+        "timestamp": 1794413008662
       }
     ],
     "18.4 Run Lighthouse and fix accessibility findings until all 14 runs score 90 or higher": [
@@ -1377,6 +1466,21 @@
         "executionId": "fa706f99-9eb0-46f2-ad58-ac5d945ad967",
         "chatSessionId": "sess_14645d76-3393-40f5-9dc8-0d1eb07d3161",
         "timestamp": 1794390632910
+      },
+      {
+        "executionId": "519540a5-5394-4f7c-93e1-a7f474406ad9",
+        "chatSessionId": "sess_b1b38432-de22-4292-897a-6bb0a71f46fe",
+        "timestamp": 1794413016126
+      },
+      {
+        "executionId": "c0cbff48-67f6-4b9b-a5b2-1806f4ae640d",
+        "chatSessionId": "sess_5d68cd1f-455a-40f4-8105-1d725cf9d2a8",
+        "timestamp": 1794413755324
+      },
+      {
+        "executionId": "c0cbff48-67f6-4b9b-a5b2-1806f4ae640d",
+        "chatSessionId": "sess_5d68cd1f-455a-40f4-8105-1d725cf9d2a8",
+        "timestamp": 1794414034915
       }
     ],
     "19.1 Write the README with the measured Lighthouse scores": [
@@ -1384,6 +1488,16 @@
         "executionId": "fa706f99-9eb0-46f2-ad58-ac5d945ad967",
         "chatSessionId": "sess_14645d76-3393-40f5-9dc8-0d1eb07d3161",
         "timestamp": 1794390632956
+      },
+      {
+        "executionId": "c0cbff48-67f6-4b9b-a5b2-1806f4ae640d",
+        "chatSessionId": "sess_5d68cd1f-455a-40f4-8105-1d725cf9d2a8",
+        "timestamp": 1794414048031
+      },
+      {
+        "executionId": "c0cbff48-67f6-4b9b-a5b2-1806f4ae640d",
+        "chatSessionId": "sess_5d68cd1f-455a-40f4-8105-1d725cf9d2a8",
+        "timestamp": 1794414488363
       }
     ],
     "20. Final checkpoint - Everything green": [
@@ -1391,6 +1505,16 @@
         "executionId": "fa706f99-9eb0-46f2-ad58-ac5d945ad967",
         "chatSessionId": "sess_14645d76-3393-40f5-9dc8-0d1eb07d3161",
         "timestamp": 1794390632987
+      },
+      {
+        "executionId": "c0cbff48-67f6-4b9b-a5b2-1806f4ae640d",
+        "chatSessionId": "sess_5d68cd1f-455a-40f4-8105-1d725cf9d2a8",
+        "timestamp": 1794416416656
+      },
+      {
+        "executionId": "c0cbff48-67f6-4b9b-a5b2-1806f4ae640d",
+        "chatSessionId": "sess_5d68cd1f-455a-40f4-8105-1d725cf9d2a8",
+        "timestamp": 1794416732855
       }
     ],
     "1.2 Implement env config and route matching, with property tests": [
@@ -1557,6 +1681,41 @@
         "executionId": "e43d45e1-9fea-4b36-aadc-44e9d25660a8",
         "chatSessionId": "sess_f918d569-cb42-4016-b96b-ba2cd21dd157",
         "timestamp": 1794408186742
+      }
+    ],
+    "15.5 Implement the Demo_Adapter transport": [
+      {
+        "executionId": "e6fa2db7-b695-440e-b0f0-8cc6c50a7c09",
+        "chatSessionId": "sess_cc139545-6dc3-4c6b-9761-85da6e1d54fa",
+        "timestamp": 1794409137899
+      }
+    ],
+    "17. Cross-cutting tests": [
+      {
+        "executionId": "519540a5-5394-4f7c-93e1-a7f474406ad9",
+        "chatSessionId": "sess_b1b38432-de22-4292-897a-6bb0a71f46fe",
+        "timestamp": 1794410417674
+      }
+    ],
+    "18. Mock server, Playwright and Lighthouse": [
+      {
+        "executionId": "c0cbff48-67f6-4b9b-a5b2-1806f4ae640d",
+        "chatSessionId": "sess_5d68cd1f-455a-40f4-8105-1d725cf9d2a8",
+        "timestamp": 1794414034988
+      }
+    ],
+    "19. Documentation": [
+      {
+        "executionId": "c0cbff48-67f6-4b9b-a5b2-1806f4ae640d",
+        "chatSessionId": "sess_5d68cd1f-455a-40f4-8105-1d725cf9d2a8",
+        "timestamp": 1794414488415
+      }
+    ],
+    "15. Demo Mode": [
+      {
+        "executionId": "c0cbff48-67f6-4b9b-a5b2-1806f4ae640d",
+        "chatSessionId": "sess_5d68cd1f-455a-40f4-8105-1d725cf9d2a8",
+        "timestamp": 1794416256486
       }
     ]
   }

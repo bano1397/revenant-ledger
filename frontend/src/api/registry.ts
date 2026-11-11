@@ -16,6 +16,10 @@ export function setTransportProvider(next: (() => Transport) | null): void {
   provider = next;
 }
 
+/** The installed provider (`null` = live), so Demo Mode can restore it on exit. */
+export function transportProvider(): (() => Transport) | null {
+  return provider;
+}
 export function currentTransport(): Transport {
   return provider ? provider() : fetchTransport;
 }

@@ -32,6 +32,10 @@ export function setImageResolver(resolver: ImageResolver | null): void {
   imageResolver = resolver;
 }
 
+/** The installed resolver (`null` = live), so Demo Mode can restore it on exit. */
+export function currentImageResolver(): ImageResolver | null {
+  return imageResolver;
+}
 /** The `<img src>` for a Backend image path (page photo, line crop, proof). */
 export function resolveImageUrl(path: string): string {
   return imageResolver ? imageResolver(path) : resolveApiUrl(path);

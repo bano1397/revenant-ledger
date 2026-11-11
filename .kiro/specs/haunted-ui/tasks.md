@@ -349,7 +349,7 @@ Conventions for every task:
 - [x] 14. Checkpoint - All screens
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 15. Demo Mode
+- [x] 15. Demo Mode
   - [x] 15.1 Write the Fixture_Recorder script with live and sample-data modes
     - `frontend/scripts/record-demo-fixture.py`, run from the repository root with `backend/.venv/bin/python frontend/scripts/record-demo-fixture.py --photo test_data/page3_english.png --yes-fictional`
     - Isolation: set `DATABASE_URL`, `PAGE_IMAGE_DIR`, `CORRECTIONS_DIR` to a fresh temp directory before importing `app`; use `fastapi.testclient.TestClient(app)`; never touch the real database
@@ -382,74 +382,91 @@ Conventions for every task:
       - **Validates: Requirements 20.10**
     - _Requirements: 20.9, 20.10, 20.20_
 
-  - [~] 15.5 Implement the Demo_Adapter transport
+  - [x] 15.5 Implement the Demo_Adapter transport
     - `src/demo/demoTransport.ts`: route table over the Demo_Store returning Backend-shaped `Response` objects and Backend-shaped errors (`ROW_ALREADY_CONFIRMED`, `ROW_INCOMPLETE` with `missing_fields`, `REMINDER_NOT_DRAFT`, ...) copied from the fixture's recorded `errors`; image paths resolve to bundled assets; edits validated like the Backend (integer paisa, entry type, ISO date)
     - Unit tests: every endpoint the screens use is handled, unhandled routes throw, no network call is made
-    - [-] 15.5.1 Write property test that demo responses keep the live shapes
+    - [x] 15.5.1 Write property test that demo responses keep the live shapes
       - **Property 34: Demo responses keep the live shapes**
       - **Validates: Requirements 20.5, 20.20**
     - _Requirements: 20.5, 20.6, 20.9, 20.20_
 
-  - [~] 15.6 Wire Demo Mode into the app
+  - [x] 15.6 Wire Demo Mode into the app
     - Complete `DemoProvider` (`on`, `build`, store in a ref, `enter` runs `validateFixture`, `exit` drops the store), register the demo transport via `setTransportProvider`, "Try with sample page" button on the capture screen (always visible, 48 px, navigates to the sample page with `{playInk: true}` within 1000 ms), `DemoBadge` on every screen without a close control, "Demo" title prefix, "recorded sample" line on Review, Customers, Reminders and Ask, "Exit demo" button (replaced by the demo-build text when `VITE_DEMO_MODE=true`), `DemoShareDialog` (share text, proof image, "Demo: nothing was sent"; no `window.open`, no `navigator.share`)
     - Provenance wording: when the fixture `source` is `sample_data` the Demo_Badge and the recorded-sample line say "sample data" (three Languages) and never mention a live read; only a `live_gemini` fixture may say "recorded from a live read"
     - Invalid fixture: show the "sample could not be loaded" Error_Screen, keep Demo Mode off and the capture buttons usable
     - Component tests (REQUIRED): sample button visible with and without `VITE_DEMO_MODE`; Demo_Badge on each of the six screens in each of the three Languages with no close control; "Exit demo" turns Demo Mode off, empties the store and returns to `/`; confirm, edit and reminder approve send 0 `fetch` calls and leave `localStorage` unchanged; "send on WhatsApp" opens the dialog, opens no `wa.me` link and calls no `navigator.share`; Ink_Lift plays on the sample page and is skipped under Reduced_Motion; `VITE_DEMO_MODE` values other than `true` start with Demo Mode off; a `sample_data` fixture shows "sample data" wording; invalid fixture path
     - _Requirements: 20.1, 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.10, 20.11, 20.12, 20.13, 20.14, 20.20, 20.21, 20.22, 20.23, 20.24, 20.25, 16.14_
 
-- [~] 16. Checkpoint - Demo Mode
+- [x] 16. Checkpoint - Demo Mode
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 17. Cross-cutting tests
-  - [~] 17.1 Write the source guard tests
+- [x] 17. Cross-cutting tests
+  - [x] 17.1 Write the source guard tests
     - `tests/guards/sourceScan.test.ts` scanning `frontend/src` as text: `fetch(`, `XMLHttpRequest`, `sendBeacon`, `WebSocket` only in `src/api/fetchTransport.ts`; `localStorage`, `sessionStorage`, `indexedDB`, `caches`, `serviceWorker` only in `src/state/storage.ts`, and that file touches only the three keys; no `console.`; no `http://` or `https://` literal except the default API URL in `src/config/env.ts` and the `https://wa.me` prefix constant; no analytics or telemetry package names in `package.json`; every dependency version in `package.json` is exact (no `^`, `~`, `*`, `latest`); no key-like strings (`AIza`, `sk-`, `GEMINI_API_KEY`) in `src/`, fixtures or `.env.example`; every `createObjectURL` is paired with a `revokeObjectURL` in the same module
     - _Requirements: 1.8, 16.1, 16.2, 16.3, 16.4, 16.5, 16.6, 16.7, 16.8, 20.11_
 
-  - [~] 17.2 Write the accessibility checks
+  - [x] 17.2 Write the accessibility checks
     - `tests/a11y/screens.axe.test.tsx` with `vitest-axe`: the six screens (Camera/Upload, Page Review, Customers, Reminders, Question Box, Reports) in each of the three Languages (18 checks) against the Mock_Backend transport, zero violations of impact `serious` or `critical`; fix any violation found in the screens
     - _Requirements: 5.6, 5.7, 5.8, 5.10, 5.11, 18.8_
 
-- [ ] 18. Mock server, Playwright and Lighthouse
+- [x] 18. Mock server, Playwright and Lighthouse
   - [x] 18.1 Build the Mock_Backend HTTP server
     - `tests/mock-backend/server.ts` run with `tsx` on port 8787: Node `http` server using the same `handle` and `MockState`, JSON and multipart parsing for `file`, `year`, `page_number`, `files`, CORS (`Access-Control-Allow-Origin: http://localhost:3000`, methods, `Allow-Headers: Content-Type`, `Expose-Headers: Content-Disposition, Content-Type`), PNG routes for image, crop and proof, `Retry-After` is not exposed (F3)
     - Unit test starting the server on an ephemeral port: a GET, a multipart POST, the CORS preflight, and shutdown leaves no listener
     - _Requirements: 18.9, 18.11, 18.13, 19.1_
 
-  - [~] 18.2 Write the e2e runner and the single Playwright happy-path test
+  - [x] 18.2 Write the e2e runner and the single Playwright happy-path test
     - `frontend/scripts/e2e.mjs`: check port 3000 is free first (if in use, print an error naming port 3000 and exit non-zero without running Playwright), run `vite build` with `VITE_API_URL=http://localhost:8787` and `VITE_DEMO_MODE=false`, start the Mock_Backend and `vite preview --port 3000 --strictPort`, wait for both, run `playwright test`, and in `finally` and on `SIGINT`/`SIGTERM`/`exit` kill both children (process group) and verify nothing listens on port 3000 afterward; exit with Playwright's code. Install the Playwright Chromium browser if missing
     - `playwright.config.ts` and `e2e/happy-path.spec.ts` with exactly one test: open the app; choose Urdu and check `dir="rtl"`; pick a ledger photo and press "read this page"; Page_Cards visible and operable within 2500 ms after the response; see a Lantern_Glow field; acknowledge it; confirm one row; confirm all clearly read rows through the confirmation step; open Customers and see the balance in Rupee_Display; write a reminder draft, edit it, approve it; see the approved screen with "send on WhatsApp"; ask a text question and see the answer card; repeat the upload step in a second context with `reducedMotion: "reduce"` and assert the Page_Cards are visible within 100 ms after the response
     - Request-host guard: record every request URL and fail with the offending URL for any host other than the Frontend origin and the Mock_Backend origin
     - Run `npm run test:e2e` and confirm it passes; start it again with port 3000 occupied by a dummy listener and confirm the non-zero exit and message; confirm no listener remains after both runs
     - _Requirements: 18.9, 18.10, 18.11, 18.12, 18.13, 18.14, 18.15, 18.17_
 
-  - [~] 18.3 Write the Lighthouse script
+  - [x] 18.3 Write the Lighthouse script
     - `frontend/scripts/lighthouse.mjs`: build with the Mock_Backend URL, start the mock server and `vite preview` on 3000, poll readiness for up to 30 s, launch Chrome with `chrome-launcher` (`--lang=ur-PK` for Urdu runs, `--lang=en-US` for English runs; use the Playwright Chromium path if no system Chrome), run Lighthouse with `onlyCategories: ["accessibility"]`, mobile profile (`screenEmulation` 360 by 640, Android user agent) and a 120 s limit per run on 7 routes (`/`, the fixture page route, `/customers`, `/reminders`, `/ask`, `/reports`, `/privacy`) times 2 Languages (14 runs)
     - Print one line per run `screen | language | score` and the Markdown rows for the README; after all runs, print failed audit names for scores below 90 and exit non-zero; on a build failure, a mock server silent for 30 s, or a run over 120 s, stop the child processes, print which step failed and exit non-zero without printing any score as a pass; make no network request except to the Mock_Backend and the Frontend origin
     - Unit tests for the pure parts (route/language matrix has 14 entries, score formatting, failure aggregation)
     - _Requirements: 19.1, 19.2, 19.3, 19.4, 19.5_
 
-  - [~] 18.4 Run Lighthouse and fix accessibility findings until all 14 runs score 90 or higher
+  - [x] 18.4 Run Lighthouse and fix accessibility findings until all 14 runs score 90 or higher
     - Run `npm run lighthouse` in `frontend/`; for every score below 90 fix the failing audits in the affected screens and run again until the script exits 0 with all 14 scores at 90 or higher
     - Record the 14 scores and the run date (ISO 8601) in the Notes section of this file for use by task 19.1
     - Re-run `npm test` and `npm run build` after the fixes
     - _Requirements: 5.14, 19.1, 19.3, 19.7_
 
-- [ ] 19. Documentation
-  - [~] 19.1 Write the README with the measured Lighthouse scores
+- [x] 19. Documentation
+  - [x] 19.1 Write the README with the measured Lighthouse scores
     - Rewrite `frontend/README.md`: what the Frontend is; the Next.js-to-Vite deviation (Requirement 1.7); requirements (Node, backend venv); run, build, test, `test:e2e`, `lighthouse`, `check:contract` commands; `VITE_API_URL` and `VITE_DEMO_MODE` (documented Demo Mode, "Try with sample page", the `sample_data` vs `live_gemini` fixture labels, how to re-record with `backend/.venv/bin/python frontend/scripts/record-demo-fixture.py ...` and its fallback behaviour); Content-Security-Policy example whose `connect-src` lists only the API base URL; SPA fallback note for static hosts (serve `index.html` for unknown paths; Vercel `rewrites` example); CORS note (Backend allows `http://localhost:3000` and header `Content-Type` only); font attribution (keep the section from 1.3); privacy summary
     - Add the "Lighthouse accessibility scores" table with the 14 measured scores from the Notes section of this file and the measurement date in `YYYY-MM-DD`
     - Add a test that README contains the deviation note, a CSP example with `connect-src`, the SPA fallback note, and 14 score rows with an ISO date
     - Run `npm run build`, `npm test`, `npm run test:e2e`, `npm run lighthouse` one last time and confirm all exit 0
     - _Requirements: 1.7, 1.14, 16.3, 19.6, 20.15_
 
-- [~] 20. Final checkpoint - Everything green
+- [x] 20. Final checkpoint - Everything green
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes
 
 - Delivery_Rule: no test task is optional. Do not skip any sub-task named "Write ... test" or any "Component tests" bullet.
 - Fixture source used: source `sample_data`, source label "sample data", recorded on 2026-11-11, reader model `primary-test-model`. Fallback ran: the live Gemini read of `test_data/page3_english.png` failed with `READER_NOT_CONFIGURED` (no `GEMINI_API_KEY` in the environment), so the real Backend ran in-process with the existing FakeReader on `test_data/page3_english.png`, using the recorded output `test_data/day1_results.json` (6 rows, 3 customers, 6 entries; `page.arithmetic` is null because the recorded output has no written total). Fixture passed the recorder's `--dry-check`; `npm run check:contract` deferred to task 2.6 because `frontend/scripts/check-fixture-contract.py` does not exist yet.
-- Lighthouse scores and date: (to be filled in by task 18.4, copied into the README by task 19.1)
+- Lighthouse scores and date: measured on 2026-11-11 with `npm run lighthouse` (accessibility only, mobile 360x640, Mock_Backend on 8787, preview on 3000); the script exited 0 and no fixes were needed. Copied into the README by task 19.1.
+
+  | Screen | Language | Score |
+  | --- | --- | --- |
+  | Scan | Urdu | 100 |
+  | Page Review | Urdu | 100 |
+  | Customers | Urdu | 100 |
+  | Reminders | Urdu | 100 |
+  | Ask | Urdu | 100 |
+  | Reports | Urdu | 100 |
+  | Privacy | Urdu | 100 |
+  | Scan | English | 100 |
+  | Page Review | English | 100 |
+  | Customers | English | 100 |
+  | Reminders | English | 100 |
+  | Ask | English | 100 |
+  | Reports | English | 100 |
+  | Privacy | English | 100 |
 - Requirement 20.15 and the design Fixture_Recorder section carry an amendment: when the live Gemini read fails, the recorder uses a real in-process Backend run with the existing fake reader and labels the fixture `sample_data` / "sample data". A `sample_data` fixture is never labelled live.
 - Spec deviations carried by this plan: F1 (bare-array endpoints use a client-side window), F3 (`retry_after_seconds` read from the body because `Retry-After` is not exposed by CORS), F9 (reminder counter counts code points), and the share prefetch (proof Blob fetched on mount so `navigator.share` stays inside the tap).
 - Each property test file is named `tests/property/pNN-<name>.test.ts` and tagged `// Feature: haunted-ui, Property N: <title>` with at least 100 runs.
