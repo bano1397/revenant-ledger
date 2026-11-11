@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Promote correction to reader regression",
+      "trigger": "PostFileCreate",
+      "description": "When a new correction JSON appears in backend/corrections/, generate a reader regression test and append a steering rule if the same digit mistake appears 3+ times.",
+      "matcher": "backend/corrections/[^/]+\\.json$",
+      "action": {
+        "type": "command",
+        "command": "backend/.venv/bin/python backend/scripts/promote_corrections.py",
+        "timeout": 60
+      }
+    }
+  ]
+}

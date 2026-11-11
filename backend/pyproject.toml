@@ -9,6 +9,7 @@ dependencies = ["ghost-reader==0.1.0", "python-multipart==0.0.33", "Pillow==12.3
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--tb=short --basetemp=.pytest_tmp"
+markers = ["live: calls the real Gemini API; skipped when GEMINI_API_KEY is not set"]
 
 # NOTE: Hypothesis does not read this table. It documents the value; the effective
 # setting is the "ghost-khata" profile registered in tests/conftest.py.
