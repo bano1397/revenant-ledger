@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "customer_id": "cust-ali",
+      "customer_name": "Ali Raza",
+      "balance_paisa": 100000,
+      "oldest_unpaid_date": "2025-09-15",
+      "days_overdue": 66,
+      "has_phone": true,
+      "do_not_remind": false,
+      "proof_available": true,
+      "last_approved_at": null,
+      "open_draft_id": null
+    },
+    {
+      "customer_id": "cust-bilal",
+      "customer_name": "Bilal Sheikh",
+      "balance_paisa": 80000,
+      "oldest_unpaid_date": "2025-10-20",
+      "days_overdue": 31,
+      "has_phone": true,
+      "do_not_remind": false,
+      "proof_available": true,
+      "last_approved_at": "2025-11-15T10:05:00Z",
+      "open_draft_id": null
+    },
+    {
+      "customer_id": "cust-sana",
+      "customer_name": "ثنا طارق",
+      "balance_paisa": 50000,
+      "oldest_unpaid_date": "2025-11-01",
+      "days_overdue": 19,
+      "has_phone": true,
+      "do_not_remind": false,
+      "proof_available": true,
+      "last_approved_at": null,
+      "open_draft_id": "rem-0002"
+    }
+  ],
+  "total": 3,
+  "limit": 50,
+  "offset": 0
+}

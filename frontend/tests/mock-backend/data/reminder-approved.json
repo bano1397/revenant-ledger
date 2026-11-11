@@ -1,0 +1,28 @@
+{
+  "reminder_id": "rem-0001",
+  "customer_id": "cust-bilal",
+  "customer_name": "Bilal Sheikh",
+  "status": "approved",
+  "language": "roman_urdu",
+  "direction": "ltr",
+  "shop_name": "Madina Kiryana Store",
+  "include_proof_note": true,
+  "message_text": "Assalam o Alaikum Bilal Sheikh,\n\nHamare khate ke mutabiq aap ke zimme Rs. 800 baqi hain, jin mein sab se purana hisaab 20 October 2025 ka hai. Hawale ke liye hamare khate ke safhe ki tasveer saath shamil hai. Jab aapko suhulat ho, meherbani karke yeh raqam ada kar dijiye.\n\nAap ke taawun ka shukriya.\nMadina Kiryana Store",
+  "balance_paisa": 80000,
+  "oldest_unpaid_date": "2025-10-20",
+  "days_overdue": 26,
+  "proof_available": true,
+  "proof_url": "/reminders/rem-0001/proof",
+  "proof_filename": "reminder-bilal-sheikh-proof.png",
+  "share_link": "https://wa.me/923001112233?text=Assalam%20o%20Alaikum%20Bilal%20Sheikh%2C%0A%0AHamare%20khate%20ke%20mutabiq%20aap%20ke%20zimme%20Rs.%20800%20baqi%20hain%2C%20jin%20mein%20sab%20se%20purana%20hisaab%2020%20October%202025%20ka%20hai.%20Hawale%20ke%20liye%20hamare%20khate%20ke%20safhe%20ki%20tasveer%20saath%20shamil%20hai.%20Jab%20aapko%20suhulat%20ho%2C%20meherbani%20karke%20yeh%20raqam%20ada%20kar%20dijiye.%0A%0AAap%20ke%20taawun%20ka%20shukriya.%0AMadina%20Kiryana%20Store",
+  "share": {
+    "share_link": "https://wa.me/923001112233?text=Assalam%20o%20Alaikum%20Bilal%20Sheikh%2C%0A%0AHamare%20khate%20ke%20mutabiq%20aap%20ke%20zimme%20Rs.%20800%20baqi%20hain%2C%20jin%20mein%20sab%20se%20purana%20hisaab%2020%20October%202025%20ka%20hai.%20Hawale%20ke%20liye%20hamare%20khate%20ke%20safhe%20ki%20tasveer%20saath%20shamil%20hai.%20Jab%20aapko%20suhulat%20ho%2C%20meherbani%20karke%20yeh%20raqam%20ada%20kar%20dijiye.%0A%0AAap%20ke%20taawun%20ka%20shukriya.%0AMadina%20Kiryana%20Store",
+    "share_text": "Assalam o Alaikum Bilal Sheikh,\n\nHamare khate ke mutabiq aap ke zimme Rs. 800 baqi hain, jin mein sab se purana hisaab 20 October 2025 ka hai. Hawale ke liye hamare khate ke safhe ki tasveer saath shamil hai. Jab aapko suhulat ho, meherbani karke yeh raqam ada kar dijiye.\n\nAap ke taawun ka shukriya.\nMadina Kiryana Store",
+    "proof_url": "/reminders/rem-0001/proof",
+    "proof_filename": "reminder-bilal-sheikh-proof.png",
+    "proof_content_type": "image/png"
+  },
+  "approved_at": "2025-11-15T10:05:00Z",
+  "delivery": "manual_share",
+  "created_at": "2025-11-15T10:00:00Z"
+}

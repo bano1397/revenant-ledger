@@ -1,0 +1,7 @@
+{
+  "CORRECTION_LOG_FAILED": {
+    "code": "CORRECTION_LOG_FAILED",
+    "message": "Your change was saved, but the correction record could not be written",
+    "message_ur": "آپ کی تبدیلی محفوظ ہو گئی ہے، لیکن اصلاح کا ریکارڈ نہیں لکھا جا سکا"
+  }
+}

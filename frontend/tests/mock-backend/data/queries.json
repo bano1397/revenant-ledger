@@ -1,0 +1,287 @@
+{
+  "customer_balance_exact": {
+    "request": {
+      "text": "Ali Raza ka kitna udhaar hai?",
+      "answer_language": "roman_urdu"
+    },
+    "answer": {
+      "intent": {
+        "kind": "customer_balance",
+        "customer_name": "Ali Raza"
+      },
+      "parser_used": "fallback",
+      "match_status": "exact",
+      "answer_language": "roman_urdu",
+      "direction": "ltr",
+      "answer_text": "Ali Raza ke zimme Rs. 1,000 baqi hain. Sab se purana hisaab 15 September 2025 ka hai.",
+      "message_ur": "⁨Ali Raza⁩ کے ذمے ⁨Rs. 1,000⁩ باقی ہیں۔ سب سے پرانا حساب ⁨15 ستمبر 2025⁩ کا ہے۔",
+      "candidates": [
+        {
+          "customer_id": "cust-ali",
+          "customer_name": "Ali Raza",
+          "score": 100,
+          "matched_string": "Ali Raza",
+          "matched_via": "name"
+        }
+      ],
+      "customer_id": "cust-ali",
+      "customer_name": "Ali Raza",
+      "balance_paisa": 100000,
+      "is_advance": false,
+      "days_overdue": 66,
+      "oldest_unpaid_date": "2025-09-15",
+      "total_outstanding_paisa": null,
+      "customer_count": null,
+      "items": []
+    }
+  },
+  "customer_balance_ambiguous": {
+    "request": {
+      "text": "Ahmed ka kitna udhaar hai?",
+      "answer_language": "urdu"
+    },
+    "answer": {
+      "intent": {
+        "kind": "customer_balance",
+        "customer_name": "Ahmed"
+      },
+      "parser_used": "fallback",
+      "match_status": "ambiguous",
+      "answer_language": "urdu",
+      "direction": "rtl",
+      "answer_text": "ملتے جلتے نام ملے ہیں، براہ کرم صحیح گاہک منتخب کریں۔",
+      "message_ur": null,
+      "candidates": [
+        {
+          "customer_id": "cust-ahmed-khan",
+          "customer_name": "Ahmed Khan",
+          "score": 90,
+          "matched_string": "Ahmed Khan",
+          "matched_via": "name"
+        },
+        {
+          "customer_id": "cust-ahmed-ali",
+          "customer_name": "Ahmed Ali",
+          "score": 90,
+          "matched_string": "Ahmed Ali",
+          "matched_via": "name"
+        }
+      ],
+      "customer_id": null,
+      "customer_name": null,
+      "balance_paisa": null,
+      "is_advance": null,
+      "days_overdue": null,
+      "oldest_unpaid_date": null,
+      "total_outstanding_paisa": null,
+      "customer_count": null,
+      "items": []
+    }
+  },
+  "customer_balance_chosen": {
+    "request": {
+      "text": "Ahmed ka kitna udhaar hai?",
+      "answer_language": "urdu",
+      "customer_id": "cust-ahmed-khan"
+    },
+    "answer": {
+      "intent": {
+        "kind": "customer_balance",
+        "customer_name": "Ahmed"
+      },
+      "parser_used": "fallback",
+      "match_status": "exact",
+      "answer_language": "urdu",
+      "direction": "rtl",
+      "answer_text": "⁨Ahmed Khan⁩ کے ذمے ⁨Rs. 600⁩ باقی ہیں۔ سب سے پرانا حساب ⁨12 نومبر 2025⁩ کا ہے۔",
+      "message_ur": null,
+      "candidates": [],
+      "customer_id": "cust-ahmed-khan",
+      "customer_name": "Ahmed Khan",
+      "balance_paisa": 60000,
+      "is_advance": false,
+      "days_overdue": 8,
+      "oldest_unpaid_date": "2025-11-12",
+      "total_outstanding_paisa": null,
+      "customer_count": null,
+      "items": []
+    }
+  },
+  "customer_balance_advance": {
+    "request": {
+      "text": "Farah Naz ka kitna udhaar hai?",
+      "answer_language": "english"
+    },
+    "answer": {
+      "intent": {
+        "kind": "customer_balance",
+        "customer_name": "Farah Naz"
+      },
+      "parser_used": "fallback",
+      "match_status": "exact",
+      "answer_language": "english",
+      "direction": "ltr",
+      "answer_text": "Farah Naz has paid Rs. 50 in advance.",
+      "message_ur": "⁨Farah Naz⁩ نے ⁨Rs. 50⁩ پیشگی ادا کر رکھے ہیں۔",
+      "candidates": [
+        {
+          "customer_id": "cust-farah",
+          "customer_name": "Farah Naz",
+          "score": 100,
+          "matched_string": "Farah Naz",
+          "matched_via": "name"
+        }
+      ],
+      "customer_id": "cust-farah",
+      "customer_name": "Farah Naz",
+      "balance_paisa": -5000,
+      "is_advance": true,
+      "days_overdue": 0,
+      "oldest_unpaid_date": null,
+      "total_outstanding_paisa": null,
+      "customer_count": null,
+      "items": []
+    }
+  },
+  "customer_balance_none": {
+    "request": {
+      "text": "Zubair ka kitna udhaar hai?",
+      "answer_language": "roman_urdu"
+    },
+    "answer": {
+      "intent": {
+        "kind": "customer_balance",
+        "customer_name": "Zubair"
+      },
+      "parser_used": "fallback",
+      "match_status": "none",
+      "answer_language": "roman_urdu",
+      "direction": "ltr",
+      "answer_text": "Is naam ka koi customer nahin mila.",
+      "message_ur": "اس نام کا کوئی گاہک نہیں ملا۔",
+      "candidates": [],
+      "customer_id": null,
+      "customer_name": null,
+      "balance_paisa": null,
+      "is_advance": null,
+      "days_overdue": null,
+      "oldest_unpaid_date": null,
+      "total_outstanding_paisa": null,
+      "customer_count": null,
+      "items": []
+    }
+  },
+  "total_outstanding": {
+    "request": {
+      "text": "Kul kitna udhaar hai?",
+      "answer_language": "urdu"
+    },
+    "answer": {
+      "intent": {
+        "kind": "total_outstanding",
+        "customer_name": null
+      },
+      "parser_used": "fallback",
+      "match_status": null,
+      "answer_language": "urdu",
+      "direction": "rtl",
+      "answer_text": "کل ⁨Rs. 2,900⁩ باقی ہیں، 4 گاہکوں کے ذمے۔",
+      "message_ur": null,
+      "candidates": [],
+      "customer_id": null,
+      "customer_name": null,
+      "balance_paisa": null,
+      "is_advance": null,
+      "days_overdue": null,
+      "oldest_unpaid_date": null,
+      "total_outstanding_paisa": 290000,
+      "customer_count": 4,
+      "items": []
+    }
+  },
+  "top_overdue": {
+    "request": {
+      "text": "Sab se purana udhaar",
+      "answer_language": "roman_urdu"
+    },
+    "answer": {
+      "intent": {
+        "kind": "top_overdue",
+        "customer_name": null
+      },
+      "parser_used": "fallback",
+      "match_status": null,
+      "answer_language": "roman_urdu",
+      "direction": "ltr",
+      "answer_text": "Sab se purane udhaar:\nAli Raza: Rs. 1,000, 66 din\nBilal Sheikh: Rs. 800, 31 din\n⁨ثنا طارق⁩: Rs. 500, 19 din\nAhmed Khan: Rs. 600, 8 din",
+      "message_ur": "سب سے پرانے ادھار:\n⁨Ali Raza⁩: ⁨Rs. 1,000⁩، 66 دن\n⁨Bilal Sheikh⁩: ⁨Rs. 800⁩، 31 دن\nثنا طارق: ⁨Rs. 500⁩، 19 دن\n⁨Ahmed Khan⁩: ⁨Rs. 600⁩، 8 دن",
+      "candidates": [],
+      "customer_id": null,
+      "customer_name": null,
+      "balance_paisa": null,
+      "is_advance": null,
+      "days_overdue": null,
+      "oldest_unpaid_date": null,
+      "total_outstanding_paisa": null,
+      "customer_count": null,
+      "items": [
+        {
+          "customer_id": "cust-ali",
+          "customer_name": "Ali Raza",
+          "balance_paisa": 100000,
+          "days_overdue": 66,
+          "oldest_unpaid_date": "2025-09-15"
+        },
+        {
+          "customer_id": "cust-bilal",
+          "customer_name": "Bilal Sheikh",
+          "balance_paisa": 80000,
+          "days_overdue": 31,
+          "oldest_unpaid_date": "2025-10-20"
+        },
+        {
+          "customer_id": "cust-sana",
+          "customer_name": "ثنا طارق",
+          "balance_paisa": 50000,
+          "days_overdue": 19,
+          "oldest_unpaid_date": "2025-11-01"
+        },
+        {
+          "customer_id": "cust-ahmed-khan",
+          "customer_name": "Ahmed Khan",
+          "balance_paisa": 60000,
+          "days_overdue": 8,
+          "oldest_unpaid_date": "2025-11-12"
+        }
+      ]
+    }
+  },
+  "unknown": {
+    "request": {
+      "text": "Aaj mausam kaisa hai?",
+      "answer_language": "english"
+    },
+    "answer": {
+      "intent": {
+        "kind": "unknown",
+        "customer_name": null
+      },
+      "parser_used": "fallback",
+      "match_status": null,
+      "answer_language": "english",
+      "direction": "ltr",
+      "answer_text": "I did not understand the question. For example, ask: \"How much does Ahmed owe?\", \"Total outstanding\", \"Oldest debts\".",
+      "message_ur": "سوال سمجھ نہیں آیا۔ مثال کے طور پر پوچھیں: «احمد کا کتنا ادھار ہے؟»، «کل کتنا ادھار ہے؟»، «سب سے پرانا ادھار»۔",
+      "candidates": [],
+      "customer_id": null,
+      "customer_name": null,
+      "balance_paisa": null,
+      "is_advance": null,
+      "days_overdue": null,
+      "oldest_unpaid_date": null,
+      "total_outstanding_paisa": null,
+      "customer_count": null,
+      "items": []
+    }
+  }
+}

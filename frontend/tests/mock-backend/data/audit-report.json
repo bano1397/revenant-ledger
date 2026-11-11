@@ -1,0 +1,48 @@
+{
+  "page_id": "page-0101",
+  "page_number": 1,
+  "import_id": "import-0001",
+  "revision": 1,
+  "generated_at": "2025-11-19T16:02:00Z",
+  "reference_date": null,
+  "model_used": "gemini-2.5-flash",
+  "totals": {
+    "written_total_paisa": null,
+    "computed_total_paisa": 125000,
+    "difference_paisa": null,
+    "excluded_row_count": 1,
+    "status": "no_written_total"
+  },
+  "suspicious_gaps": [
+    {
+      "customer_key": "rashid",
+      "display_name": "Rashid",
+      "customer_id": null,
+      "gap_days": 92,
+      "last_jama_date": null,
+      "outstanding_paisa": 75000
+    }
+  ],
+  "duplicate_lines": [
+    {
+      "customer_key": "ali raza",
+      "amount_paisa": 25000,
+      "type": "udhaar",
+      "date": "2024-03-04",
+      "occurrences": [
+        {
+          "page_id": "page-0101",
+          "page_number": 1,
+          "line_number": 2,
+          "row_id": "row-0101-2"
+        },
+        {
+          "page_id": "page-0101",
+          "page_number": 1,
+          "line_number": 5,
+          "row_id": "row-0101-5"
+        }
+      ]
+    }
+  ]
+}

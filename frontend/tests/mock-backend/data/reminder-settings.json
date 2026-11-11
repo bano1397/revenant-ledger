@@ -1,0 +1,44 @@
+{
+  "cust-ali": {
+    "customer_id": "cust-ali",
+    "do_not_remind": false,
+    "phone": "923004445566",
+    "has_phone": true
+  },
+  "cust-bilal": {
+    "customer_id": "cust-bilal",
+    "do_not_remind": false,
+    "phone": "923001112233",
+    "has_phone": true
+  },
+  "cust-sana": {
+    "customer_id": "cust-sana",
+    "do_not_remind": false,
+    "phone": "923007778899",
+    "has_phone": true
+  },
+  "cust-ahmed-khan": {
+    "customer_id": "cust-ahmed-khan",
+    "do_not_remind": true,
+    "phone": null,
+    "has_phone": false
+  },
+  "cust-ahmed-ali": {
+    "customer_id": "cust-ahmed-ali",
+    "do_not_remind": false,
+    "phone": null,
+    "has_phone": false
+  },
+  "cust-farah": {
+    "customer_id": "cust-farah",
+    "do_not_remind": false,
+    "phone": null,
+    "has_phone": false
+  },
+  "cust-usman": {
+    "customer_id": "cust-usman",
+    "do_not_remind": false,
+    "phone": null,
+    "has_phone": false
+  }
+}

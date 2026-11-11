@@ -1,0 +1,111 @@
+{
+  "items": [
+    {
+      "page_id": "page-0001",
+      "status": "ready_for_review",
+      "page_number": 12,
+      "year": 2025,
+      "import_batch_id": null,
+      "schema_name": "khata",
+      "model_used": "gemini-2.5-flash",
+      "fallback_used": false,
+      "models_tried": [
+        "gemini-2.5-flash"
+      ],
+      "arithmetic": {
+        "written_total_paisa": 230000,
+        "computed_total_paisa": 220000,
+        "difference_paisa": 10000,
+        "mismatch": true,
+        "excluded_row_count": 0
+      },
+      "warnings": [],
+      "last_error_code": null,
+      "read_attempts": 1,
+      "row_counts": {
+        "proposed": 4,
+        "confirmed": 0,
+        "rejected": 0
+      },
+      "created_at": "2025-11-20T09:15:00Z"
+    },
+    {
+      "page_id": "page-0102",
+      "status": "pending_read",
+      "page_number": 2,
+      "year": 2025,
+      "import_batch_id": "import-0001",
+      "schema_name": "khata",
+      "model_used": null,
+      "fallback_used": false,
+      "models_tried": [
+        "gemini-2.5-flash"
+      ],
+      "arithmetic": null,
+      "warnings": [],
+      "last_error_code": "READER_BUSY",
+      "read_attempts": 1,
+      "row_counts": {
+        "proposed": 0,
+        "confirmed": 0,
+        "rejected": 0
+      },
+      "created_at": "2025-11-19T16:00:00Z"
+    },
+    {
+      "page_id": "page-0101",
+      "status": "ready_for_review",
+      "page_number": 1,
+      "year": 2025,
+      "import_batch_id": "import-0001",
+      "schema_name": "khata",
+      "model_used": "gemini-2.5-flash",
+      "fallback_used": false,
+      "models_tried": [
+        "gemini-2.5-flash"
+      ],
+      "arithmetic": null,
+      "warnings": [],
+      "last_error_code": null,
+      "read_attempts": 1,
+      "row_counts": {
+        "proposed": 3,
+        "confirmed": 0,
+        "rejected": 0
+      },
+      "created_at": "2025-11-19T16:00:00Z"
+    },
+    {
+      "page_id": "page-0000",
+      "status": "reviewed",
+      "page_number": 11,
+      "year": 2025,
+      "import_batch_id": null,
+      "schema_name": "khata",
+      "model_used": "gemini-2.5-flash",
+      "fallback_used": false,
+      "models_tried": [
+        "gemini-2.5-flash"
+      ],
+      "arithmetic": {
+        "written_total_paisa": 380000,
+        "computed_total_paisa": 380000,
+        "difference_paisa": 0,
+        "mismatch": false,
+        "excluded_row_count": 0
+      },
+      "warnings": [],
+      "last_error_code": null,
+      "read_attempts": 1,
+      "row_counts": {
+        "proposed": 0,
+        "confirmed": 3,
+        "rejected": 1
+      },
+      "created_at": "2025-09-15T18:00:00Z"
+    }
+  ],
+  "total": 4,
+  "limit": 50,
+  "offset": 0
+}

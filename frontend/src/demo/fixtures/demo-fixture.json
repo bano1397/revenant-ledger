@@ -1,0 +1,1470 @@
+{
+  "recorded_at": "2026-11-11",
+  "reference_date": "2026-11-11",
+  "source": "sample_data",
+  "source_label": "sample data",
+  "reader_model": "primary-test-model",
+  "recorded_on": "2026-11-11",
+  "sample_origin": {
+    "recorded_output_file": "test_data/day1_results.json",
+    "recorded_output_key": "page3_english",
+    "fallback_reason": "READER_NOT_CONFIGURED"
+  },
+  "page": {
+    "page_id": "2b271aa3-41cc-4e5d-b3d3-8e1943754c15",
+    "status": "ready_for_review",
+    "page_number": null,
+    "year": null,
+    "import_batch_id": null,
+    "schema_name": "khata",
+    "model_used": "primary-test-model",
+    "fallback_used": false,
+    "models_tried": [
+      "primary-test-model"
+    ],
+    "arithmetic": null,
+    "warnings": [
+      "page total was not read"
+    ],
+    "last_error_code": null,
+    "read_attempts": 1,
+    "row_counts": {
+      "proposed": 6,
+      "confirmed": 0,
+      "rejected": 0
+    },
+    "created_at": "2026-11-11T11:03:46.285481",
+    "rows": [
+      {
+        "row_id": "9d4ac588-945d-4d48-99e1-c27abbb68bd7",
+        "page_id": "2b271aa3-41cc-4e5d-b3d3-8e1943754c15",
+        "line_number": 1,
+        "status": "proposed",
+        "fields": {
+          "date": {
+            "current": null,
+            "ai": null,
+            "confidence": "low",
+            "unclear": true,
+            "edited": false,
+            "raw_text": "01/09"
+          },
+          "customer": {
+            "current": "Hamza",
+            "ai": "Hamza",
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          },
+          "item": {
+            "current": "rice 5kg",
+            "ai": "rice 5kg",
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          },
+          "amount_paisa": {
+            "current": 145000,
+            "ai": 145000,
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          },
+          "type": {
+            "current": "udhaar",
+            "ai": "udhaar",
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          }
+        },
+        "bbox": {
+          "x_min": 0.0,
+          "y_min": 0.0,
+          "x_max": 1.0,
+          "y_max": 1.0
+        },
+        "crop_url": "/pages/2b271aa3-41cc-4e5d-b3d3-8e1943754c15/rows/9d4ac588-945d-4d48-99e1-c27abbb68bd7/crop",
+        "warnings": [
+          "line location unknown"
+        ],
+        "missing_fields": [
+          "date",
+          "customer"
+        ],
+        "complete": false,
+        "eligible_for_confirm_all": false,
+        "customer_link": {
+          "customer_id": null,
+          "customer_name": null,
+          "link_status": "unresolved"
+        },
+        "match": {
+          "status": "exact",
+          "candidates": [
+            {
+              "customer_id": "7628d6ac-7794-466a-83f0-8f576053113d",
+              "customer_name": "Hamza",
+              "score": 100,
+              "matched_string": "Hamza",
+              "matched_via": "name"
+            }
+          ],
+          "suggestion": null
+        },
+        "entry_id": null,
+        "entry_status": null,
+        "duplicate_of_entry_ids": []
+      },
+      {
+        "row_id": "8f52a78d-5b4d-420f-9bf6-8851dc655204",
+        "page_id": "2b271aa3-41cc-4e5d-b3d3-8e1943754c15",
+        "line_number": 2,
+        "status": "proposed",
+        "fields": {
+          "date": {
+            "current": null,
+            "ai": null,
+            "confidence": "low",
+            "unclear": true,
+            "edited": false,
+            "raw_text": "03/09"
+          },
+          "customer": {
+            "current": "Ayesha",
+            "ai": "Ayesha",
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          },
+          "item": {
+            "current": "oil 3L",
+            "ai": "oil 3L",
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          },
+          "amount_paisa": {
+            "current": 189000,
+            "ai": 189000,
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          },
+          "type": {
+            "current": "udhaar",
+            "ai": "udhaar",
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          }
+        },
+        "bbox": {
+          "x_min": 0.0,
+          "y_min": 0.0,
+          "x_max": 1.0,
+          "y_max": 1.0
+        },
+        "crop_url": "/pages/2b271aa3-41cc-4e5d-b3d3-8e1943754c15/rows/8f52a78d-5b4d-420f-9bf6-8851dc655204/crop",
+        "warnings": [
+          "line location unknown"
+        ],
+        "missing_fields": [
+          "date",
+          "customer"
+        ],
+        "complete": false,
+        "eligible_for_confirm_all": false,
+        "customer_link": {
+          "customer_id": null,
+          "customer_name": null,
+          "link_status": "unresolved"
+        },
+        "match": {
+          "status": "exact",
+          "candidates": [
+            {
+              "customer_id": "d42f8721-a592-4f70-bd34-ad51e9c11e59",
+              "customer_name": "Ayesha",
+              "score": 100,
+              "matched_string": "Ayesha",
+              "matched_via": "name"
+            }
+          ],
+          "suggestion": null
+        },
+        "entry_id": null,
+        "entry_status": null,
+        "duplicate_of_entry_ids": []
+      },
+      {
+        "row_id": "8f0d0f96-c1a0-4e1a-9e67-b893737730f5",
+        "page_id": "2b271aa3-41cc-4e5d-b3d3-8e1943754c15",
+        "line_number": 3,
+        "status": "proposed",
+        "fields": {
+          "date": {
+            "current": null,
+            "ai": null,
+            "confidence": "low",
+            "unclear": true,
+            "edited": false,
+            "raw_text": "06/09"
+          },
+          "customer": {
+            "current": "Hamza",
+            "ai": "Hamza",
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          },
+          "item": {
+            "current": "paid",
+            "ai": "paid",
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          },
+          "amount_paisa": {
+            "current": 100000,
+            "ai": 100000,
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          },
+          "type": {
+            "current": "jama",
+            "ai": "jama",
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          }
+        },
+        "bbox": {
+          "x_min": 0.0,
+          "y_min": 0.0,
+          "x_max": 1.0,
+          "y_max": 1.0
+        },
+        "crop_url": "/pages/2b271aa3-41cc-4e5d-b3d3-8e1943754c15/rows/8f0d0f96-c1a0-4e1a-9e67-b893737730f5/crop",
+        "warnings": [
+          "line location unknown"
+        ],
+        "missing_fields": [
+          "date",
+          "customer"
+        ],
+        "complete": false,
+        "eligible_for_confirm_all": false,
+        "customer_link": {
+          "customer_id": null,
+          "customer_name": null,
+          "link_status": "unresolved"
+        },
+        "match": {
+          "status": "exact",
+          "candidates": [
+            {
+              "customer_id": "7628d6ac-7794-466a-83f0-8f576053113d",
+              "customer_name": "Hamza",
+              "score": 100,
+              "matched_string": "Hamza",
+              "matched_via": "name"
+            }
+          ],
+          "suggestion": null
+        },
+        "entry_id": null,
+        "entry_status": null,
+        "duplicate_of_entry_ids": []
+      },
+      {
+        "row_id": "3343c438-edb0-44af-945f-bff171dc6923",
+        "page_id": "2b271aa3-41cc-4e5d-b3d3-8e1943754c15",
+        "line_number": 4,
+        "status": "proposed",
+        "fields": {
+          "date": {
+            "current": null,
+            "ai": null,
+            "confidence": "low",
+            "unclear": true,
+            "edited": false,
+            "raw_text": "09/09"
+          },
+          "customer": {
+            "current": "Imran",
+            "ai": "Imran",
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          },
+          "item": {
+            "current": "biscuits, tea",
+            "ai": "biscuits, tea",
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          },
+          "amount_paisa": {
+            "current": 56000,
+            "ai": 56000,
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          },
+          "type": {
+            "current": "udhaar",
+            "ai": "udhaar",
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          }
+        },
+        "bbox": {
+          "x_min": 0.0,
+          "y_min": 0.0,
+          "x_max": 1.0,
+          "y_max": 1.0
+        },
+        "crop_url": "/pages/2b271aa3-41cc-4e5d-b3d3-8e1943754c15/rows/3343c438-edb0-44af-945f-bff171dc6923/crop",
+        "warnings": [
+          "line location unknown"
+        ],
+        "missing_fields": [
+          "date",
+          "customer"
+        ],
+        "complete": false,
+        "eligible_for_confirm_all": false,
+        "customer_link": {
+          "customer_id": null,
+          "customer_name": null,
+          "link_status": "unresolved"
+        },
+        "match": {
+          "status": "exact",
+          "candidates": [
+            {
+              "customer_id": "67bf30b8-4cd9-47a8-aa88-2518e4e8e4e3",
+              "customer_name": "Imran",
+              "score": 100,
+              "matched_string": "Imran",
+              "matched_via": "name"
+            }
+          ],
+          "suggestion": null
+        },
+        "entry_id": null,
+        "entry_status": null,
+        "duplicate_of_entry_ids": []
+      },
+      {
+        "row_id": "702afb04-2ea3-4d82-81b1-84867e34dfdc",
+        "page_id": "2b271aa3-41cc-4e5d-b3d3-8e1943754c15",
+        "line_number": 5,
+        "status": "proposed",
+        "fields": {
+          "date": {
+            "current": null,
+            "ai": null,
+            "confidence": "low",
+            "unclear": true,
+            "edited": false,
+            "raw_text": "14/09"
+          },
+          "customer": {
+            "current": "Ayesha",
+            "ai": "Ayesha",
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          },
+          "item": {
+            "current": "paid",
+            "ai": "paid",
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          },
+          "amount_paisa": {
+            "current": 189000,
+            "ai": 189000,
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          },
+          "type": {
+            "current": "jama",
+            "ai": "jama",
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          }
+        },
+        "bbox": {
+          "x_min": 0.0,
+          "y_min": 0.0,
+          "x_max": 1.0,
+          "y_max": 1.0
+        },
+        "crop_url": "/pages/2b271aa3-41cc-4e5d-b3d3-8e1943754c15/rows/702afb04-2ea3-4d82-81b1-84867e34dfdc/crop",
+        "warnings": [
+          "line location unknown"
+        ],
+        "missing_fields": [
+          "date",
+          "customer"
+        ],
+        "complete": false,
+        "eligible_for_confirm_all": false,
+        "customer_link": {
+          "customer_id": null,
+          "customer_name": null,
+          "link_status": "unresolved"
+        },
+        "match": {
+          "status": "exact",
+          "candidates": [
+            {
+              "customer_id": "d42f8721-a592-4f70-bd34-ad51e9c11e59",
+              "customer_name": "Ayesha",
+              "score": 100,
+              "matched_string": "Ayesha",
+              "matched_via": "name"
+            }
+          ],
+          "suggestion": null
+        },
+        "entry_id": null,
+        "entry_status": null,
+        "duplicate_of_entry_ids": []
+      },
+      {
+        "row_id": "969467a7-a644-42ed-ad4e-9f2da156f06e",
+        "page_id": "2b271aa3-41cc-4e5d-b3d3-8e1943754c15",
+        "line_number": 6,
+        "status": "proposed",
+        "fields": {
+          "date": {
+            "current": null,
+            "ai": null,
+            "confidence": "low",
+            "unclear": true,
+            "edited": false,
+            "raw_text": "21/09"
+          },
+          "customer": {
+            "current": "Imran",
+            "ai": "Imran",
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          },
+          "item": {
+            "current": "dozen",
+            "ai": "dozen",
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          },
+          "amount_paisa": {
+            "current": 72000,
+            "ai": 72000,
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          },
+          "type": {
+            "current": "udhaar",
+            "ai": "udhaar",
+            "confidence": "high",
+            "unclear": false,
+            "edited": false,
+            "raw_text": null
+          }
+        },
+        "bbox": {
+          "x_min": 0.0,
+          "y_min": 0.0,
+          "x_max": 1.0,
+          "y_max": 1.0
+        },
+        "crop_url": "/pages/2b271aa3-41cc-4e5d-b3d3-8e1943754c15/rows/969467a7-a644-42ed-ad4e-9f2da156f06e/crop",
+        "warnings": [
+          "line location unknown"
+        ],
+        "missing_fields": [
+          "date",
+          "customer"
+        ],
+        "complete": false,
+        "eligible_for_confirm_all": false,
+        "customer_link": {
+          "customer_id": null,
+          "customer_name": null,
+          "link_status": "unresolved"
+        },
+        "match": {
+          "status": "exact",
+          "candidates": [
+            {
+              "customer_id": "67bf30b8-4cd9-47a8-aa88-2518e4e8e4e3",
+              "customer_name": "Imran",
+              "score": 100,
+              "matched_string": "Imran",
+              "matched_via": "name"
+            }
+          ],
+          "suggestion": null
+        },
+        "entry_id": null,
+        "entry_status": null,
+        "duplicate_of_entry_ids": []
+      }
+    ]
+  },
+  "rows": [
+    {
+      "row_id": "9d4ac588-945d-4d48-99e1-c27abbb68bd7",
+      "page_id": "2b271aa3-41cc-4e5d-b3d3-8e1943754c15",
+      "line_number": 1,
+      "status": "proposed",
+      "fields": {
+        "date": {
+          "current": null,
+          "ai": null,
+          "confidence": "low",
+          "unclear": true,
+          "edited": false,
+          "raw_text": "01/09"
+        },
+        "customer": {
+          "current": "Hamza",
+          "ai": "Hamza",
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        },
+        "item": {
+          "current": "rice 5kg",
+          "ai": "rice 5kg",
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        },
+        "amount_paisa": {
+          "current": 145000,
+          "ai": 145000,
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        },
+        "type": {
+          "current": "udhaar",
+          "ai": "udhaar",
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        }
+      },
+      "bbox": {
+        "x_min": 0.0,
+        "y_min": 0.0,
+        "x_max": 1.0,
+        "y_max": 1.0
+      },
+      "crop_url": "/pages/2b271aa3-41cc-4e5d-b3d3-8e1943754c15/rows/9d4ac588-945d-4d48-99e1-c27abbb68bd7/crop",
+      "warnings": [
+        "line location unknown"
+      ],
+      "missing_fields": [
+        "date",
+        "customer"
+      ],
+      "complete": false,
+      "eligible_for_confirm_all": false,
+      "customer_link": {
+        "customer_id": null,
+        "customer_name": null,
+        "link_status": "unresolved"
+      },
+      "match": {
+        "status": "exact",
+        "candidates": [
+          {
+            "customer_id": "7628d6ac-7794-466a-83f0-8f576053113d",
+            "customer_name": "Hamza",
+            "score": 100,
+            "matched_string": "Hamza",
+            "matched_via": "name"
+          }
+        ],
+        "suggestion": null
+      },
+      "entry_id": null,
+      "entry_status": null,
+      "duplicate_of_entry_ids": []
+    },
+    {
+      "row_id": "8f52a78d-5b4d-420f-9bf6-8851dc655204",
+      "page_id": "2b271aa3-41cc-4e5d-b3d3-8e1943754c15",
+      "line_number": 2,
+      "status": "proposed",
+      "fields": {
+        "date": {
+          "current": null,
+          "ai": null,
+          "confidence": "low",
+          "unclear": true,
+          "edited": false,
+          "raw_text": "03/09"
+        },
+        "customer": {
+          "current": "Ayesha",
+          "ai": "Ayesha",
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        },
+        "item": {
+          "current": "oil 3L",
+          "ai": "oil 3L",
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        },
+        "amount_paisa": {
+          "current": 189000,
+          "ai": 189000,
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        },
+        "type": {
+          "current": "udhaar",
+          "ai": "udhaar",
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        }
+      },
+      "bbox": {
+        "x_min": 0.0,
+        "y_min": 0.0,
+        "x_max": 1.0,
+        "y_max": 1.0
+      },
+      "crop_url": "/pages/2b271aa3-41cc-4e5d-b3d3-8e1943754c15/rows/8f52a78d-5b4d-420f-9bf6-8851dc655204/crop",
+      "warnings": [
+        "line location unknown"
+      ],
+      "missing_fields": [
+        "date",
+        "customer"
+      ],
+      "complete": false,
+      "eligible_for_confirm_all": false,
+      "customer_link": {
+        "customer_id": null,
+        "customer_name": null,
+        "link_status": "unresolved"
+      },
+      "match": {
+        "status": "exact",
+        "candidates": [
+          {
+            "customer_id": "d42f8721-a592-4f70-bd34-ad51e9c11e59",
+            "customer_name": "Ayesha",
+            "score": 100,
+            "matched_string": "Ayesha",
+            "matched_via": "name"
+          }
+        ],
+        "suggestion": null
+      },
+      "entry_id": null,
+      "entry_status": null,
+      "duplicate_of_entry_ids": []
+    },
+    {
+      "row_id": "8f0d0f96-c1a0-4e1a-9e67-b893737730f5",
+      "page_id": "2b271aa3-41cc-4e5d-b3d3-8e1943754c15",
+      "line_number": 3,
+      "status": "proposed",
+      "fields": {
+        "date": {
+          "current": null,
+          "ai": null,
+          "confidence": "low",
+          "unclear": true,
+          "edited": false,
+          "raw_text": "06/09"
+        },
+        "customer": {
+          "current": "Hamza",
+          "ai": "Hamza",
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        },
+        "item": {
+          "current": "paid",
+          "ai": "paid",
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        },
+        "amount_paisa": {
+          "current": 100000,
+          "ai": 100000,
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        },
+        "type": {
+          "current": "jama",
+          "ai": "jama",
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        }
+      },
+      "bbox": {
+        "x_min": 0.0,
+        "y_min": 0.0,
+        "x_max": 1.0,
+        "y_max": 1.0
+      },
+      "crop_url": "/pages/2b271aa3-41cc-4e5d-b3d3-8e1943754c15/rows/8f0d0f96-c1a0-4e1a-9e67-b893737730f5/crop",
+      "warnings": [
+        "line location unknown"
+      ],
+      "missing_fields": [
+        "date",
+        "customer"
+      ],
+      "complete": false,
+      "eligible_for_confirm_all": false,
+      "customer_link": {
+        "customer_id": null,
+        "customer_name": null,
+        "link_status": "unresolved"
+      },
+      "match": {
+        "status": "exact",
+        "candidates": [
+          {
+            "customer_id": "7628d6ac-7794-466a-83f0-8f576053113d",
+            "customer_name": "Hamza",
+            "score": 100,
+            "matched_string": "Hamza",
+            "matched_via": "name"
+          }
+        ],
+        "suggestion": null
+      },
+      "entry_id": null,
+      "entry_status": null,
+      "duplicate_of_entry_ids": []
+    },
+    {
+      "row_id": "3343c438-edb0-44af-945f-bff171dc6923",
+      "page_id": "2b271aa3-41cc-4e5d-b3d3-8e1943754c15",
+      "line_number": 4,
+      "status": "proposed",
+      "fields": {
+        "date": {
+          "current": null,
+          "ai": null,
+          "confidence": "low",
+          "unclear": true,
+          "edited": false,
+          "raw_text": "09/09"
+        },
+        "customer": {
+          "current": "Imran",
+          "ai": "Imran",
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        },
+        "item": {
+          "current": "biscuits, tea",
+          "ai": "biscuits, tea",
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        },
+        "amount_paisa": {
+          "current": 56000,
+          "ai": 56000,
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        },
+        "type": {
+          "current": "udhaar",
+          "ai": "udhaar",
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        }
+      },
+      "bbox": {
+        "x_min": 0.0,
+        "y_min": 0.0,
+        "x_max": 1.0,
+        "y_max": 1.0
+      },
+      "crop_url": "/pages/2b271aa3-41cc-4e5d-b3d3-8e1943754c15/rows/3343c438-edb0-44af-945f-bff171dc6923/crop",
+      "warnings": [
+        "line location unknown"
+      ],
+      "missing_fields": [
+        "date",
+        "customer"
+      ],
+      "complete": false,
+      "eligible_for_confirm_all": false,
+      "customer_link": {
+        "customer_id": null,
+        "customer_name": null,
+        "link_status": "unresolved"
+      },
+      "match": {
+        "status": "exact",
+        "candidates": [
+          {
+            "customer_id": "67bf30b8-4cd9-47a8-aa88-2518e4e8e4e3",
+            "customer_name": "Imran",
+            "score": 100,
+            "matched_string": "Imran",
+            "matched_via": "name"
+          }
+        ],
+        "suggestion": null
+      },
+      "entry_id": null,
+      "entry_status": null,
+      "duplicate_of_entry_ids": []
+    },
+    {
+      "row_id": "702afb04-2ea3-4d82-81b1-84867e34dfdc",
+      "page_id": "2b271aa3-41cc-4e5d-b3d3-8e1943754c15",
+      "line_number": 5,
+      "status": "proposed",
+      "fields": {
+        "date": {
+          "current": null,
+          "ai": null,
+          "confidence": "low",
+          "unclear": true,
+          "edited": false,
+          "raw_text": "14/09"
+        },
+        "customer": {
+          "current": "Ayesha",
+          "ai": "Ayesha",
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        },
+        "item": {
+          "current": "paid",
+          "ai": "paid",
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        },
+        "amount_paisa": {
+          "current": 189000,
+          "ai": 189000,
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        },
+        "type": {
+          "current": "jama",
+          "ai": "jama",
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        }
+      },
+      "bbox": {
+        "x_min": 0.0,
+        "y_min": 0.0,
+        "x_max": 1.0,
+        "y_max": 1.0
+      },
+      "crop_url": "/pages/2b271aa3-41cc-4e5d-b3d3-8e1943754c15/rows/702afb04-2ea3-4d82-81b1-84867e34dfdc/crop",
+      "warnings": [
+        "line location unknown"
+      ],
+      "missing_fields": [
+        "date",
+        "customer"
+      ],
+      "complete": false,
+      "eligible_for_confirm_all": false,
+      "customer_link": {
+        "customer_id": null,
+        "customer_name": null,
+        "link_status": "unresolved"
+      },
+      "match": {
+        "status": "exact",
+        "candidates": [
+          {
+            "customer_id": "d42f8721-a592-4f70-bd34-ad51e9c11e59",
+            "customer_name": "Ayesha",
+            "score": 100,
+            "matched_string": "Ayesha",
+            "matched_via": "name"
+          }
+        ],
+        "suggestion": null
+      },
+      "entry_id": null,
+      "entry_status": null,
+      "duplicate_of_entry_ids": []
+    },
+    {
+      "row_id": "969467a7-a644-42ed-ad4e-9f2da156f06e",
+      "page_id": "2b271aa3-41cc-4e5d-b3d3-8e1943754c15",
+      "line_number": 6,
+      "status": "proposed",
+      "fields": {
+        "date": {
+          "current": null,
+          "ai": null,
+          "confidence": "low",
+          "unclear": true,
+          "edited": false,
+          "raw_text": "21/09"
+        },
+        "customer": {
+          "current": "Imran",
+          "ai": "Imran",
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        },
+        "item": {
+          "current": "dozen",
+          "ai": "dozen",
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        },
+        "amount_paisa": {
+          "current": 72000,
+          "ai": 72000,
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        },
+        "type": {
+          "current": "udhaar",
+          "ai": "udhaar",
+          "confidence": "high",
+          "unclear": false,
+          "edited": false,
+          "raw_text": null
+        }
+      },
+      "bbox": {
+        "x_min": 0.0,
+        "y_min": 0.0,
+        "x_max": 1.0,
+        "y_max": 1.0
+      },
+      "crop_url": "/pages/2b271aa3-41cc-4e5d-b3d3-8e1943754c15/rows/969467a7-a644-42ed-ad4e-9f2da156f06e/crop",
+      "warnings": [
+        "line location unknown"
+      ],
+      "missing_fields": [
+        "date",
+        "customer"
+      ],
+      "complete": false,
+      "eligible_for_confirm_all": false,
+      "customer_link": {
+        "customer_id": null,
+        "customer_name": null,
+        "link_status": "unresolved"
+      },
+      "match": {
+        "status": "exact",
+        "candidates": [
+          {
+            "customer_id": "67bf30b8-4cd9-47a8-aa88-2518e4e8e4e3",
+            "customer_name": "Imran",
+            "score": 100,
+            "matched_string": "Imran",
+            "matched_via": "name"
+          }
+        ],
+        "suggestion": null
+      },
+      "entry_id": null,
+      "entry_status": null,
+      "duplicate_of_entry_ids": []
+    }
+  ],
+  "customer_matches": {
+    "9d4ac588-945d-4d48-99e1-c27abbb68bd7": {
+      "status": "exact",
+      "candidates": [
+        {
+          "customer_id": "7628d6ac-7794-466a-83f0-8f576053113d",
+          "customer_name": "Hamza",
+          "score": 100,
+          "matched_string": "Hamza",
+          "matched_via": "name"
+        }
+      ],
+      "suggestion": null
+    },
+    "8f52a78d-5b4d-420f-9bf6-8851dc655204": {
+      "status": "exact",
+      "candidates": [
+        {
+          "customer_id": "d42f8721-a592-4f70-bd34-ad51e9c11e59",
+          "customer_name": "Ayesha",
+          "score": 100,
+          "matched_string": "Ayesha",
+          "matched_via": "name"
+        }
+      ],
+      "suggestion": null
+    },
+    "8f0d0f96-c1a0-4e1a-9e67-b893737730f5": {
+      "status": "exact",
+      "candidates": [
+        {
+          "customer_id": "7628d6ac-7794-466a-83f0-8f576053113d",
+          "customer_name": "Hamza",
+          "score": 100,
+          "matched_string": "Hamza",
+          "matched_via": "name"
+        }
+      ],
+      "suggestion": null
+    },
+    "3343c438-edb0-44af-945f-bff171dc6923": {
+      "status": "exact",
+      "candidates": [
+        {
+          "customer_id": "67bf30b8-4cd9-47a8-aa88-2518e4e8e4e3",
+          "customer_name": "Imran",
+          "score": 100,
+          "matched_string": "Imran",
+          "matched_via": "name"
+        }
+      ],
+      "suggestion": null
+    },
+    "702afb04-2ea3-4d82-81b1-84867e34dfdc": {
+      "status": "exact",
+      "candidates": [
+        {
+          "customer_id": "d42f8721-a592-4f70-bd34-ad51e9c11e59",
+          "customer_name": "Ayesha",
+          "score": 100,
+          "matched_string": "Ayesha",
+          "matched_via": "name"
+        }
+      ],
+      "suggestion": null
+    },
+    "969467a7-a644-42ed-ad4e-9f2da156f06e": {
+      "status": "exact",
+      "candidates": [
+        {
+          "customer_id": "67bf30b8-4cd9-47a8-aa88-2518e4e8e4e3",
+          "customer_name": "Imran",
+          "score": 100,
+          "matched_string": "Imran",
+          "matched_via": "name"
+        }
+      ],
+      "suggestion": null
+    }
+  },
+  "customers": [
+    {
+      "id": "7628d6ac-7794-466a-83f0-8f576053113d",
+      "name": "Hamza",
+      "created_at": "2026-11-11T11:03:46.344490",
+      "deleted": false
+    },
+    {
+      "id": "d42f8721-a592-4f70-bd34-ad51e9c11e59",
+      "name": "Ayesha",
+      "created_at": "2026-11-11T11:03:46.352478",
+      "deleted": false
+    },
+    {
+      "id": "67bf30b8-4cd9-47a8-aa88-2518e4e8e4e3",
+      "name": "Imran",
+      "created_at": "2026-11-11T11:03:46.361162",
+      "deleted": false
+    }
+  ],
+  "entries": [
+    {
+      "id": "9f331122-0dba-47fa-94cd-1324c70903aa",
+      "customer_id": "7628d6ac-7794-466a-83f0-8f576053113d",
+      "amount_paisa": 145000,
+      "entry_type": "udhaar",
+      "entry_date": "2025-09-01",
+      "source": "page:8cadefa9-acb5-4c7c-911f-8cede358f1fb:row1",
+      "status": "confirmed",
+      "notes": "rice 5kg",
+      "deleted": false,
+      "created_at": "2026-11-11T11:03:46.373584",
+      "confidence_amount": "high",
+      "confidence_type": "high",
+      "confidence_date": "high"
+    },
+    {
+      "id": "07195d6f-8adb-4bdd-b86b-39b656869e0a",
+      "customer_id": "d42f8721-a592-4f70-bd34-ad51e9c11e59",
+      "amount_paisa": 189000,
+      "entry_type": "udhaar",
+      "entry_date": "2025-09-03",
+      "source": "page:8cadefa9-acb5-4c7c-911f-8cede358f1fb:row2",
+      "status": "confirmed",
+      "notes": "oil 3L",
+      "deleted": false,
+      "created_at": "2026-11-11T11:03:46.376344",
+      "confidence_amount": "high",
+      "confidence_type": "high",
+      "confidence_date": "high"
+    },
+    {
+      "id": "7b21268b-55a4-4373-9edd-5622b1bad8b4",
+      "customer_id": "7628d6ac-7794-466a-83f0-8f576053113d",
+      "amount_paisa": 100000,
+      "entry_type": "jama",
+      "entry_date": "2025-09-06",
+      "source": "page:8cadefa9-acb5-4c7c-911f-8cede358f1fb:row3",
+      "status": "confirmed",
+      "notes": "paid",
+      "deleted": false,
+      "created_at": "2026-11-11T11:03:46.377790",
+      "confidence_amount": "high",
+      "confidence_type": "high",
+      "confidence_date": "high"
+    },
+    {
+      "id": "fb984a00-2e24-491d-acd7-0c2cb30449b8",
+      "customer_id": "67bf30b8-4cd9-47a8-aa88-2518e4e8e4e3",
+      "amount_paisa": 56000,
+      "entry_type": "udhaar",
+      "entry_date": "2025-09-09",
+      "source": "page:8cadefa9-acb5-4c7c-911f-8cede358f1fb:row4",
+      "status": "confirmed",
+      "notes": "biscuits, tea",
+      "deleted": false,
+      "created_at": "2026-11-11T11:03:46.379251",
+      "confidence_amount": "high",
+      "confidence_type": "high",
+      "confidence_date": "high"
+    },
+    {
+      "id": "6078ad56-8cd1-4293-ab4e-78da38d46b6c",
+      "customer_id": "d42f8721-a592-4f70-bd34-ad51e9c11e59",
+      "amount_paisa": 189000,
+      "entry_type": "jama",
+      "entry_date": "2025-09-14",
+      "source": "page:8cadefa9-acb5-4c7c-911f-8cede358f1fb:row5",
+      "status": "confirmed",
+      "notes": "paid",
+      "deleted": false,
+      "created_at": "2026-11-11T11:03:46.380547",
+      "confidence_amount": "high",
+      "confidence_type": "high",
+      "confidence_date": "high"
+    },
+    {
+      "id": "412122a9-6c1f-4840-b20c-ab4a653ad56b",
+      "customer_id": "67bf30b8-4cd9-47a8-aa88-2518e4e8e4e3",
+      "amount_paisa": 72000,
+      "entry_type": "udhaar",
+      "entry_date": "2025-09-21",
+      "source": "page:8cadefa9-acb5-4c7c-911f-8cede358f1fb:row6",
+      "status": "confirmed",
+      "notes": "dozen",
+      "deleted": false,
+      "created_at": "2026-11-11T11:03:46.382172",
+      "confidence_amount": "high",
+      "confidence_type": "high",
+      "confidence_date": "high"
+    }
+  ],
+  "balances": [
+    {
+      "customer_id": "7628d6ac-7794-466a-83f0-8f576053113d",
+      "customer_name": "Hamza",
+      "balance_paisa": 45000,
+      "is_advance": false,
+      "days_overdue": 436,
+      "oldest_unpaid_date": "2025-09-01"
+    },
+    {
+      "customer_id": "67bf30b8-4cd9-47a8-aa88-2518e4e8e4e3",
+      "customer_name": "Imran",
+      "balance_paisa": 128000,
+      "is_advance": false,
+      "days_overdue": 428,
+      "oldest_unpaid_date": "2025-09-09"
+    },
+    {
+      "customer_id": "d42f8721-a592-4f70-bd34-ad51e9c11e59",
+      "customer_name": "Ayesha",
+      "balance_paisa": 0,
+      "is_advance": false,
+      "days_overdue": 0,
+      "oldest_unpaid_date": null
+    }
+  ],
+  "summary": {
+    "year": 2025,
+    "month": 9,
+    "customer_id": null,
+    "udhaar_total_paisa": 462000,
+    "jama_total_paisa": 289000,
+    "net_change_paisa": 173000,
+    "total_outstanding_paisa": 173000
+  },
+  "reminder_candidates": {
+    "items": [
+      {
+        "customer_id": "7628d6ac-7794-466a-83f0-8f576053113d",
+        "customer_name": "Hamza",
+        "balance_paisa": 45000,
+        "oldest_unpaid_date": "2025-09-01",
+        "days_overdue": 436,
+        "has_phone": true,
+        "do_not_remind": false,
+        "proof_available": true,
+        "last_approved_at": null,
+        "open_draft_id": null
+      },
+      {
+        "customer_id": "67bf30b8-4cd9-47a8-aa88-2518e4e8e4e3",
+        "customer_name": "Imran",
+        "balance_paisa": 128000,
+        "oldest_unpaid_date": "2025-09-09",
+        "days_overdue": 428,
+        "has_phone": true,
+        "do_not_remind": false,
+        "proof_available": true,
+        "last_approved_at": null,
+        "open_draft_id": null
+      }
+    ],
+    "total": 2,
+    "limit": 200,
+    "offset": 0
+  },
+  "reminder_settings": {
+    "7628d6ac-7794-466a-83f0-8f576053113d": {
+      "customer_id": "7628d6ac-7794-466a-83f0-8f576053113d",
+      "do_not_remind": false,
+      "phone": "920000000",
+      "has_phone": true
+    },
+    "d42f8721-a592-4f70-bd34-ad51e9c11e59": {
+      "customer_id": "d42f8721-a592-4f70-bd34-ad51e9c11e59",
+      "do_not_remind": false,
+      "phone": "920000000",
+      "has_phone": true
+    },
+    "67bf30b8-4cd9-47a8-aa88-2518e4e8e4e3": {
+      "customer_id": "67bf30b8-4cd9-47a8-aa88-2518e4e8e4e3",
+      "do_not_remind": false,
+      "phone": "920000000",
+      "has_phone": true
+    }
+  },
+  "reminder_draft": {
+    "reminder_id": "4111f00f-6cf1-45d8-ac1d-afc44af89322",
+    "customer_id": "7628d6ac-7794-466a-83f0-8f576053113d",
+    "customer_name": "Hamza",
+    "status": "draft",
+    "language": "urdu",
+    "direction": "rtl",
+    "shop_name": null,
+    "include_proof_note": true,
+    "message_text": "السلام علیکم ⁨Hamza⁩،\n\nہمارے کھاتے کے مطابق آپ کے ذمے ⁨Rs. 450⁩ باقی ہیں، جن میں سب سے پرانا حساب ⁨1 ستمبر 2025⁩ کا ہے۔ حوالے کے لیے ہمارے کھاتے کے صفحے کی تصویر ساتھ شامل ہے۔ جب آپ کو سہولت ہو، براہِ مہربانی یہ رقم ادا کر دیجیے۔\n\nآپ کے تعاون کا شکریہ۔",
+    "balance_paisa": 45000,
+    "oldest_unpaid_date": "2025-09-01",
+    "days_overdue": 436,
+    "proof_available": true,
+    "proof_url": "/reminders/4111f00f-6cf1-45d8-ac1d-afc44af89322/proof",
+    "proof_filename": "reminder-hamza-proof.png",
+    "share_link": null,
+    "share": {
+      "share_link": null,
+      "share_text": null,
+      "proof_url": "/reminders/4111f00f-6cf1-45d8-ac1d-afc44af89322/proof",
+      "proof_filename": "reminder-hamza-proof.png",
+      "proof_content_type": "image/png"
+    },
+    "approved_at": null,
+    "delivery": null,
+    "created_at": "2026-11-11T11:03:46.405814"
+  },
+  "reminder_approved": {
+    "reminder_id": "4111f00f-6cf1-45d8-ac1d-afc44af89322",
+    "customer_id": "7628d6ac-7794-466a-83f0-8f576053113d",
+    "customer_name": "Hamza",
+    "status": "approved",
+    "language": "urdu",
+    "direction": "rtl",
+    "shop_name": null,
+    "include_proof_note": true,
+    "message_text": "السلام علیکم ⁨Hamza⁩،\n\nہمارے کھاتے کے مطابق آپ کے ذمے ⁨Rs. 450⁩ باقی ہیں، جن میں سب سے پرانا حساب ⁨1 ستمبر 2025⁩ کا ہے۔ حوالے کے لیے ہمارے کھاتے کے صفحے کی تصویر ساتھ شامل ہے۔ جب آپ کو سہولت ہو، براہِ مہربانی یہ رقم ادا کر دیجیے۔\n\nآپ کے تعاون کا شکریہ۔",
+    "balance_paisa": 45000,
+    "oldest_unpaid_date": "2025-09-01",
+    "days_overdue": 436,
+    "proof_available": true,
+    "proof_url": "/reminders/4111f00f-6cf1-45d8-ac1d-afc44af89322/proof",
+    "proof_filename": "reminder-hamza-proof.png",
+    "share_link": "https://wa.me/920000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%20%E2%81%A8Hamza%E2%81%A9%D8%8C%0A%0A%DB%81%D9%85%D8%A7%D8%B1%DB%92%20%DA%A9%DA%BE%D8%A7%D8%AA%DB%92%20%DA%A9%DB%92%20%D9%85%D8%B7%D8%A7%D8%A8%D9%82%20%D8%A2%D9%BE%20%DA%A9%DB%92%20%D8%B0%D9%85%DB%92%20%E2%81%A8Rs.%20450%E2%81%A9%20%D8%A8%D8%A7%D9%82%DB%8C%20%DB%81%DB%8C%DA%BA%D8%8C%20%D8%AC%D9%86%20%D9%85%DB%8C%DA%BA%20%D8%B3%D8%A8%20%D8%B3%DB%92%20%D9%BE%D8%B1%D8%A7%D9%86%D8%A7%20%D8%AD%D8%B3%D8%A7%D8%A8%20%E2%81%A81%20%D8%B3%D8%AA%D9%85%D8%A8%D8%B1%202025%E2%81%A9%20%DA%A9%D8%A7%20%DB%81%DB%92%DB%94%20%D8%AD%D9%88%D8%A7%D9%84%DB%92%20%DA%A9%DB%92%20%D9%84%DB%8C%DB%92%20%DB%81%D9%85%D8%A7%D8%B1%DB%92%20%DA%A9%DA%BE%D8%A7%D8%AA%DB%92%20%DA%A9%DB%92%20%D8%B5%D9%81%D8%AD%DB%92%20%DA%A9%DB%8C%20%D8%AA%D8%B5%D9%88%DB%8C%D8%B1%20%D8%B3%D8%A7%D8%AA%DA%BE%20%D8%B4%D8%A7%D9%85%D9%84%20%DB%81%DB%92%DB%94%20%D8%AC%D8%A8%20%D8%A2%D9%BE%20%DA%A9%D9%88%20%D8%B3%DB%81%D9%88%D9%84%D8%AA%20%DB%81%D9%88%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%81%D9%90%20%D9%85%DB%81%D8%B1%D8%A8%D8%A7%D9%86%DB%8C%20%DB%8C%DB%81%20%D8%B1%D9%82%D9%85%20%D8%A7%D8%AF%D8%A7%20%DA%A9%D8%B1%20%D8%AF%DB%8C%D8%AC%DB%8C%DB%92%DB%94%0A%0A%D8%A2%D9%BE%20%DA%A9%DB%92%20%D8%AA%D8%B9%D8%A7%D9%88%D9%86%20%DA%A9%D8%A7%20%D8%B4%DA%A9%D8%B1%DB%8C%DB%81%DB%94",
+    "share": {
+      "share_link": "https://wa.me/920000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%20%E2%81%A8Hamza%E2%81%A9%D8%8C%0A%0A%DB%81%D9%85%D8%A7%D8%B1%DB%92%20%DA%A9%DA%BE%D8%A7%D8%AA%DB%92%20%DA%A9%DB%92%20%D9%85%D8%B7%D8%A7%D8%A8%D9%82%20%D8%A2%D9%BE%20%DA%A9%DB%92%20%D8%B0%D9%85%DB%92%20%E2%81%A8Rs.%20450%E2%81%A9%20%D8%A8%D8%A7%D9%82%DB%8C%20%DB%81%DB%8C%DA%BA%D8%8C%20%D8%AC%D9%86%20%D9%85%DB%8C%DA%BA%20%D8%B3%D8%A8%20%D8%B3%DB%92%20%D9%BE%D8%B1%D8%A7%D9%86%D8%A7%20%D8%AD%D8%B3%D8%A7%D8%A8%20%E2%81%A81%20%D8%B3%D8%AA%D9%85%D8%A8%D8%B1%202025%E2%81%A9%20%DA%A9%D8%A7%20%DB%81%DB%92%DB%94%20%D8%AD%D9%88%D8%A7%D9%84%DB%92%20%DA%A9%DB%92%20%D9%84%DB%8C%DB%92%20%DB%81%D9%85%D8%A7%D8%B1%DB%92%20%DA%A9%DA%BE%D8%A7%D8%AA%DB%92%20%DA%A9%DB%92%20%D8%B5%D9%81%D8%AD%DB%92%20%DA%A9%DB%8C%20%D8%AA%D8%B5%D9%88%DB%8C%D8%B1%20%D8%B3%D8%A7%D8%AA%DA%BE%20%D8%B4%D8%A7%D9%85%D9%84%20%DB%81%DB%92%DB%94%20%D8%AC%D8%A8%20%D8%A2%D9%BE%20%DA%A9%D9%88%20%D8%B3%DB%81%D9%88%D9%84%D8%AA%20%DB%81%D9%88%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%81%D9%90%20%D9%85%DB%81%D8%B1%D8%A8%D8%A7%D9%86%DB%8C%20%DB%8C%DB%81%20%D8%B1%D9%82%D9%85%20%D8%A7%D8%AF%D8%A7%20%DA%A9%D8%B1%20%D8%AF%DB%8C%D8%AC%DB%8C%DB%92%DB%94%0A%0A%D8%A2%D9%BE%20%DA%A9%DB%92%20%D8%AA%D8%B9%D8%A7%D9%88%D9%86%20%DA%A9%D8%A7%20%D8%B4%DA%A9%D8%B1%DB%8C%DB%81%DB%94",
+      "share_text": "السلام علیکم ⁨Hamza⁩،\n\nہمارے کھاتے کے مطابق آپ کے ذمے ⁨Rs. 450⁩ باقی ہیں، جن میں سب سے پرانا حساب ⁨1 ستمبر 2025⁩ کا ہے۔ حوالے کے لیے ہمارے کھاتے کے صفحے کی تصویر ساتھ شامل ہے۔ جب آپ کو سہولت ہو، براہِ مہربانی یہ رقم ادا کر دیجیے۔\n\nآپ کے تعاون کا شکریہ۔",
+      "proof_url": "/reminders/4111f00f-6cf1-45d8-ac1d-afc44af89322/proof",
+      "proof_filename": "reminder-hamza-proof.png",
+      "proof_content_type": "image/png"
+    },
+    "approved_at": "2026-11-11T11:03:46.438502",
+    "delivery": "manual_share",
+    "created_at": "2026-11-11T11:03:46.405814"
+  },
+  "errors": {
+    "ROW_INCOMPLETE": {
+      "status": 422,
+      "body": {
+        "error_code": "ROW_INCOMPLETE",
+        "message": "This row is incomplete, fill in: date, customer",
+        "message_ur": "یہ سطر مکمل نہیں ہے، یہ معلومات پُر کریں: date, customer",
+        "missing_fields": [
+          "date",
+          "customer"
+        ]
+      }
+    },
+    "FLOAT_MONEY_VALUE": {
+      "status": 422,
+      "body": {
+        "error_code": "FLOAT_MONEY_VALUE",
+        "message": "Amount must be whole paisa, not a decimal",
+        "message_ur": "رقم اعشاریہ میں نہیں بلکہ پورے پیسوں میں ہونی چاہیے"
+      }
+    },
+    "INVALID_DATE_FORMAT": {
+      "status": 422,
+      "body": {
+        "error_code": "INVALID_DATE_FORMAT",
+        "message": "This is not a valid date",
+        "message_ur": "یہ تاریخ درست نہیں ہے"
+      }
+    },
+    "INVALID_ENTRY_TYPE": {
+      "status": 422,
+      "body": {
+        "error_code": "INVALID_ENTRY_TYPE",
+        "message": "Type must be udhaar or jama",
+        "message_ur": "قسم صرف ادھار یا جمع ہو سکتی ہے"
+      }
+    },
+    "NO_FIELDS_TO_UPDATE": {
+      "status": 422,
+      "body": {
+        "error_code": "NO_FIELDS_TO_UPDATE",
+        "message": "Nothing to change was sent",
+        "message_ur": "تبدیل کرنے کے لیے کوئی معلومات نہیں بھیجی گئیں"
+      }
+    },
+    "ROW_ALREADY_CONFIRMED": {
+      "status": 409,
+      "body": {
+        "error_code": "ROW_ALREADY_CONFIRMED",
+        "message": "This row is already confirmed",
+        "message_ur": "یہ سطر پہلے ہی تصدیق ہو چکی ہے"
+      }
+    },
+    "REMINDER_NOT_DRAFT": {
+      "status": 409,
+      "body": {
+        "error_code": "REMINDER_NOT_DRAFT",
+        "message": "Only a draft can be changed",
+        "message_ur": "صرف مسودے میں تبدیلی ہو سکتی ہے"
+      }
+    }
+  },
+  "assets": {
+    "page_photo": "page-photo.png",
+    "crops": {
+      "9d4ac588-945d-4d48-99e1-c27abbb68bd7": "crop-01.png",
+      "8f52a78d-5b4d-420f-9bf6-8851dc655204": "crop-02.png",
+      "8f0d0f96-c1a0-4e1a-9e67-b893737730f5": "crop-03.png",
+      "3343c438-edb0-44af-945f-bff171dc6923": "crop-04.png",
+      "702afb04-2ea3-4d82-81b1-84867e34dfdc": "crop-05.png",
+      "969467a7-a644-42ed-ad4e-9f2da156f06e": "crop-06.png"
+    },
+    "proof": "reminder-proof.png"
+  }
+}

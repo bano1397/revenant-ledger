@@ -1,0 +1,572 @@
+{
+  "PAGE_NOT_FOUND": {
+    "status": 404,
+    "body": {
+      "error_code": "PAGE_NOT_FOUND",
+      "message": "Page not found",
+      "message_ur": "صفحہ نہیں ملا"
+    }
+  },
+  "ROW_NOT_FOUND": {
+    "status": 404,
+    "body": {
+      "error_code": "ROW_NOT_FOUND",
+      "message": "Row not found",
+      "message_ur": "یہ سطر نہیں ملی"
+    }
+  },
+  "PAGE_IMAGE_MISSING": {
+    "status": 404,
+    "body": {
+      "error_code": "PAGE_IMAGE_MISSING",
+      "message": "The photo of this page is missing on the server",
+      "message_ur": "اس صفحے کی تصویر سرور پر موجود نہیں ہے",
+      "page_id": "page-0001"
+    }
+  },
+  "PAGE_ALREADY_UPLOADED": {
+    "status": 409,
+    "body": {
+      "error_code": "PAGE_ALREADY_UPLOADED",
+      "message": "This photo was already uploaded (page page-0001)",
+      "message_ur": "یہ تصویر پہلے ہی اپ لوڈ ہو چکی ہے (صفحہ page-0001)",
+      "page_id": "page-0001"
+    }
+  },
+  "PAGE_ALREADY_READ": {
+    "status": 409,
+    "body": {
+      "error_code": "PAGE_ALREADY_READ",
+      "message": "This page has already been read",
+      "message_ur": "یہ صفحہ پہلے ہی پڑھا جا چکا ہے",
+      "page_id": "page-0001"
+    }
+  },
+  "PAGE_READ_IN_PROGRESS": {
+    "status": 409,
+    "body": {
+      "error_code": "PAGE_READ_IN_PROGRESS",
+      "message": "This page is being read right now, please wait",
+      "message_ur": "یہ صفحہ اس وقت پڑھا جا رہا ہے، براہ کرم انتظار کریں",
+      "page_id": "page-0001"
+    }
+  },
+  "INVALID_YEAR": {
+    "status": 422,
+    "body": {
+      "error_code": "INVALID_YEAR",
+      "message": "Year must be a number from 1900 to 2100",
+      "message_ur": "سال 1900 سے 2100 کے درمیان کا عدد ہونا چاہیے"
+    }
+  },
+  "INVALID_PAGE_NUMBER": {
+    "status": 422,
+    "body": {
+      "error_code": "INVALID_PAGE_NUMBER",
+      "message": "Page number must be 1 or more",
+      "message_ur": "صفحہ نمبر 1 یا اس سے زیادہ ہونا چاہیے"
+    }
+  },
+  "MISSING_REQUIRED_FIELD": {
+    "status": 422,
+    "body": {
+      "error_code": "MISSING_REQUIRED_FIELD",
+      "message": "A required field is missing",
+      "message_ur": "کوئی ضروری معلومات موجود نہیں ہیں"
+    }
+  },
+  "IMAGE_EMPTY": {
+    "status": 422,
+    "body": {
+      "error_code": "IMAGE_EMPTY",
+      "message": "The image file is empty",
+      "message_ur": "تصویر کی فائل خالی ہے"
+    }
+  },
+  "IMAGE_TOO_LARGE": {
+    "status": 413,
+    "body": {
+      "error_code": "IMAGE_TOO_LARGE",
+      "message": "The image is larger than 10 MB",
+      "message_ur": "تصویر 10 میگا بائٹ سے بڑی ہے"
+    }
+  },
+  "IMAGE_UNSUPPORTED_FORMAT": {
+    "status": 422,
+    "body": {
+      "error_code": "IMAGE_UNSUPPORTED_FORMAT",
+      "message": "Only JPEG, PNG or WebP images are accepted",
+      "message_ur": "صرف JPEG، PNG یا WebP تصویر قبول کی جاتی ہے"
+    }
+  },
+  "IMAGE_UNDECODABLE": {
+    "status": 422,
+    "body": {
+      "error_code": "IMAGE_UNDECODABLE",
+      "message": "The image could not be opened, please take another photo",
+      "message_ur": "تصویر کھل نہیں سکی، براہ کرم دوسری تصویر لیں"
+    }
+  },
+  "READER_BUSY": {
+    "status": 503,
+    "body": {
+      "error_code": "READER_BUSY",
+      "message": "Reader is busy, try again in a minute",
+      "message_ur": "ریڈر مصروف ہے، ایک منٹ بعد دوبارہ کوشش کریں",
+      "page_id": "page-0001",
+      "retry_after_seconds": 60
+    },
+    "headers": {
+      "Retry-After": "60"
+    }
+  },
+  "READER_RATE_LIMITED": {
+    "status": 429,
+    "body": {
+      "error_code": "READER_RATE_LIMITED",
+      "message": "Reader quota reached, try again in a minute",
+      "message_ur": "ریڈر کی حد پوری ہو گئی ہے، ایک منٹ بعد دوبارہ کوشش کریں",
+      "page_id": "page-0001",
+      "retry_after_seconds": 60
+    },
+    "headers": {
+      "Retry-After": "60"
+    }
+  },
+  "READER_TIMEOUT": {
+    "status": 504,
+    "body": {
+      "error_code": "READER_TIMEOUT",
+      "message": "Reader took too long, try again",
+      "message_ur": "ریڈر نے بہت دیر لگائی، دوبارہ کوشش کریں",
+      "page_id": "page-0001",
+      "retry_after_seconds": 60
+    },
+    "headers": {
+      "Retry-After": "60"
+    }
+  },
+  "READER_MODEL_UNAVAILABLE": {
+    "status": 503,
+    "body": {
+      "error_code": "READER_MODEL_UNAVAILABLE",
+      "message": "Reader model is not available right now",
+      "message_ur": "ریڈر ماڈل اس وقت دستیاب نہیں ہے",
+      "page_id": "page-0001"
+    }
+  },
+  "READER_UNREACHABLE": {
+    "status": 502,
+    "body": {
+      "error_code": "READER_UNREACHABLE",
+      "message": "Could not reach the reader, try again",
+      "message_ur": "ریڈر سے رابطہ نہیں ہو سکا، دوبارہ کوشش کریں",
+      "page_id": "page-0001",
+      "retry_after_seconds": 60
+    },
+    "headers": {
+      "Retry-After": "60"
+    }
+  },
+  "READER_INVALID_RESPONSE": {
+    "status": 502,
+    "body": {
+      "error_code": "READER_INVALID_RESPONSE",
+      "message": "Reader returned an unusable answer, try again",
+      "message_ur": "ریڈر کا جواب قابل استعمال نہیں تھا، دوبارہ کوشش کریں",
+      "page_id": "page-0001"
+    }
+  },
+  "READER_TOO_MANY_ROWS": {
+    "status": 422,
+    "body": {
+      "error_code": "READER_TOO_MANY_ROWS",
+      "message": "This page has too many lines to read at once",
+      "message_ur": "اس صفحے پر ایک بار پڑھنے کے لیے بہت زیادہ سطریں ہیں",
+      "page_id": "page-0001"
+    }
+  },
+  "READER_NOT_CONFIGURED": {
+    "status": 503,
+    "body": {
+      "error_code": "READER_NOT_CONFIGURED",
+      "message": "Reader is not set up on the server",
+      "message_ur": "سرور پر ریڈر کی ترتیب مکمل نہیں ہے",
+      "page_id": "page-0001"
+    }
+  },
+  "INVALID_AMOUNT": {
+    "status": 422,
+    "body": {
+      "error_code": "INVALID_AMOUNT",
+      "message": "Amount must be a whole number of paisa, 1 or more",
+      "message_ur": "رقم پیسوں میں پورا عدد ہونی چاہیے اور کم از کم 1 ہو"
+    }
+  },
+  "FLOAT_MONEY_VALUE": {
+    "status": 422,
+    "body": {
+      "error_code": "FLOAT_MONEY_VALUE",
+      "message": "Amount must be whole paisa, not a decimal",
+      "message_ur": "رقم اعشاریہ میں نہیں بلکہ پورے پیسوں میں ہونی چاہیے"
+    }
+  },
+  "INVALID_DATE_FORMAT": {
+    "status": 422,
+    "body": {
+      "error_code": "INVALID_DATE_FORMAT",
+      "message": "This is not a valid date",
+      "message_ur": "یہ تاریخ درست نہیں ہے"
+    }
+  },
+  "INVALID_ENTRY_TYPE": {
+    "status": 422,
+    "body": {
+      "error_code": "INVALID_ENTRY_TYPE",
+      "message": "Type must be udhaar or jama",
+      "message_ur": "قسم صرف ادھار یا جمع ہو سکتی ہے"
+    }
+  },
+  "VALIDATION_ERROR": {
+    "status": 422,
+    "body": {
+      "error_code": "VALIDATION_ERROR",
+      "message": "Some of the information is not valid",
+      "message_ur": "دی گئی کچھ معلومات درست نہیں ہیں"
+    }
+  },
+  "NO_FIELDS_TO_UPDATE": {
+    "status": 422,
+    "body": {
+      "error_code": "NO_FIELDS_TO_UPDATE",
+      "message": "Nothing to change was sent",
+      "message_ur": "تبدیل کرنے کے لیے کوئی معلومات نہیں بھیجی گئیں"
+    }
+  },
+  "INVALID_PAGINATION": {
+    "status": 422,
+    "body": {
+      "error_code": "INVALID_PAGINATION",
+      "message": "The list size or start position is not valid",
+      "message_ur": "فہرست کی تعداد یا آغاز کی جگہ درست نہیں ہے"
+    }
+  },
+  "INVALID_PHONE": {
+    "status": 422,
+    "body": {
+      "error_code": "INVALID_PHONE",
+      "message": "The phone number is not valid",
+      "message_ur": "فون نمبر درست نہیں ہے"
+    }
+  },
+  "INVALID_LANGUAGE": {
+    "status": 422,
+    "body": {
+      "error_code": "INVALID_LANGUAGE",
+      "message": "The language is not supported",
+      "message_ur": "زبان درست نہیں ہے"
+    }
+  },
+  "INVALID_REQUEST": {
+    "status": 422,
+    "body": {
+      "error_code": "INVALID_REQUEST",
+      "message": "The request is not valid",
+      "message_ur": "درخواست درست نہیں ہے"
+    }
+  },
+  "INVALID_STATUS": {
+    "status": 422,
+    "body": {
+      "error_code": "INVALID_STATUS",
+      "message": "Status must be draft, approved or discarded",
+      "message_ur": "حالت draft، approved یا discarded میں سے ہونی چاہیے"
+    }
+  },
+  "MESSAGE_TEXT_INVALID": {
+    "status": 422,
+    "body": {
+      "error_code": "MESSAGE_TEXT_INVALID",
+      "message": "The message must be 1 to 1,000 characters",
+      "message_ur": "پیغام 1 سے 1,000 حروف کا ہونا چاہیے"
+    }
+  },
+  "QUERY_TEXT_INVALID": {
+    "status": 422,
+    "body": {
+      "error_code": "QUERY_TEXT_INVALID",
+      "message": "The question must be 1 to 500 characters",
+      "message_ur": "سوال 1 سے 500 حروف کا ہونا چاہیے"
+    }
+  },
+  "ROW_ALREADY_CONFIRMED": {
+    "status": 409,
+    "body": {
+      "error_code": "ROW_ALREADY_CONFIRMED",
+      "message": "This row is already confirmed",
+      "message_ur": "یہ سطر پہلے ہی تصدیق ہو چکی ہے"
+    }
+  },
+  "ROW_ALREADY_REJECTED": {
+    "status": 409,
+    "body": {
+      "error_code": "ROW_ALREADY_REJECTED",
+      "message": "This row was rejected",
+      "message_ur": "یہ سطر مسترد کی جا چکی ہے"
+    }
+  },
+  "ROW_NOT_REJECTED": {
+    "status": 409,
+    "body": {
+      "error_code": "ROW_NOT_REJECTED",
+      "message": "This row was not rejected, so it cannot be restored",
+      "message_ur": "یہ سطر مسترد نہیں ہوئی، اس لیے بحال نہیں ہو سکتی"
+    }
+  },
+  "TOTAL_MISMATCH_UNACKNOWLEDGED": {
+    "status": 409,
+    "body": {
+      "error_code": "TOTAL_MISMATCH_UNACKNOWLEDGED",
+      "message": "The page total does not match the lines. Check the page and confirm again with acknowledgement",
+      "message_ur": "صفحے کا کل میزان سطروں کے جمع سے نہیں ملتا۔ صفحہ جانچیں اور تسلیم کر کے دوبارہ تصدیق کریں"
+    }
+  },
+  "IMPORT_IN_PROGRESS": {
+    "status": 409,
+    "body": {
+      "error_code": "IMPORT_IN_PROGRESS",
+      "message": "This import is still running, please wait",
+      "message_ur": "یہ درآمد ابھی جاری ہے، براہ کرم انتظار کریں"
+    }
+  },
+  "CUSTOMER_DO_NOT_REMIND": {
+    "status": 409,
+    "body": {
+      "error_code": "CUSTOMER_DO_NOT_REMIND",
+      "message": "This customer is marked do not remind",
+      "message_ur": "اس گاہک کو یاد دہانی نہ بھیجنے کا نشان لگا ہوا ہے"
+    }
+  },
+  "NO_BALANCE_DUE": {
+    "status": 409,
+    "body": {
+      "error_code": "NO_BALANCE_DUE",
+      "message": "This customer has nothing due",
+      "message_ur": "اس گاہک کے ذمے کوئی رقم باقی نہیں ہے"
+    }
+  },
+  "REMINDER_NOT_DRAFT": {
+    "status": 409,
+    "body": {
+      "error_code": "REMINDER_NOT_DRAFT",
+      "message": "Only a draft can be changed",
+      "message_ur": "صرف مسودے میں تبدیلی ہو سکتی ہے"
+    }
+  },
+  "ROW_INCOMPLETE": {
+    "status": 422,
+    "body": {
+      "error_code": "ROW_INCOMPLETE",
+      "message": "This row is incomplete, fill in: customer",
+      "message_ur": "یہ سطر مکمل نہیں ہے، یہ معلومات پُر کریں: customer",
+      "missing_fields": [
+        "customer"
+      ]
+    }
+  },
+  "CUSTOMER_NOT_FOUND": {
+    "status": 404,
+    "body": {
+      "error_code": "CUSTOMER_NOT_FOUND",
+      "message": "Customer not found",
+      "message_ur": "گاہک نہیں ملا"
+    }
+  },
+  "TOO_MANY_PAGES": {
+    "status": 422,
+    "body": {
+      "error_code": "TOO_MANY_PAGES",
+      "message": "At most 30 pages can be imported at once",
+      "message_ur": "ایک وقت میں زیادہ سے زیادہ 30 صفحات درآمد ہو سکتے ہیں"
+    }
+  },
+  "IMPORT_TOO_LARGE": {
+    "status": 413,
+    "body": {
+      "error_code": "IMPORT_TOO_LARGE",
+      "message": "The files are larger than 100 MB in total",
+      "message_ur": "فائلوں کا کل حجم 100 میگا بائٹ سے زیادہ ہے"
+    }
+  },
+  "NO_VALID_PAGES": {
+    "status": 422,
+    "body": {
+      "error_code": "NO_VALID_PAGES",
+      "message": "None of the files could be used",
+      "message_ur": "کوئی بھی فائل استعمال کے قابل نہیں تھی",
+      "rejected_files": [
+        {
+          "position": 1,
+          "error_code": "IMAGE_UNSUPPORTED_FORMAT",
+          "page_id": null
+        },
+        {
+          "position": 2,
+          "error_code": "PAGE_ALREADY_UPLOADED",
+          "page_id": "page-0001"
+        }
+      ]
+    }
+  },
+  "IMPORT_NOT_FOUND": {
+    "status": 404,
+    "body": {
+      "error_code": "IMPORT_NOT_FOUND",
+      "message": "Import not found",
+      "message_ur": "یہ درآمد نہیں ملی"
+    }
+  },
+  "REPORT_NOT_AVAILABLE": {
+    "status": 409,
+    "body": {
+      "error_code": "REPORT_NOT_AVAILABLE",
+      "message": "The report for this page is not ready yet",
+      "message_ur": "اس صفحے کی رپورٹ ابھی تیار نہیں ہے",
+      "page_id": "page-0001"
+    }
+  },
+  "INTERNAL_ERROR": {
+    "status": 500,
+    "body": {
+      "error_code": "INTERNAL_ERROR",
+      "message": "Something went wrong on the server",
+      "message_ur": "سرور پر کوئی خرابی پیش آ گئی ہے"
+    }
+  },
+  "DRAFT_ALREADY_OPEN": {
+    "status": 409,
+    "body": {
+      "error_code": "DRAFT_ALREADY_OPEN",
+      "message": "A draft for this customer is already open",
+      "message_ur": "اس گاہک کا مسودہ پہلے سے کھلا ہوا ہے",
+      "reminder_id": "rem-0002"
+    }
+  },
+  "REMINDER_NOT_FOUND": {
+    "status": 404,
+    "body": {
+      "error_code": "REMINDER_NOT_FOUND",
+      "message": "Reminder not found",
+      "message_ur": "یاد دہانی نہیں ملی"
+    }
+  },
+  "REMINDER_STALE": {
+    "status": 409,
+    "body": {
+      "error_code": "REMINDER_STALE",
+      "message": "The balance changed after this draft was made. Discard it and make a new draft",
+      "message_ur": "یہ مسودہ بننے کے بعد حساب بدل گیا ہے۔ اسے رد کر کے نیا مسودہ بنائیں",
+      "balance_paisa": 70000
+    }
+  },
+  "PROOF_NOT_AVAILABLE": {
+    "status": 404,
+    "body": {
+      "error_code": "PROOF_NOT_AVAILABLE",
+      "message": "No proof image is available for this reminder",
+      "message_ur": "اس یاد دہانی کے لیے ثبوت کی تصویر موجود نہیں ہے"
+    }
+  },
+  "UNSUPPORTED_MEDIA_TYPE": {
+    "status": 415,
+    "body": {
+      "error_code": "UNSUPPORTED_MEDIA_TYPE",
+      "message": "Send the question as JSON text, not audio",
+      "message_ur": "سوال متن کی صورت میں بھیجیں، آڈیو نہیں"
+    }
+  },
+  "DUPLICATE_ENTRY": {
+    "status": 409,
+    "body": {
+      "error_code": "DUPLICATE_ENTRY",
+      "message": "Duplicate of confirmed entry entry-01"
+    }
+  },
+  "ALIAS_ALREADY_EXISTS": {
+    "status": 409,
+    "body": {
+      "error_code": "ALIAS_ALREADY_EXISTS",
+      "message": "Alias already exists for this customer"
+    }
+  },
+  "CUSTOMER_NOT_FOUND_LEDGER": {
+    "status": 404,
+    "body": {
+      "error_code": "CUSTOMER_NOT_FOUND",
+      "message": "Customer not found"
+    }
+  },
+  "ENTRY_NOT_FOUND": {
+    "status": 404,
+    "body": {
+      "error_code": "ENTRY_NOT_FOUND",
+      "message": "Entry not found"
+    }
+  },
+  "INVALID_MONTH_FORMAT": {
+    "status": 422,
+    "body": {
+      "error_code": "INVALID_MONTH_FORMAT",
+      "message": "year and month must be integers (month 1-12)"
+    }
+  },
+  "ALREADY_CONFIRMED": {
+    "status": 409,
+    "body": {
+      "error_code": "ALREADY_CONFIRMED",
+      "message": "Entry is already confirmed"
+    }
+  },
+  "ALREADY_PROPOSED": {
+    "status": 409,
+    "body": {
+      "error_code": "ALREADY_PROPOSED",
+      "message": "Entry is already proposed"
+    }
+  },
+  "MANUAL_UNCONFIRM": {
+    "status": 409,
+    "body": {
+      "error_code": "MANUAL_UNCONFIRM",
+      "message": "Manual entries cannot be unconfirmed"
+    }
+  },
+  "SELF_MERGE": {
+    "status": 400,
+    "body": {
+      "error_code": "SELF_MERGE",
+      "message": "Cannot merge a customer into itself"
+    }
+  },
+  "INTERNAL_ERROR_UNHANDLED": {
+    "status": 500,
+    "body": {
+      "error_code": "INTERNAL_ERROR",
+      "message": "Internal server error"
+    }
+  },
+  "METHOD_NOT_ALLOWED": {
+    "status": 405,
+    "body": {
+      "error_code": "METHOD_NOT_ALLOWED",
+      "message": "Method Not Allowed"
+    }
+  },
+  "NOT_FOUND": {
+    "status": 404,
+    "body": {
+      "error_code": "NOT_FOUND",
+      "message": "Not Found"
+    }
+  }
+}

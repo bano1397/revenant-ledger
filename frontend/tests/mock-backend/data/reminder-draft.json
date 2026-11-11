@@ -1,0 +1,28 @@
+{
+  "reminder_id": "rem-0002",
+  "customer_id": "cust-sana",
+  "customer_name": "ثنا طارق",
+  "status": "draft",
+  "language": "urdu",
+  "direction": "rtl",
+  "shop_name": "Madina Kiryana Store",
+  "include_proof_note": true,
+  "message_text": "السلام علیکم ثنا طارق،\n\nہمارے کھاتے کے مطابق آپ کے ذمے ⁨Rs. 500⁩ باقی ہیں، جن میں سب سے پرانا حساب ⁨1 نومبر 2025⁩ کا ہے۔ حوالے کے لیے ہمارے کھاتے کے صفحے کی تصویر ساتھ شامل ہے۔ جب آپ کو سہولت ہو، براہِ مہربانی یہ رقم ادا کر دیجیے۔\n\nآپ کے تعاون کا شکریہ۔\n⁨Madina Kiryana Store⁩",
+  "balance_paisa": 50000,
+  "oldest_unpaid_date": "2025-11-01",
+  "days_overdue": 19,
+  "proof_available": true,
+  "proof_url": "/reminders/rem-0002/proof",
+  "proof_filename": "reminder-cust-sana-proof.png",
+  "share_link": null,
+  "share": {
+    "share_link": null,
+    "share_text": null,
+    "proof_url": "/reminders/rem-0002/proof",
+    "proof_filename": "reminder-cust-sana-proof.png",
+    "proof_content_type": "image/png"
+  },
+  "approved_at": null,
+  "delivery": null,
+  "created_at": "2025-11-20T08:45:00Z"
+}

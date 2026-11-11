@@ -1,0 +1,44 @@
+[
+  {
+    "id": "cust-ali",
+    "name": "Ali Raza",
+    "created_at": "2025-09-01T08:00:00Z",
+    "deleted": false
+  },
+  {
+    "id": "cust-bilal",
+    "name": "Bilal Sheikh",
+    "created_at": "2025-09-02T08:00:00Z",
+    "deleted": false
+  },
+  {
+    "id": "cust-sana",
+    "name": "ثنا طارق",
+    "created_at": "2025-09-03T08:00:00Z",
+    "deleted": false
+  },
+  {
+    "id": "cust-ahmed-khan",
+    "name": "Ahmed Khan",
+    "created_at": "2025-09-04T08:00:00Z",
+    "deleted": false
+  },
+  {
+    "id": "cust-ahmed-ali",
+    "name": "Ahmed Ali",
+    "created_at": "2025-09-05T08:00:00Z",
+    "deleted": false
+  },
+  {
+    "id": "cust-farah",
+    "name": "Farah Naz",
+    "created_at": "2025-09-06T08:00:00Z",
+    "deleted": false
+  },
+  {
+    "id": "cust-usman",
+    "name": "Usman Ghani",
+    "created_at": "2025-09-07T08:00:00Z",
+    "deleted": false
+  }
+]

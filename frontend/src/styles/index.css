@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Noto Nastaliq Urdu, self-hosted (Requirements 4.9, 4.10). Only the Arabic
+ * subset was downloaded, so the unicode-range keeps Latin text on the next
+ * font of the stack. font-display: swap keeps text visible while it loads and
+ * if it fails (Requirement 4.11).
+ */
+@font-face {
+  font-family: "Noto Nastaliq Urdu";
+  src: url("/fonts/NotoNastaliqUrdu-Variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+200C-200E, U+2010-2011,
+    U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --gk-focus: #fcd34d;
+    --gk-focus-halo: #0b0a09;
+  }
+
+  html {
+    background-color: #0b0a09;
+    color: #f7f0de;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #0b0a09;
+    background-image: radial-gradient(ellipse at 50% -10%, rgba(245, 185, 65, 0.08), transparent 60%);
+  }
+
+  /*
+   * Focus ring on every focusable element (Requirement 5.7): a 3 px amber
+   * outline between dark halos, so it keeps at least 3:1 against both the
+   * night background and the paper surfaces.
+   */
+  :focus-visible {
+    outline: 3px solid var(--gk-focus);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--gk-focus-halo);
+  }
+}
+
+@layer components {
+  /* CSS-only ledger paper: ruled lines, a margin rule and a soft vignette (Requirement 5.2). */
+  .gk-paper {
+    background-color: #efe4c8;
+    color: #1d1712;
+    background-image:
+      radial-gradient(ellipse at center, transparent 55%, rgba(120, 90, 40, 0.18) 100%),
+      linear-gradient(to right, transparent 2.5rem, rgba(180, 35, 24, 0.22) 2.5rem, rgba(180, 35, 24, 0.22) calc(2.5rem + 1px), transparent calc(2.5rem + 1px)),
+      repeating-linear-gradient(to bottom, transparent 0, transparent calc(2rem - 1px), rgba(40, 70, 120, 0.12) calc(2rem - 1px), rgba(40, 70, 120, 0.12) 2rem);
+  }
+
+  [dir="rtl"] .gk-paper {
+    background-image:
+      radial-gradient(ellipse at center, transparent 55%, rgba(120, 90, 40, 0.18) 100%),
+      linear-gradient(to left, transparent 2.5rem, rgba(180, 35, 24, 0.22) 2.5rem, rgba(180, 35, 24, 0.22) calc(2.5rem + 1px), transparent calc(2.5rem + 1px)),
+      repeating-linear-gradient(to bottom, transparent 0, transparent calc(2rem - 1px), rgba(40, 70, 120, 0.12) calc(2rem - 1px), rgba(40, 70, 120, 0.12) 2rem);
+  }
+
+  /* Decoration never covers or captures input (Requirement 5.15). */
+  .gk-decor {
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+/*
+ * Urdu text: Nastaliq font and a line height of at least 1.8 (Requirement 4.9).
+ * Written after the Tailwind layers so it wins over `text-*` line heights.
+ */
+:lang(ur),
+:lang(ur) * {
+  font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Jameel Noori Nastaleeq", serif;
+  line-height: 1.9;
+}
+
+/* Reduced_Motion: nothing moves or pulses; the same information stays visible (Requirement 5.13). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

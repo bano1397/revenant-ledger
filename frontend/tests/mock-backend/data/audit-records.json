@@ -1,0 +1,42 @@
+[
+  {
+    "id": "audit-01",
+    "action_type": "customer.create",
+    "record_id": "cust-ali",
+    "record_type": "customer",
+    "actor": "shopkeeper",
+    "timestamp": "2025-09-01T08:00:00Z",
+    "snapshot_before": null,
+    "snapshot_after": "{\"name\": \"Ali Raza\", \"deleted\": false}"
+  },
+  {
+    "id": "audit-02",
+    "action_type": "entry.create",
+    "record_id": "entry-01",
+    "record_type": "entry",
+    "actor": "shopkeeper",
+    "timestamp": "2025-09-15T18:30:00Z",
+    "snapshot_before": null,
+    "snapshot_after": "{\"amount_paisa\": 150000, \"entry_type\": \"udhaar\", \"status\": \"proposed\"}"
+  },
+  {
+    "id": "audit-03",
+    "action_type": "entry.confirm",
+    "record_id": "entry-01",
+    "record_type": "entry",
+    "actor": "shopkeeper",
+    "timestamp": "2025-09-15T18:31:00Z",
+    "snapshot_before": "{\"amount_paisa\": 150000, \"entry_type\": \"udhaar\", \"status\": \"proposed\"}",
+    "snapshot_after": "{\"amount_paisa\": 150000, \"entry_type\": \"udhaar\", \"status\": \"confirmed\"}"
+  },
+  {
+    "id": "audit-04",
+    "action_type": "entry.create",
+    "record_id": "entry-02",
+    "record_type": "entry",
+    "actor": "shopkeeper",
+    "timestamp": "2025-10-01T18:30:00Z",
+    "snapshot_before": null,
+    "snapshot_after": "{\"amount_paisa\": 50000, \"entry_type\": \"jama\", \"status\": \"confirmed\"}"
+  }
+]

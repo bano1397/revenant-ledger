@@ -1,0 +1,58 @@
+[
+  {
+    "customer_id": "cust-ali",
+    "customer_name": "Ali Raza",
+    "balance_paisa": 100000,
+    "is_advance": false,
+    "days_overdue": 66,
+    "oldest_unpaid_date": "2025-09-15"
+  },
+  {
+    "customer_id": "cust-bilal",
+    "customer_name": "Bilal Sheikh",
+    "balance_paisa": 80000,
+    "is_advance": false,
+    "days_overdue": 31,
+    "oldest_unpaid_date": "2025-10-20"
+  },
+  {
+    "customer_id": "cust-sana",
+    "customer_name": "ثنا طارق",
+    "balance_paisa": 50000,
+    "is_advance": false,
+    "days_overdue": 19,
+    "oldest_unpaid_date": "2025-11-01"
+  },
+  {
+    "customer_id": "cust-ahmed-khan",
+    "customer_name": "Ahmed Khan",
+    "balance_paisa": 60000,
+    "is_advance": false,
+    "days_overdue": 8,
+    "oldest_unpaid_date": "2025-11-12"
+  },
+  {
+    "customer_id": "cust-ahmed-ali",
+    "customer_name": "Ahmed Ali",
+    "balance_paisa": 0,
+    "is_advance": false,
+    "days_overdue": 0,
+    "oldest_unpaid_date": null
+  },
+  {
+    "customer_id": "cust-farah",
+    "customer_name": "Farah Naz",
+    "balance_paisa": -5000,
+    "is_advance": true,
+    "days_overdue": 0,
+    "oldest_unpaid_date": null
+  },
+  {
+    "customer_id": "cust-usman",
+    "customer_name": "Usman Ghani",
+    "balance_paisa": 0,
+    "is_advance": false,
+    "days_overdue": 0,
+    "oldest_unpaid_date": null
+  }
+]
