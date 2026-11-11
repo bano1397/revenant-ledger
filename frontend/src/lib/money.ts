@@ -44,13 +44,17 @@ function parts(p: number): { sign: string; rupees: string; paisa: string } {
   };
 }
 
+/** Thousands-separated amount without prefix or suffix: "1,500.50" | "1,500". */
+export function groupedAmount(p: number): string {
+  const { sign, rupees, paisa } = parts(p);
+  return `${sign}${groupThousands(rupees)}${paisa === "" ? "" : `.${paisa}`}`;
+}
 /**
  * Rupee_Display: "Rs. 1,500.50" / "Rs. 1,500" for Roman Urdu and English,
  * "1,500.50 روپے" for Urdu. Two decimals only when the remainder is not zero.
  */
 export function rupeeText(p: number, lang: Language, opts: DigitOptions = {}): string {
-  const { sign, rupees, paisa } = parts(p);
-  const amount = `${sign}${groupThousands(rupees)}${paisa === "" ? "" : `.${paisa}`}`;
+  const amount = groupedAmount(p);
   const text = lang === "ur" ? `${amount} روپے` : `Rs. ${amount}`;
   return localiseDigits(text, lang, opts);
 }

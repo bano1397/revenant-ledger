@@ -8,6 +8,7 @@ import {
   CircleCheck,
   Clock,
   Download,
+  EyeOff,
   FileText,
   Ghost,
   HandCoins,
@@ -78,6 +79,7 @@ export const ICONS = {
   lock: Lock,
   clock: Clock,
   loading: LoaderCircle,
+  dismiss: EyeOff,
 } as const satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof ICONS;

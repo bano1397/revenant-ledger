@@ -73,6 +73,41 @@
     pointer-events: none;
     user-select: none;
   }
+  /*
+   * Ink_Lift (Requirements 9.5, 9.7): only transform and opacity change.
+   * Delays and durations come from the plan as inline styles. The card stays
+   * focusable and operable while it fades in (Requirement 9.10).
+   */
+  .gk-card-in {
+    animation-name: gk-card-in;
+    animation-fill-mode: both;
+    animation-timing-function: ease-out;
+  }
+  .gk-ink-lift {
+    animation-name: gk-ink-lift;
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: 0 0;
+    will-change: transform, opacity;
+  }
+}
+@keyframes gk-card-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes gk-ink-lift {
+  from {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--dx, 0), var(--dy, 0)) scale(var(--s, 1));
+    opacity: 0;
+  }
 }
 
 /*

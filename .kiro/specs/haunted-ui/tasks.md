@@ -30,13 +30,13 @@ Conventions for every task:
   - [x] 1.2 Implement env config and route matching, with property tests
     - `src/config/env.ts`: `DEFAULT_API_URL`, `normaliseBaseUrl`, `isDemoBuild`
     - `src/routes.ts`: `matchRoute(path)` for the nine routes and `notFound`
-    - [~] 1.2.1 Write property test for base URL normalisation
+    - [x] 1.2.1 Write property test for base URL normalisation
       - **Property 1: Base URL normalisation**
       - **Validates: Requirements 1.2, 1.3**
-    - [~] 1.2.2 Write property test for the strict demo build flag
+    - [x] 1.2.2 Write property test for the strict demo build flag
       - **Property 2: Demo build flag is strict**
       - **Validates: Requirements 1.14, 20.3, 20.4**
-    - [~] 1.2.3 Write property test for total route resolution
+    - [x] 1.2.3 Write property test for total route resolution
       - **Property 3: Route resolution is total**
       - **Validates: Requirements 1.9, 1.11, 17.1, 17.2**
     - _Requirements: 1.2, 1.3, 1.9, 1.11, 1.14, 17.1, 20.4_
@@ -49,7 +49,7 @@ Conventions for every task:
     - Add a test that the font file exists, is larger than 10 KB, starts with the `wOF2` magic bytes, and that `OFL.txt` exists and contains "SIL OPEN FONT LICENSE"
     - _Requirements: 4.9, 4.10, 16.3_
 
-- [ ] 2. Build the API layer and the Mock_Backend
+- [x] 2. Build the API layer and the Mock_Backend
   - [x] 2.1 Define zod schemas and inferred types for every Backend response
     - `src/api/schemas.ts` as in the design Data Models: Confidence, statuses, `field`, RowFields, BBox, MatchResult, PageRow, Notice, RowEditResponse, Arithmetic, Page, PageWithRows, `paginated`, CustomerActionResponse, ConfirmAllResponse, Customer, Entry, Balance, MonthlySummary, AuditRecord, Import, AuditReport (Totals, Gap, Duplicate, Occurrence), ReminderSettings, Share, Reminder, Candidate, QueryAnswer
     - Every `*_paisa` is `z.number().int().safe()`
@@ -57,22 +57,22 @@ Conventions for every task:
     - Write schema unit tests with one valid and one drifted sample per schema (a retyped field fails)
     - _Requirements: 2.10, 18.11_
 
-  - [ ] 2.2 Implement ApiError normalisation with a property test
+  - [x] 2.2 Implement ApiError normalisation with a property test
     - `src/api/errors.ts`: `ApiError`, `normaliseError`, `networkError`, `clientValidationError`, `retryAfterFrom` (body value first, then header; F3: header may be unreadable cross-origin)
-    - [~] 2.2.1 Write property test for error normalisation
+    - [x] 2.2.1 Write property test for error normalisation
       - **Property 4: Error normalisation**
       - **Validates: Requirements 2.2, 2.3, 2.6**
     - _Requirements: 2.2, 2.3, 2.4, 2.6_
 
-  - [ ] 2.3 Implement the transport seam, API_Client, paging and URL helpers
+  - [x] 2.3 Implement the transport seam, API_Client, paging and URL helpers
     - `src/api/transport.ts`, `fetchTransport.ts` (the only `fetch(` in `src/`, 30 s timeout via AbortController), `client.ts` (`createApiClient({getTransport, baseUrl})` with `get`, `send`, `upload` (60 s), `blob`, `assertPaisa`), `paging.ts` (`buildQuery`, `loadAll`, `windowItems`; F1 bare-array endpoints use `getArray` and a client-side window), `urls.ts` (`resolveApiUrl`, `resolveImageUrl`)
     - A module-level transport registry so Demo Mode can swap the transport later (`setTransportProvider`)
     - No retry, no cookie, no custom header; JSON bodies set only `Content-Type`; FormData sets none
     - Unit tests: timeout produces `NETWORK_ERROR`, caller abort rejects with `AbortError`, zod failure on 2xx produces `HTTP_ERROR`, multipart for uploads, requests only to the base URL
-    - [~] 2.3.1 Write property test for the paisa guard
+    - [x] 2.3.1 Write property test for the paisa guard
       - **Property 5: Paisa guard**
       - **Validates: Requirements 2.7, 2.8**
-    - [~] 2.3.2 Write property test for query building and complete paging
+    - [x] 2.3.2 Write property test for query building and complete paging
       - **Property 6: Query building and complete paging**
       - **Validates: Requirements 2.11, 10.1**
     - _Requirements: 1.8, 2.1, 2.4, 2.5, 2.7, 2.8, 2.9, 2.11, 2.12, 2.13_
@@ -96,257 +96,257 @@ Conventions for every task:
     - Run it now and fix any mock data that drifts from the Backend
     - _Requirements: 18.11, 20.23_
 
-- [~] 3. Checkpoint - API layer
+- [x] 3. Checkpoint - API layer
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 4. Implement pure logic with property tests
-  - [ ] 4.1 Build the i18n infrastructure and template renderer
+- [x] 4. Implement pure logic with property tests
+  - [x] 4.1 Build the i18n infrastructure and template renderer
     - `src/i18n/keys.ts`, `en.ts` (key set defined with `as const`), `ur.ts` and `roman.ts` typed `Record<keyof typeof en, string>`, `index.ts` merging `src/i18n/ns/*.ts`, `template.ts` with `{name}` values and `[[ optional clause ]]` handling
     - Seed the base strings: app name, nav labels (Scan, Customers, Reminders, Ask, Reports), Language_Switch labels ("اردو", "Roman Urdu", "English"), entry-type labels (Req 4.17), common buttons, "unclear", "check this", "please check", "not available"
     - Key test: every key non-empty in all three Languages with equal placeholder sets
-    - [~] 4.1.1 Write property test for placeholder-free rendering
+    - [x] 4.1.1 Write property test for placeholder-free rendering
       - **Property 8: Rendered text never shows a placeholder**
       - **Validates: Requirements 3.7**
     - _Requirements: 3.7, 4.1, 4.8, 4.17, 18.6_
 
-  - [ ] 4.2 Build the Error_Catalog and error actions
+  - [x] 4.2 Build the Error_Catalog and error actions
     - `src/i18n/errorCatalog.ts`: entries for all 56 Backend `ErrorCode` values (Req 3.1), the ledger-core and HTTP-status codes, `NETWORK_ERROR`, `HTTP_ERROR` (Req 3.2), and the notice and skip codes (Req 3.3); 1 to 200 characters per Language (1 to 120 for notice and skip codes); `renderErrorText`
     - `src/i18n/errorActions.ts`: `actionsFor`, `countdownStart` per Requirement 3.9 to 3.25
     - Catalog test, including a plain text scan of `backend/app/services/messages.py` proving every `ErrorCode` member is in the catalog, and no unfilled placeholder
-    - [~] 4.2.1 Write property test for Error_Catalog coverage
+    - [x] 4.2.1 Write property test for Error_Catalog coverage
       - **Property 7: Error_Catalog coverage**
       - **Validates: Requirements 3.1, 3.2, 3.3, 3.4**
-    - [~] 4.2.2 Write property test for error actions and countdown
+    - [x] 4.2.2 Write property test for error actions and countdown
       - **Property 9: Error actions and countdown**
       - **Validates: Requirements 3.9, 3.11, 3.12, 3.13, 3.18, 3.20, 3.22**
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.9, 3.11, 3.12, 3.13, 3.14, 3.15, 3.16, 3.18, 3.19, 3.20, 3.21, 3.22, 3.24, 18.5_
 
-  - [ ] 4.3 Implement storage, digits, dates, text helpers and the LanguageProvider
+  - [x] 4.3 Implement storage, digits, dates, text helpers and the LanguageProvider
     - `src/state/storage.ts` (the only module touching web storage; keys `gk.lang`, `gk.urduDigits`, `gk.voiceNotice`; all access in try/catch)
     - `src/lib/digits.ts`, `src/lib/dates.ts` (`formatDate` by string position, no `Date`; month name tables), `src/lib/text.ts` (`displayText`, identity)
     - `src/state/LanguageProvider.tsx`: `resolveInitialLanguage`, `lang`/`dir` on `document.documentElement`, `t`, `formatDate`, `urduDigits` option
     - Component tests: text changes within one render, `lang` is `ur`/`ur-Latn`/`en`, `dir` is `rtl` only for Urdu, restore from `localStorage`, invalid stored value falls back, blocked storage does not throw
-    - [~] 4.3.1 Write property test for initial Language resolution
+    - [x] 4.3.1 Write property test for initial Language resolution
       - **Property 10: Initial Language resolution**
       - **Validates: Requirements 4.6, 4.7**
-    - [~] 4.3.2 Write property test for unchanged Backend text display
+    - [x] 4.3.2 Write property test for unchanged Backend text display
       - **Property 11: Backend text is displayed unchanged**
       - **Validates: Requirements 4.13**
-    - [~] 4.3.3 Write property test for digit localisation and date display
+    - [x] 4.3.3 Write property test for digit localisation and date display
       - **Property 12: Digit localisation and date display**
       - **Validates: Requirements 4.14, 4.15, 4.16**
     - _Requirements: 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.13, 4.14, 4.15, 4.16, 16.4, 16.5, 18.4_
 
-  - [ ] 4.4 Implement money, amount input and upload validators
+  - [x] 4.4 Implement money, amount input and upload validators
     - `src/lib/money.ts` (`splitPaisa`, `rupeeText`, `rupeeDigits`, `describeBalance`; integer arithmetic only), `src/lib/amountInput.ts` (`parseAmountInput`), `src/lib/validators.ts` (`validateDateInput`, `validateYear`, `validatePageNumber`, `validatePhoto`, `validateCustomerName`, `validateShopName`)
     - Example tests: 150050 shows "1,500.50", 150000 shows "1,500", Urdu suffix, advance wording, range message values
-    - [~] 4.4.1 Write property test for the Rupee_Display round trip
+    - [x] 4.4.1 Write property test for the Rupee_Display round trip
       - **Property 13: Rupee_Display round trip**
       - **Validates: Requirements 7.1, 7.2, 7.3, 7.4**
-    - [~] 4.4.2 Write property test for the amount input parser
+    - [x] 4.4.2 Write property test for the amount input parser
       - **Property 14: Amount input parser**
       - **Validates: Requirements 7.5, 7.6**
-    - [~] 4.4.3 Write property test for balance classification
+    - [x] 4.4.3 Write property test for balance classification
       - **Property 15: Balance classification**
       - **Validates: Requirements 7.7**
-    - [~] 4.4.4 Write property test for date input validation
+    - [x] 4.4.4 Write property test for date input validation
       - **Property 16: Date input validation**
       - **Validates: Requirements 7.9, 7.11**
-    - [~] 4.4.5 Write property test for upload input validators
+    - [x] 4.4.5 Write property test for upload input validators
       - **Property 17: Upload input validators**
       - **Validates: Requirements 8.3, 8.6, 15.3**
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.9, 7.11, 8.3, 8.6, 15.3, 18.4, 18.7_
 
-  - [ ] 4.5 Implement request builders and Language mappings
+  - [x] 4.5 Implement request builders and Language mappings
     - `src/lib/requestBuilders.ts`: `buildRowPatch`, `buildLinkBody`, `buildCreateBody`, `buildConfirmAllBody`, `buildDraftBody`, `buildQueryRequest`, `answerLanguageFor`, `reminderLanguageFor`, `countChars` (code points, F9), `eligibleCount`
     - `src/lib/customerPanelState.ts`: initial panel state with `saveAlias: false` and a reducer that returns it to false after each request
-    - [~] 4.5.1 Write property test for the single-field row patch
+    - [x] 4.5.1 Write property test for the single-field row patch
       - **Property 23: Row patch carries one field**
       - **Validates: Requirements 10.11**
-    - [~] 4.5.2 Write property test for customer action bodies and the name rule
+    - [x] 4.5.2 Write property test for customer action bodies and the name rule
       - **Property 24: Customer action bodies and name rule**
       - **Validates: Requirements 10.22, 10.23, 10.24, 12.6, 12.15**
-    - [~] 4.5.3 Write property test for confirm-all eligibility and body
+    - [x] 4.5.3 Write property test for confirm-all eligibility and body
       - **Property 25: Confirm-all eligibility and body**
       - **Validates: Requirements 3.25, 10.27, 10.28, 10.29**
-    - [~] 4.5.4 Write property test for the draft body and character counter
+    - [x] 4.5.4 Write property test for the draft body and character counter
       - **Property 27: Draft body and character counter**
       - **Validates: Requirements 13.5, 13.9**
-    - [~] 4.5.5 Write property test for the question request builder and Language mappings
+    - [x] 4.5.5 Write property test for the question request builder and Language mappings
       - **Property 29: Question request builder and language mappings**
       - **Validates: Requirements 4.18, 4.19, 14.9, 14.11**
     - _Requirements: 4.18, 4.19, 10.11, 10.22, 10.23, 10.24, 10.27, 10.28, 10.29, 12.6, 12.15, 13.5, 13.9, 14.9, 14.11_
 
-  - [ ] 4.6 Implement lantern state, field display and speech text
+  - [x] 4.6 Implement lantern state, field display and speech text
     - `src/lib/lantern.ts` (`lanternState`, `confirmGate`), `src/lib/fieldDisplay.ts` (unclear is never a value), `src/lib/speechText.ts` (cards, balances, drafts, answers; unclear spoken as the word, amounts from `splitPaisa`)
-    - [~] 4.6.1 Write property test for lantern state
+    - [x] 4.6.1 Write property test for lantern state
       - **Property 20: Lantern state**
       - **Validates: Requirements 11.1, 11.2, 11.3, 11.4, 11.6, 11.10**
-    - [~] 4.6.2 Write property test for the confirm gate
+    - [x] 4.6.2 Write property test for the confirm gate
       - **Property 21: Confirm gate**
       - **Validates: Requirements 11.9**
-    - [~] 4.6.3 Write property test that unclear fields are never shown or spoken as a value
+    - [x] 4.6.3 Write property test that unclear fields are never shown or spoken as a value
       - **Property 22: Unclear fields are never shown or spoken as a value**
       - **Validates: Requirements 6.4, 6.5, 10.7, 10.32**
     - _Requirements: 6.4, 6.5, 10.7, 10.32, 11.1, 11.2, 11.3, 11.4, 11.6, 11.9, 11.10_
 
-  - [ ] 4.7 Implement the Ink_Lift scheduler
+  - [x] 4.7 Implement the Ink_Lift scheduler
     - `src/lib/inkPlan.ts`: `isValidBox`, `isFullPageBox`, `planInkLift` with the constants of the design (lift 600 ms, card fade 200 ms starting at 360 ms, stagger capped at 80 ms, budget 1800 ms); zero-area boxes are invalid
     - Example tests: 1, 16, 40 and 200 rows, Reduced_Motion returns no entries, invalid row keeps its card slot
-    - [~] 4.7.1 Write property test for schedule bounds and order
+    - [x] 4.7.1 Write property test for schedule bounds and order
       - **Property 18: Ink_Lift schedule bounds and order**
       - **Validates: Requirements 9.4, 9.5, 9.6, 9.8**
-    - [~] 4.7.2 Write property test for bounding box classification
+    - [x] 4.7.2 Write property test for bounding box classification
       - **Property 19: Bounding box classification**
       - **Validates: Requirements 9.9**
     - _Requirements: 9.4, 9.5, 9.6, 9.8, 9.9, 18.4, 18.7_
 
-  - [ ] 4.8 Implement share decision, list helpers, single-flight and null formatting
+  - [x] 4.8 Implement share decision, list helpers, single-flight and null formatting
     - `src/lib/shareDecision.ts` (`decideShare`, `classifyShareError`), `src/lib/filterWindow.ts` (`filterByName`, uses `windowItems` from `api/paging.ts`), `src/lib/singleFlight.ts`, `src/lib/fmtNullable.ts` (takes the "not available" text so it never returns zero for null)
-    - [~] 4.8.1 Write property test for customer search and the show-more window
+    - [x] 4.8.1 Write property test for customer search and the show-more window
       - **Property 26: Customer search and show-more window**
       - **Validates: Requirements 12.5, 12.14, 12.16**
-    - [~] 4.8.2 Write property test for the share decision
+    - [x] 4.8.2 Write property test for the share decision
       - **Property 28: Share decision**
       - **Validates: Requirements 13.14, 13.15, 13.16, 13.17**
-    - [~] 4.8.3 Write property test that null report values are never shown as zero
+    - [x] 4.8.3 Write property test that null report values are never shown as zero
       - **Property 30: Null report values are never shown as zero**
       - **Validates: Requirements 15.16**
-    - [~] 4.8.4 Write property test for single flight
+    - [x] 4.8.4 Write property test for single flight
       - **Property 31: Single flight**
       - **Validates: Requirements 17.8**
     - _Requirements: 12.5, 12.14, 12.16, 13.14, 13.15, 13.16, 13.17, 15.16, 17.8_
 
-- [~] 5. Checkpoint - Pure logic
+- [x] 5. Checkpoint - Pure logic
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 6. Build the theme, shell and shared components
+- [x] 6. Build the theme, shell and shared components
   - [x] 6.1 Add the haunted theme and base components
     - `tailwind.config.ts` and `src/styles/index.css`: dark theme, CSS-only paper texture (or a local image of 100 KB or less), `@font-face` for `/fonts/NotoNastaliqUrdu-Variable.woff2` with `font-display: swap` and a system fallback stack, Urdu line height of at least 1.8, glow and sweep keyframes, a global `prefers-reduced-motion: reduce` rule, logical (`ms-*`/`me-*`/`start-*`) utilities only
     - Components: `Icon` (one icon per action, Requirement 6.1), `Button` (48 px minimum, 64 px primary, icon + label, focus ring of at least 2 px), `Field` (visible label, inline error with icon), `RupeeText`, `IsolatedText` (`dir="auto"` isolate), `Skeleton`
     - Component tests: button sizes via class contract, label required, error text has an icon, `IsolatedText` leaves text unchanged, decorative elements are `aria-hidden` and `pointer-events-none`
     - _Requirements: 4.9, 4.11, 4.12, 5.1, 5.2, 5.4, 5.5, 5.7, 5.8, 5.9, 5.10, 5.11, 5.13, 5.15, 6.1_
 
-  - [-] 6.2 Implement shared hooks
+  - [x] 6.2 Implement shared hooks
     - `src/state/useRequest.ts` (400 ms delayed loading flag, `retry`), `useObjectUrl.ts` (create and revoke in cleanup), `useReducedMotion.ts`, `useAckStore.ts` (in-memory Set), `useSpeechOutput.ts` (voice lookup per Language, cancel within 500 ms, unavailable message, no cross-language fallback), `useSpeechInput.ts` (feature detection, 10 s no-speech timer, error mapping)
     - Hook tests with mocked `matchMedia`, `speechSynthesis`, `SpeechRecognition`, and `URL.createObjectURL` (revoked on unmount)
     - _Requirements: 5.13, 6.2, 6.3, 6.7, 6.9, 6.10, 11.6, 11.11, 14.22, 16.6, 17.4, 17.5_
 
-  - [~] 6.3 Build the app shell, providers and route stubs
+  - [x] 6.3 Build the app shell, providers and route stubs
     - `OnlineProvider` and `OfflineBanner` (`navigator.onLine`, banner removed within 1 s, `canMutate`), `NoticeProvider`, minimal `state/DemoProvider.tsx` (context with `on=false`, completed in 15.6), `LanguageSwitch`, `BottomNav` (five items, `aria-current="page"`, mirrored in Urdu, shown at 767 px or less), `AppShell` (renders the Demo_Badge slot, single `h1` per screen, skip link), `ErrorBoundary` (static three-language panel, logs nothing)
     - `src/App.tsx` and `src/main.tsx` with `BrowserRouter` and the nine routes, rendering stub components in `src/features/*` (CapturePage, ReviewPage, CustomersPage, CustomerDetail, RemindersPage, ReminderPage, AskPage, ReportsPage, PrivacyPage, NotFoundPage) that later tasks replace
     - Component tests: Language_Switch changes text, `lang` and `dir`; bottom navigation shows the current item; offline banner appears and mutating buttons are disabled, then clears within 1 s; unknown route shows not-found; direct open of a deep link renders the screen
     - _Requirements: 1.9, 1.10, 1.11, 4.1, 4.2, 5.16, 5.17, 17.1, 17.2, 17.6, 17.7, 19.5_
 
-  - [~] 6.4 Build the ErrorScreen, notices and ReadAloudButton
+  - [x] 6.4 Build the ErrorScreen, notices and ReadAloudButton
     - `ErrorScreen` (catalog text, `role="alert"`, ghost or lantern art with empty alt, closed `<details>` for the English message, `message_ur` only for unknown codes in Urdu, countdown that keeps "read again" enabled, actions from `actionsFor` wired through callbacks), `NoticeBanner` (`role="status"`, dismissible, stays until dismissed), `ReadAloudButton` (hidden if unsupported)
     - Component tests, one per code group of Requirement 3: reader codes with countdown and `read again` using the error's `page_id`, `READER_TOO_MANY_ROWS` without "read again", `PAGE_ALREADY_UPLOADED`, image codes, `REMINDER_STALE` with balance, `DRAFT_ALREADY_OPEN`, block-only codes, `NETWORK_ERROR`, 5xx, unknown code with and without `message_ur`, no `{...}` visible, notice announcement
     - _Requirements: 3.5, 3.6, 3.8, 3.9, 3.10, 3.11, 3.12, 3.13, 3.14, 3.15, 3.16, 3.19, 3.20, 3.21, 3.22, 3.23, 3.24, 3.26, 3.27, 3.28, 6.2, 6.7, 6.10, 18.4_
 
-- [ ] 7. Camera/Upload screen
-  - [~] 7.1 Build the capture flow with the reading state
+- [x] 7. Camera/Upload screen
+  - [x] 7.1 Build the capture flow with the reading state
     - Replace `CapturePage` stub: take-photo and gallery buttons on one hidden input (`accept` JPEG/PNG/WebP; `capture="environment"` for take photo), optional year and page number with validators, preview via `useObjectUrl`, "read this page" button, `POST /pages` with 60 s limit, progress with Cancel (abort returns to the preview with inputs unchanged), disabled while uploading, navigation to `/pages/{id}` with `{playInk: true}` on 201, retry through `POST /pages/{id}/read` when the error carries `page_id`, retry of the upload only on "try again" otherwise, file kept in memory only
     - `ReadingState` (lantern sweep every 3 s, "up to 60 seconds" hint, "photo is safe" message after 20 s, static under Reduced_Motion)
     - Namespace strings in `src/i18n/ns/capture.ts`
     - Component tests: invalid file rejected before any request and inputs untouched, preview within 1 s, nothing sent until the button press, only filled fields in the form, cancel keeps the preview, failure with `page_id` calls `/read` not `/pages`, failure without `page_id` keeps the file, double press sends one request, no web storage written
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.12, 8.13, 8.14, 8.15, 9.1, 9.2, 9.8, 17.8_
 
-  - [~] 7.2 Add waiting pages and the multi-file hand-off
+  - [x] 7.2 Add waiting pages and the multi-file hand-off
     - `PendingPages` (`GET /pages?status=pending_read&limit=50`, 15 s timeout, thumbnails from `resolveImageUrl`, page number, "read again", list-failure message with retry while the capture buttons stay usable)
     - When two or more files are chosen in the gallery, store them in the in-memory holder `state/pendingImportFiles.ts` (created in 12.1) and offer the Old-Register flow at `/reports`
     - Component tests: waiting pages shown newest first, failure keeps buttons usable, "read again" calls `/read`, multi-file selection offers the Old-Register flow and uploads nothing
     - _Requirements: 8.9, 8.10, 8.11_
 
-- [ ] 8. Page Review screen
-  - [~] 8.1 Load the page and render Page_Cards
+- [x] 8. Page Review screen
+  - [x] 8.1 Load the page and render Page_Cards
     - Replace `ReviewPage` stub: `GET /pages/{id}` and `loadAll` rows with `limit=200`; partial rows stay visible on failure and no final count until all rows load; `PAGE_NOT_FOUND` shows `RecordNotFound` (component created here in `features/RecordNotFound.tsx`, button to `/`); row reducer context (replace row from response, errors per row, pending per kind through `singleFlight`) and an ack-store context for later tasks; `location.state.scrollToRowId` scrolls to the card
     - `PhotoZoom` (100 to 400 percent in steps of 100), `PageCard` display only: crop image with text placeholder on error, five fields via `fieldDisplay`, Rupee_Display, date text, type icon and label, status chip, warnings and the duplicate warning, missing-field markers, read-aloud button; cards sorted by `line_number`
     - Namespace strings in `src/i18n/ns/review.ts`
     - Component tests: ordering, unclear field shows "unclear" and no value, crop failure placeholder, partial load failure, no request except GETs on load, page not found
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.19, 10.32, 6.2, 6.4, 6.5, 15.17, 17.3_
 
-  - [~] 8.2 Add editing, acknowledgement, confirm, reject and restore with the Lantern_Glow
+  - [x] 8.2 Add editing, acknowledgement, confirm, reject and restore with the Lantern_Glow
     - `LanternField` (pulsing glow for `low` and unclear, steady outline for `medium`, lantern icon and text, digits at full opacity and unblurred, static under Reduced_Motion), `FieldEditor` (amount through `parseAmountInput`, date and text passed through unchanged, udhaar/jama choice), "this is right" (client-side only, no request), `AckStep` (lists blocking fields, unclear ones can only be edited, no confirm request until none remain), confirm / reject / restore buttons by status, in-flight disabling, undo-not-available text, notices shown through `NoticeBanner`, `ROW_INCOMPLETE` opens the editors of `missing_fields`, validation errors keep the typed text and the stored row
     - Component tests: low shows glow, "this is right" clears glow with 0 requests, PATCH carries only the edited field, failed edit keeps glow and typed text, confirm sends only after the tap, confirm with a glowing field opens the ack step and sends nothing, `ROW_INCOMPLETE` opens editors, `DUPLICATE_ENTRY` offers only reject, `CORRECTION_LOG_FAILED` notice, reload brings the glow back, Reduced_Motion has no animation class
     - _Requirements: 10.10, 10.11, 10.12, 10.13, 10.14, 10.15, 10.16, 10.17, 10.18, 10.20, 10.33, 10.34, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 11.9, 11.10, 11.11, 11.12, 11.13, 3.17, 3.18, 3.26_
 
-  - [~] 8.3 Add the customer-resolution panel
+  - [x] 8.3 Add the customer-resolution panel
     - `CustomerPanel` embedded in `PageCard`: candidates as 48 px buttons with name, score and name/alias source, none pre-selected; `link` only after a tap; "remember this spelling" unchecked by default and reset after each request; create-new input (1 to 100 characters, disabled while empty) prefilled from `proposed_name`; linked state with "change" that uses `GET /customer-matches?name=`; failures keep the panel open with the catalog message
     - Component tests: nothing pre-selected, `link` sent only after a tap, `save_alias` false by default and after a request, create-new rules, change flow, failure keeps the link unchanged
     - _Requirements: 10.21, 10.22, 10.23, 10.24, 10.25_
 
-  - [~] 8.4 Add confirm-all, page arithmetic and the finished state
+  - [x] 8.4 Add confirm-all, page arithmetic and the finished state
     - `ConfirmAll`: eligible count, disabled with text at zero, explicit confirmation step with the count, `{}` body or `acknowledge_total_mismatch: true` only after the checkbox and confirm press on `TOTAL_MISMATCH_UNACKNOWLEDGED`, result with confirmed count and each skipped row's reason text
     - Arithmetic panel (written total, computed total, difference, warning icon and text), finished state at `reviewed` with `row_counts` and buttons to scan next and open customers, unsaved-edit guard (`useBlocker` and `beforeunload`) through a dirty flag in the row context
     - Component tests: count shown, zero disables, mismatch flow, skipped reasons, finished state, leaving with a typed edit asks first and staying keeps the text
     - _Requirements: 3.25, 10.26, 10.27, 10.28, 10.29, 10.30, 10.31, 17.9_
 
-  - [~] 8.5 Implement the Ink_Lift_Animation
+  - [x] 8.5 Implement the Ink_Lift_Animation
     - `useInkLift` (plan from `planInkLift`, one measurement pass for `--dx/--dy/--s`, capture-phase passive `pointerdown`/`keydown`/`touchstart` cancel that never stops the event, end timer), `InkLayer` (band positioned by bbox, real handwriting pixels via background position, `transform` and `opacity` only, no third-party library), card fade-in class, play once from `location.state.playInk` then clear it, "replay" button for pages already `ready_for_review` or later (does nothing under Reduced_Motion), cards focusable from the first frame
     - Component tests: plays once, skipped under Reduced_Motion with cards at rest, cancel on pointer or key within one frame and the event still reaches its target, invalid bbox row still gets a card, no row value changes, replay plays once
     - _Requirements: 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9, 9.10, 9.11, 9.12, 9.13, 9.14, 5.13, 5.15_
 
-- [ ] 9. Customers screen
-  - [~] 9.1 Build the balances list, search, add and month summary
+- [x] 9. Customers screen
+  - [x] 9.1 Build the balances list, search, add and month summary
     - Replace `CustomersPage` stub: `GET /balances` bare array shown in Backend order with client-side `windowItems` ("show more", F1), `BalanceCard` (name, Rupee_Display, advance label, "nothing due", days overdue and date only when `oldest_unpaid_date` is not null, read-aloud), device-side search with "no customer found" and the more-loaded hint, add customer (trimmed 1 to 100), `MonthSummary` from `GET /summary` for the current month (no totals computed on device), skeleton and empty state with "scan your first page", failure keeps loaded cards and typed text with retry
     - Namespace strings in `src/i18n/ns/customers.ts`
     - Component tests: Backend order kept, search filters in place and never calls the Backend, advance and zero displays, null overdue omitted, validation of the name, add success clears input, failure keeps input, show more appends
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.10, 12.12, 12.13, 12.14, 12.16, 12.17, 7.7, 7.8, 6.2_
 
-  - [~] 9.2 Build the customer detail
+  - [x] 9.2 Build the customer detail
     - Replace `CustomerDetail` stub: `GET /balances/{id}`, confirmed entries from `GET /entries?customer_id=&status=confirmed` (bare array, windowed), rename with the same name rule, read-only history from `GET /customers/{id}/audit` and `GET /entries/{id}/audit` (no edit or delete control), month picker (12 valid months, default current) with `GET /summary?year=&month=&customer_id=`, embed `ReminderSettingsForm` (from 10.1) and a "send reminder" button that navigates to `/reminders` with the customer id in router state, `CUSTOMER_NOT_FOUND` shows `RecordNotFound` back to `/customers`
     - Component tests: entries in Backend order, rename validation and failure keeps previous name, history is read-only, month totals come from `/summary`, not-found
     - _Requirements: 12.7, 12.8, 12.9, 12.11, 12.12, 12.15, 12.17, 17.3_
 
-- [ ] 10. Reminders screen
-  - [~] 10.1 Build candidates, reminder settings and the draft options form
+- [x] 10. Reminders screen
+  - [x] 10.1 Build candidates, reminder settings and the draft options form
     - Replace `RemindersPage` stub: `GET /reminders/candidates` (paged, Backend order), each candidate with balance, days overdue, ISO date, proof icon, "no phone number", "do not remind" (icon plus text), "open draft"; `ReminderSettingsForm` (`GET` and `PUT /customers/{id}/reminder-settings`, phone sent unchanged, `INVALID_PHONE` shown beside the field with the saved values kept); options form (message language urdu or roman_urdu with preselection only from the active Language, shop name 0 to 100 with counter, "mention the proof" checked) and `POST /reminders/drafts` via `buildDraftBody`; accepts a customer id from router state; empty state; failure with retry and no stale list
     - Namespace strings in `src/i18n/ns/reminders.ts`
     - Component tests: do-not-remind disables writing, open draft button, English Language leaves language unselected, draft body fields, settings save only after the button, invalid phone keeps typed text, empty and error states
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.25, 13.26, 13.27, 4.19_
 
-  - [~] 10.2 Build the draft screen
+  - [x] 10.2 Build the draft screen
     - Replace `ReminderPage` stub (route chooses draft or approved by status): `DraftScreen` with the message in a `<textarea dir={direction}>` exactly as returned, balance, oldest unpaid date, status "draft", proof image, code-point counter `used / 1,000` with an over-limit state, save (`PATCH`, `MESSAGE_TEXT_INVALID` keeps typed text), discard (returns to the list without "open draft"), approve (saves an unsaved edit first, then one `POST .../approve`, no bulk control, no automatic approve), error screens for `REMINDER_STALE`, `CUSTOMER_DO_NOT_REMIND`, `REMINDER_NOT_DRAFT`, `CUSTOMER_NOT_FOUND`, `REMINDER_NOT_FOUND` that keep the draft text visible and copyable, read-aloud
     - Component tests: text unchanged until edited, counter counts code points, PATCH then approve order with a single approve, approve never fires on load, stale shows balance and re-draft, discard
     - _Requirements: 13.6, 13.7, 13.8, 13.9, 13.10, 13.11, 13.12, 13.21, 13.23, 13.27, 3.19, 3.20, 6.2, 17.3_
 
-  - [~] 10.3 Build the approved screen, sharing and history
+  - [x] 10.3 Build the approved screen, sharing and history
     - `ApprovedScreen`: final text, proof image, plain wording that the app did not send anything (never "sent" or "delivered"), "send on WhatsApp" and "save proof image" (48 px or more); prefetch the proof Blob into a `File` on mount (design: keeps `navigator.share` inside the tap), then `decideShare`: Web Share with files, else open `share_link` with `rel="noopener noreferrer"`; `AbortError` silent; other failures show a message plus a fallback button; download via `GET .../proof?download=true` named from `proof_filename` with the object URL revoked; `HistoryTab` (`status=approved` and `status=draft`, 20 per page)
     - Component tests: Web Share path, `share_link` fallback path, AbortError silent with buttons enabled, share failure shows fallback, proof fetch failure shows fallback, download failure message, no "sent"/"delivered" wording, history lists with ISO dates
     - _Requirements: 13.13, 13.14, 13.15, 13.16, 13.17, 13.18, 13.19, 13.20, 13.22, 13.24, 16.2, 16.6, 16.11_
 
-- [ ] 11. Question Box
-  - [~] 11.1 Build the text question flow and answer cards
+- [x] 11. Question Box
+  - [x] 11.1 Build the text question flow and answer cards
     - Replace `AskPage` stub: text field, three example chips per Language (fill the field only), "ask" with `buildQueryRequest`, loading state, inline `QUERY_TEXT_INVALID` with typed text kept, 15 s limit to `NETWORK_ERROR`, error screens, `AnswerCard` per `intent.kind` (exact balance card, candidates as 48 px buttons with none selected and a second `POST /queries` with the same text and `customer_id`, none, total outstanding, top overdue in order, unknown), `answer_text` verbatim in its `direction`, `message_ur` rule, `parser_used` in a closed `<details>`, read-aloud, text and answer in memory only
     - Namespace strings in `src/i18n/ns/ask.ts`
     - Component tests: one per intent kind, chip does not send, candidate button sends second request with `customer_id`, `message_ur` shown only in Urdu with non-urdu answer language, nothing stored
     - _Requirements: 14.1, 14.2, 14.9, 14.10, 14.11, 14.12, 14.13, 14.14, 14.15, 14.16, 14.17, 14.18, 14.19, 14.20, 14.21, 14.23, 14.24, 6.2_
 
-  - [~] 11.2 Add voice input and the Voice_Notice
+  - [x] 11.2 Add voice input and the Voice_Notice
     - `VoiceNotice` dialog (first press shows it; "OK, listen" stores acceptance and starts listening; declining starts nothing and stores nothing; the "voice and privacy" link reopens it), microphone button (48 px, hidden when unsupported), listening state with icon, text and a ring that is static under Reduced_Motion, transcript fills the text field and is never sent, failure messages naming the cause (denied, no speech in 10 s, no network) with the field kept
     - Component tests: notice before first listening, decline path, acceptance stored in the `gk.voiceNotice` key only, transcript placed but not sent, each failure cause, mic hidden without the API
     - _Requirements: 14.3, 14.4, 14.5, 14.6, 14.7, 14.8, 14.22, 6.6, 6.7, 16.9, 16.10_
 
-- [ ] 12. Old-Register import and Audit Report
-  - [~] 12.1 Build the import flow with polling
+- [x] 12. Old-Register import and Audit Report
+  - [x] 12.1 Build the import flow with polling
     - Replace `ReportsPage` stub: multi-file picker and optional year (`validateYear`), `state/pendingImportFiles.ts` in-memory holder (consumed from 7.2), "start" sends one `POST /imports` (60 s) only after the press, `TOO_MANY_PAGES`, `IMPORT_TOO_LARGE` and network failures keep the files, `useImportPolling` (`setTimeout` chain every 3 s while `processing`, keeps last progress with a "connection problem" message, clears on unmount), progress bar and counts, `rejected_files` with catalog text, "continue" (`POST .../resume`, disabled until answered, `IMPORT_IN_PROGRESS` message and polling continues), open a `ready_for_review` page, empty state with the upload button, import id kept for the session only
     - Namespace strings in `src/i18n/ns/reports.ts`
     - Component tests with fake timers: no request before "start", invalid year blocks the request, files kept after errors, polling stops on completion and on unmount, failed poll keeps progress, resume flow
     - _Requirements: 15.1, 15.2, 15.3, 15.4, 15.5, 15.6, 15.7, 15.8, 15.9, 15.10, 15.11, 15.18, 15.19_
 
-  - [~] 12.2 Build the audit report view
+  - [x] 12.2 Build the audit report view
     - `AuditReportView`: `GET /pages/{id}/audit-report` with totals status (icon and text), written/computed/difference in Rupee_Display, `suspicious_gaps`, `duplicate_lines` with occurrences linking to `/pages/{page_id}` with `scrollToRowId` state; `REPORT_NOT_AVAILABLE` shows its message and no figures; null values shown through `fmtNullable` as "not available"; "refresh reports" sends `POST /imports/{id}/audit-reports` with the optional ISO `reference_date`, failure keeps the old reports
     - Component tests: null shown as "not available" and never zero, empty lists handled, not-available state, refresh success replaces, refresh failure keeps, occurrence opens the review on the row
     - _Requirements: 15.12, 15.13, 15.14, 15.15, 15.16, 15.17_
 
-- [ ] 13. Privacy and not-found screens
-  - [~] 13.1 Build the privacy page and finish the not-found screens
+- [x] 13. Privacy and not-found screens
+  - [x] 13.1 Build the privacy page and finish the not-found screens
     - Replace `PrivacyPage` stub: exactly four items leaving the phone (Ledger server, page photo to the vision model, the WhatsApp link the shopkeeper opens, the browser speech service for voice) and a Demo Mode sends-nothing line, in three Languages, right-to-left for Urdu; replace `NotFoundPage` stub with a button to `/`
     - Namespace strings in `src/i18n/ns/privacy.ts`
     - Component tests: four list items in each Language, `dir` rtl for Urdu, not-found button navigates to `/`
     - _Requirements: 16.12, 16.13, 16.14, 17.2_
 
-- [~] 14. Checkpoint - All screens
+- [x] 14. Checkpoint - All screens
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 15. Demo Mode
@@ -372,20 +372,20 @@ Conventions for every task:
     - Negative tests: a copy of the fixture with `source` `sample_data` and a live label fails validation; a float `amount_paisa` fails
     - _Requirements: 20.15, 20.17, 20.18, 20.19, 20.21, 20.23, 20.24_
 
-  - [ ] 15.4 Implement the Demo_Store and integer FIFO balances
+  - [x] 15.4 Implement the Demo_Store and integer FIFO balances
     - `src/demo/demoFifo.ts` (mirror of `backend/app/services/balance.py`: udhaar sorted by date, amount descending, notes, source; integer addition only; days overdue from `reference_date`), `src/demo/demoStore.ts` (reducer for patch, confirm, reject, restore, link, create, confirm-all, draft, edit, discard, approve, reset; in-memory only; reset returns a deep copy of the fixture state)
-    - [~] 15.4.1 Write property test for demo balances using integer FIFO addition
+    - [x] 15.4.1 Write property test for demo balances using integer FIFO addition
       - **Property 32: Demo balances use integer FIFO addition**
       - **Validates: Requirements 20.20**
-    - [~] 15.4.2 Write property test that store reset restores the recorded state
+    - [x] 15.4.2 Write property test that store reset restores the recorded state
       - **Property 33: Demo store reset restores the recorded state**
       - **Validates: Requirements 20.10**
     - _Requirements: 20.9, 20.10, 20.20_
 
-  - [ ] 15.5 Implement the Demo_Adapter transport
+  - [~] 15.5 Implement the Demo_Adapter transport
     - `src/demo/demoTransport.ts`: route table over the Demo_Store returning Backend-shaped `Response` objects and Backend-shaped errors (`ROW_ALREADY_CONFIRMED`, `ROW_INCOMPLETE` with `missing_fields`, `REMINDER_NOT_DRAFT`, ...) copied from the fixture's recorded `errors`; image paths resolve to bundled assets; edits validated like the Backend (integer paisa, entry type, ISO date)
     - Unit tests: every endpoint the screens use is handled, unhandled routes throw, no network call is made
-    - [~] 15.5.1 Write property test that demo responses keep the live shapes
+    - [-] 15.5.1 Write property test that demo responses keep the live shapes
       - **Property 34: Demo responses keep the live shapes**
       - **Validates: Requirements 20.5, 20.20**
     - _Requirements: 20.5, 20.6, 20.9, 20.20_
