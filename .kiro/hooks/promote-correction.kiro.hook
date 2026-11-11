@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Promote correction to reader regression",
+  "description": "When a new correction JSON appears in backend/corrections/, add it as a reader regression test and append a steering rule if the same digit mistake appears 3+ times.",
+  "version": "1",
+  "when": {
+    "type": "fileCreated",
+    "patterns": ["backend/corrections/*.json"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A new reviewer correction was saved in backend/corrections/. From the repo root run: backend/.venv/bin/python backend/scripts/promote_corrections.py\n\nIt (1) copies the crop PNG named by crop_file into backend/tests/reader_regressions/crops/ and writes backend/tests/reader_regressions/test_reg_<id>.py (a live pytest that feeds the crop to the reader and expects corrected_value; skipped when GEMINI_API_KEY is not set), and (2) appends a rule to .kiro/steering/urdu-and-numbers.md when the same digit mistake (for example Urdu 7 read as 2) appears in 3 or more corrections. Then run: cd backend && .venv/bin/python -m pytest tests/test_reader_regressions_valid.py -q\n\nReport what was created. Do not edit generated regression files by hand, never print GEMINI_API_KEY, and do not call the live Gemini API."
+  }
+}
