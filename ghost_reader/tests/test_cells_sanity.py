@@ -27,7 +27,8 @@ def test_failed_parse_keeps_raw_text():
 def test_date_enum_text():
     assert normalise_cell(Raw(text="2024-11-05", confidence="medium"), DATE).value == "2024-11-05"
     assert normalise_cell(Raw(text="jama", confidence="high"), ENUM).value == "jama"
-    assert normalise_cell(Raw(text="Jama", confidence="high"), ENUM).unclear
+    assert normalise_cell(Raw(text="Jama", confidence="high"), ENUM).value == "jama"
+    assert normalise_cell(Raw(text="jamaa", confidence="high"), ENUM).unclear
     blank = normalise_cell(Raw(text="  ", confidence="high"), TEXT)
     assert blank.unclear and blank.raw_text == "  "
     assert normalise_cell(Raw(text=" doodh ", confidence="high"), TEXT).value == " doodh "

@@ -44,6 +44,7 @@ class Column(BaseModel):
     name: str = Field(min_length=1, max_length=64)
     type: ColumnType
     values: list[str] | None = None
+    aliases: dict[str, list[str]] | None = None
     default: PaisaDefault | None = None
     example: PaisaDefault | None = None
 
@@ -54,6 +55,8 @@ class Column(BaseModel):
             problems.extend(self._enum_problems())
         elif self.values is not None:
             problems.append((("values",), f"column '{self.name}': 'values' is only allowed for enum columns"))
+        if self.type is not ColumnType.ENUM and self.aliases is not None:
+            problems.append((("aliases",), f"column '{self.name}': 'aliases' is only allowed for enum columns"))
         if self.type is not ColumnType.INTEGER_MONEY:
             for field in ("default", "example"):
                 if getattr(self, field) is not None:
@@ -76,7 +79,53 @@ class Column(BaseModel):
             if v in seen:
                 out.append((("values", str(i)), f"column '{self.name}': duplicate enum value '{v}'"))
             seen.add(v)
+        out.extend(self._alias_problems(vals))
         return out
+
+    def _alias_problems(self, vals: list[str]) -> list[tuple[tuple[str, ...], str]]:
+        if not self.aliases:
+            return []
+        out: list[tuple[tuple[str, ...], str]] = []
+        value_keys = {enum_match_key(v): v for v in vals}
+        owners: dict[str, str] = {}
+        for value, words in self.aliases.items():
+            if value not in vals:
+                out.append((("aliases", value), f"column '{self.name}': alias key '{value}' is not an allowed value"))
+                continue
+            for word in words:
+                problem = self._alias_problem(value, word, value_keys, owners)
+                if problem:
+                    out.append((("aliases", value), problem))
+        return out
+
+    def _alias_problem(
+        self, value: str, word: str, value_keys: dict[str, str], owners: dict[str, str]
+    ) -> str | None:
+        if not 1 <= len(word) <= 64:
+            return f"column '{self.name}': alias '{word}' must be 1 to 64 characters"
+        key = enum_match_key(word)
+        other = value_keys.get(key)
+        if other is not None and other != value:
+            return f"column '{self.name}': alias '{word}' of '{value}' matches the allowed value '{other}'"
+        if key in owners:
+            return f"column '{self.name}': alias '{word}' is repeated (already an alias of '{owners[key]}')"
+        owners[key] = value
+        return None
+
+    def enum_lookup(self) -> dict[str, str]:
+        """Enum_Match_Key -> allowed value, from values and aliases. Ambiguous keys are left out."""
+        found: dict[str, set[str]] = {}
+        for v in self.values or []:
+            found.setdefault(enum_match_key(v), set()).add(v)
+        for v, words in (self.aliases or {}).items():
+            for w in words:
+                found.setdefault(enum_match_key(w), set()).add(v)
+        return {k: next(iter(vs)) for k, vs in found.items() if k and len(vs) == 1}
+
+
+def enum_match_key(text: str) -> str:
+    """Enum_Match_Key: surrounding whitespace removed, then casefolded."""
+    return text.strip().casefold()
 
 
 def _rule_error(

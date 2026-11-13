@@ -131,7 +131,10 @@ describe("demoTransport errors", () => {
     const incomplete = await apiError(rows.confirmRow(PAGE, rowAt(1)));
     expect(incomplete.error_code).toBe("ROW_INCOMPLETE");
     expect(incomplete.http_status).toBe(422);
-    expect(incomplete.missing_fields).toEqual(["date", "customer"]);
+    // The Backend's recorded missing fields: with the page year given, only the customer.
+    const recordedMissing = fx.rows.find((r) => r.line_number === 1)!.missing_fields;
+    expect(recordedMissing).toContain("customer");
+    expect(incomplete.missing_fields).toEqual(recordedMissing);
     expect(incomplete.message).toBe(fx.errors.ROW_INCOMPLETE.body.message);
 
     const badDate = await apiError(rows.patchRow(PAGE, rowAt(1), { date: "kal" }));

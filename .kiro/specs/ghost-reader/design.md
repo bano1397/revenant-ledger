@@ -232,6 +232,15 @@ Validation order in `validate_schema_yaml`:
 
 Money-column rule: with exactly one money column, `total_of` is optional and defaults to that column. With more than one, `total_of` must name a money column (Req 9.9).
 
+#### Enum aliases (written words for enum values)
+
+- **Field.** `Column.aliases: dict[str, list[str]] | None = None`. Enum columns only; `aliases` on any other Column_Type is a validation error naming the column (Req 1.13). Every key must be one of `column.values`; each alias is 1 to 64 characters (Req 1.12).
+- **Match key.** `_match_key(s) = s.strip().casefold()`. A `model_validator` rejects an alias whose key repeats any other alias of the same column (across all values), or equals the key of a different allowed value. An alias equal to its own value is allowed. Errors are collected with the other validators, path `columns.N.aliases.<value>` (Req 1.8, 1.12).
+- **YAML.** `dump_schema_yaml` writes `aliases` only when set, so schemas without aliases serialise unchanged and the round-trip (Req 1.9) keeps aliases, including Urdu script.
+- **Cells.** `cells._parse_value` for enum builds a lookup `{_match_key(v): v for v in values} ∪ {_match_key(a): v for v, as in aliases for a in as}` and returns the allowed value for `_match_key(text)`, or `None` (unclear, `low`). A mapped cell keeps the reader's confidence (after the Req 5.5 check) and sets `raw_text` to the text exactly as returned, so the host can show what was written (Req 5.4, 5.9). The `unclear == (value is None)` invariant is unchanged; `raw_text` may now be non-null on a clear enum cell.
+- **Prompt.** `build_prompt` adds the schema `description` (when present) and, per enum value, a line such as `udhaar — written as: udhaar, udhar, baqi, …`. The instruction to copy each value exactly as written stays; the model is not asked to map words (Req 3.16).
+- **khata.yaml.** Entry type aliases as listed in Req 11.10. `diya` is deliberately absent because it is ambiguous, so it stays unclear (Req 11.11).
+
 ### PageReader, RawPage (`readers/base.py`)
 
 ```python
@@ -320,6 +329,7 @@ Pipeline use: if `RawRow.box_2d` is not `None`, `raw_box = box_2d_to_bbox(row.bo
 
 - No reading, or `text is None` → `Cell(value=None, unclear=True, confidence="low", raw_text=raw.text)` (Req 5.3, 5.8).
 - Type-specific parse: money via `parse_money_text`, date via `parse_date_text`, enum via exact membership in `column.values`, text passes through (blank after strip counts as no reading). A failed parse → unclear, `low` (Req 5.4, 5.6, 2.7).
+- Enum aliases: see "Enum aliases" under `schema.py`; enum matching uses the strip + casefold key against values and aliases (Req 5.9).
 - Confidence: kept only if exactly `"high"`, `"medium"` or `"low"` (case-sensitive); otherwise `low`, with value and unclear flag unchanged (Req 5.5). Unclear cells are always forced to `low`.
 - `raw_text` is set on every unclear cell to the exact text the reader returned, or `None`.
 - Invariant: `unclear == (value is None)`.

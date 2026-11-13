@@ -21,7 +21,7 @@ from pydantic import ValidationError
 from ghost_reader.config import resolve_model
 from ghost_reader.errors import ConfigError, ReadError
 from ghost_reader.readers.base import RawPage
-from ghost_reader.schema import ColumnType, RegisterSchema
+from ghost_reader.schema import Column, ColumnType, RegisterSchema
 
 KEY_ENV_VAR = "GEMINI_API_KEY"
 _CONFIDENCES = ["high", "medium", "low"]
@@ -46,22 +46,35 @@ def detect_mime(data: bytes) -> str:
     return "image/jpeg"
 
 
+def _column_lines(col: Column) -> list[str]:
+    desc = f"- {col.name} (type: {col.type.value})"
+    if col.type is not ColumnType.ENUM or not col.values:
+        return [desc]
+    out = [desc + " allowed values: " + ", ".join(col.values)]
+    for value in col.values:
+        words = (col.aliases or {}).get(value)
+        if words:
+            out.append(f"  - {value}: written as: " + ", ".join(words))
+    return out
+
+
 def build_prompt(schema: RegisterSchema) -> str:
     """Build the instruction text for one schema."""
     lines = [
         f"You are reading a photo of a handwritten register page: {schema.name}.",
         "Return one row per written line, top to bottom, as JSON.",
-        "Columns:",
     ]
+    if schema.description:
+        lines.append(f"About this register: {schema.description}")
+    lines.append("Columns:")
     for col in schema.columns:
-        desc = f"- {col.name} (type: {col.type.value})"
-        if col.type is ColumnType.ENUM and col.values:
-            desc += " allowed values: " + ", ".join(col.values)
-        lines.append(desc)
+        lines.extend(_column_lines(col))
     if schema.language_hints:
         langs = ", ".join(h.value for h in schema.language_hints)
         lines.append(f"The page may be written in: {langs}.")
     lines += [
+        "For enum columns too, return the word exactly as written on the page. Do not translate it "
+        "into an allowed value; the mapping is done after reading.",
         "For every cell return `text` exactly as written and `confidence` of high, medium or low.",
         "If anything is unreadable or missing, return null for it. NEVER guess or invent a value.",
         "Money amounts: return the text as written, in rupees. Do not convert or add units.",

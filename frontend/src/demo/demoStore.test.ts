@@ -32,6 +32,11 @@ const HAMZA = byName("Hamza");
 const AYESHA = byName("Ayesha");
 const IMRAN = byName("Imran");
 const rowAt = (line: number) => fx.rows.find((r) => r.line_number === line)!.row_id;
+// The Backend's own `missing_fields` for a recorded row. With the page year given,
+// dates resolve and only the unresolved customer may be missing.
+const recordedMissing = (line: number) => fx.rows.find((r) => r.line_number === line)!.missing_fields;
+const skipReason = (line: number) =>
+  recordedMissing(line).some((m) => m !== "customer") ? "ROW_INCOMPLETE" : "CUSTOMER_UNRESOLVED";
 
 function ok<T>(outcome: DemoOutcome): T {
   if (!outcome.ok) throw new Error(`expected success, got ${outcome.error.error_code}`);
@@ -81,9 +86,10 @@ describe("Demo_Store row actions", () => {
     const store = createDemoStore(fx);
     const before = store.getState();
     const outcome = store.dispatch({ type: "confirmRow", rowId: rowAt(1) });
+    expect(recordedMissing(1)).toContain("customer");
     expect(outcome).toEqual({
       ok: false,
-      error: { error_code: "ROW_INCOMPLETE", status: 422, detail: { missing_fields: ["date", "customer"] } },
+      error: { error_code: "ROW_INCOMPLETE", status: 422, detail: { missing_fields: recordedMissing(1) } },
     });
     expect(store.getState()).toBe(before);
   });
@@ -194,11 +200,11 @@ describe("Demo_Store row actions", () => {
     expect(ok(res)).toEqual({
       confirmed: [rowAt(4)],
       skipped: [
-        { row_id: rowAt(1), reason: "ROW_INCOMPLETE" },
+        { row_id: rowAt(1), reason: skipReason(1) },
         { row_id: rowAt(2), reason: "CUSTOMER_UNRESOLVED" },
-        { row_id: rowAt(3), reason: "ROW_INCOMPLETE" },
-        { row_id: rowAt(5), reason: "ROW_INCOMPLETE" },
-        { row_id: rowAt(6), reason: "ROW_INCOMPLETE" },
+        { row_id: rowAt(3), reason: skipReason(3) },
+        { row_id: rowAt(5), reason: skipReason(5) },
+        { row_id: rowAt(6), reason: skipReason(6) },
       ],
       confirmed_count: 1,
       skipped_count: 5,

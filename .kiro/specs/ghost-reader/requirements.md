@@ -9,7 +9,9 @@ Note (not a requirement): in day-1 testing with the default model, amounts on Ur
 ## Glossary
 
 - **Ghost_Reader**: The Python package `ghost_reader/` that turns a page image and a Register_Schema into Proposed_Rows.
-- **Register_Schema**: A YAML document describing a register: its name, columns, column types, allowed enum values, optional written-total column, and language hints.
+- **Register_Schema**: A YAML document describing a register: its name, columns, column types, allowed enum values, optional Enum_Aliases per allowed enum value, optional written-total column, and language hints.
+- **Enum_Alias**: A written word, declared in a Register_Schema for one allowed value of an `enum` column, that the Ghost_Reader maps to that allowed value (for example `credit` for `udhaar`). Each Enum_Alias is 1 to 64 characters long.
+- **Enum_Match_Key**: The form of a text used for enum matching: the text with surrounding whitespace removed, then casefolded (Python `str.strip()` then `str.casefold()`).
 - **Schema_Validator**: The component of Ghost_Reader that parses and validates a Register_Schema.
 - **Column_Type**: One of `text`, `integer_money`, `date`, `enum`.
 - **Language_Hint**: One of `urdu`, `roman_urdu`, `english`, declared in a Register_Schema.
@@ -59,6 +61,8 @@ Note (not a requirement): in day-1 testing with the default model, amounts on Ur
 9. FOR ALL valid Register_Schema objects, parsing the serialised YAML, then serialising, then parsing again SHALL produce a Register_Schema equal to the first parsed object (round-trip property), including Urdu-script column names and enum values.
 10. THE Register_Schema SHALL provide a serialiser that writes a Register_Schema object to YAML that the Schema_Validator accepts without errors.
 11. IF a YAML document is empty, larger than 100 KB, or its top level is not a mapping, THEN THE Schema_Validator SHALL reject it with an error stating which of these conditions applies and SHALL produce no Register_Schema object.
+12. WHERE an enum column declares aliases, THE Schema_Validator SHALL accept the aliases only as a mapping from allowed values of that column to lists of Enum_Aliases, each 1 to 64 characters long, in which no two Enum_Aliases of the column (across all of its allowed values) share an Enum_Match_Key and no Enum_Alias shares an Enum_Match_Key with an allowed value other than the one it is declared for, and SHALL otherwise reject the Register_Schema with an error naming the column and the offending alias or key and produce no Register_Schema object.
+13. IF a column whose Column_Type is not `enum` declares aliases, THEN THE Schema_Validator SHALL reject the Register_Schema with an error naming the column and SHALL produce no Register_Schema object.
 
 ### Requirement 2: Money columns store integer paisa
 
@@ -97,6 +101,7 @@ Note (not a requirement): in day-1 testing with the default model, amounts on Ur
 13. IF an explicit model argument or `GHOST_READER_MODEL` is unset, empty, or only whitespace, THEN THE Model_Resolver SHALL skip that level and use the next level.
 14. THE Ghost_Reader SHALL define the default model name in exactly one place in the source tree, and every other source file SHALL reference that definition.
 15. THE Read_Result SHALL record the model name used for the read in an optional `model` field, containing the name only and never an API key.
+16. WHEN the Gemini_Reader sends a request, THE Gemini_Reader SHALL also include in the prompt the Register_Schema description and, for each allowed enum value, its declared Enum_Aliases, and SHALL still ask the model to return each enum text exactly as written on the page, so that the mapping from written text to allowed value is done by the Ghost_Reader (Requirement 5, criterion 9) and not by the model. This criterion extends criterion 6.
 
 ### Requirement 4: Image input handling
 
@@ -126,6 +131,7 @@ Note (not a requirement): in day-1 testing with the default model, amounts on Ur
 6. IF a Page_Reader returns a date text that the Date_Parser cannot convert to an ISO 8601 date (`YYYY-MM-DD`), THEN THE Ghost_Reader SHALL set the Unclear flag to true, set the value to null, and set the Confidence to `low`.
 7. WHEN the Ghost_Reader returns a Cell with the Unclear flag set to true, THE Ghost_Reader SHALL include in that Cell a `raw_text` field containing the exact text the Page_Reader returned for that Cell, or null if the Page_Reader returned no text.
 8. IF the Page_Reader returns no reading for a Cell, THEN THE Ghost_Reader SHALL set the value to null, set the Unclear flag to true, set the Confidence to `low`, and SHALL NOT fill any default value.
+9. WHEN a Page_Reader returns an enum text whose Enum_Match_Key equals the Enum_Match_Key of an allowed value of the column or of one of that value's declared Enum_Aliases, THE Ghost_Reader SHALL set the value to that allowed value, keep the Confidence the Page_Reader returned (subject to criterion 5), and set `raw_text` to the text exactly as the Page_Reader returned it. Any other enum text stays Unclear, null and `low` under criterion 4. This criterion refines criterion 4.
 
 ### Requirement 6: Date parsing
 
@@ -221,6 +227,8 @@ Note (not a requirement): in day-1 testing with the default model, amounts on Ur
 7. WHEN the Schema_Validator validates each Bundled_Schema, THE Schema_Validator SHALL report zero errors for both `khata.yaml` and `milk_register.yaml`.
 8. WHEN the list-Bundled_Schemas operation is invoked, THE Ghost_Reader SHALL return one item per Bundled_Schema (2 items), each containing its name and a non-empty description of at most 200 characters.
 9. IF a Bundled_Schema file is missing or fails Schema_Validator validation when the list-Bundled_Schemas operation is invoked, THEN THE Ghost_Reader SHALL omit that schema from the list, return an error indication that names the affected schema, and still return the remaining valid Bundled_Schemas.
+10. THE Bundled_Schema `khata.yaml` SHALL declare on the entry type column exactly these Enum_Aliases: for `udhaar`: `udhaar`, `udhar`, `baqi`, `baaki`, `qarz`, `credit`, `due`, `ادھار`; for `jama`: `jama`, `wusool`, `wasool`, `mila`, `ada`, `paid`, `payment`, `received`, `cash`, `جمع`. This criterion extends criterion 2.
+11. IF a Page_Reader returns the entry type text `diya` (in any letter case, with or without surrounding whitespace) for a `khata.yaml` read, THEN THE Ghost_Reader SHALL mark the entry type Cell Unclear with a null value and Confidence `low`, because `diya` ("gave") is ambiguous between credit given and payment and is deliberately declared as an Enum_Alias of neither `udhaar` nor `jama`.
 
 ### Requirement 12: MCP server tools
 

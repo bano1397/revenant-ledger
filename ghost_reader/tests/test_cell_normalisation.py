@@ -15,7 +15,7 @@ _LEVELS = {"high", "medium", "low"}
 
 
 # Feature: ghost-reader, Property 8
-# **Validates: Requirements 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8**
+# **Validates: Requirements 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9**
 @given(raw=raw_cells(), column=columns(), year=_YEARS)
 def test_cell_normalisation_is_consistent(raw, column, year):
     cell = normalise_cell(raw, column, year)
@@ -33,9 +33,12 @@ def test_cell_normalisation_is_consistent(raw, column, year):
         return
 
     if column.type is ColumnType.ENUM:
-        assert (cell.value is None) == (text not in column.values)
+        key = text.strip().casefold()
+        matches = {v for v in column.values if v.strip().casefold() == key and key}
+        expected = text if text in column.values else (next(iter(matches)) if len(matches) == 1 else None)
+        assert cell.value == expected
         if cell.value is not None:
-            assert cell.value == text
+            assert cell.raw_text == text
     elif column.type is ColumnType.INTEGER_MONEY:
         paisa = parse_money_text(text).paisa
         assert cell.value == paisa

@@ -6,7 +6,7 @@ from typing import Any, Protocol
 from ghost_reader.dates import parse_date_text
 from ghost_reader.models import Cell
 from ghost_reader.money import parse_money_text
-from ghost_reader.schema import Column, ColumnType
+from ghost_reader.schema import Column, ColumnType, enum_match_key
 
 _CONFIDENCES = ("high", "medium", "low")
 
@@ -22,13 +22,19 @@ def _unclear(raw_text: str | None) -> Cell:
     return Cell(value=None, confidence="low", unclear=True, raw_text=raw_text)
 
 
+def _match_enum(text: str, column: Column) -> str | None:
+    if column.values is not None and text in column.values:
+        return text
+    return column.enum_lookup().get(enum_match_key(text))
+
+
 def _parse_value(text: str, column: Column, default_year: int | None) -> str | int | None:
     if column.type is ColumnType.INTEGER_MONEY:
         return parse_money_text(text).paisa
     if column.type is ColumnType.DATE:
         return parse_date_text(text, default_year).iso
     if column.type is ColumnType.ENUM:
-        return text if column.values is not None and text in column.values else None
+        return _match_enum(text, column)
     return text if text.strip() else None
 
 
@@ -50,4 +56,5 @@ def normalise_cell(raw: RawCellLike | None, column: Column, default_year: int | 
     if value is None:
         return _unclear(text)
     confidence = _clean_confidence(getattr(raw, "confidence", None))
-    return Cell(value=value, confidence=confidence, unclear=False, raw_text=None)  # type: ignore[arg-type]
+    raw_text = text if column.type is ColumnType.ENUM else None
+    return Cell(value=value, confidence=confidence, unclear=False, raw_text=raw_text)  # type: ignore[arg-type]

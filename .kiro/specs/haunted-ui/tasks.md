@@ -349,7 +349,7 @@ Conventions for every task:
 - [x] 14. Checkpoint - All screens
   - Ensure all tests pass, ask the user if questions arise.
 
-- [x] 15. Demo Mode
+- [ ] 15. Demo Mode
   - [x] 15.1 Write the Fixture_Recorder script with live and sample-data modes
     - `frontend/scripts/record-demo-fixture.py`, run from the repository root with `backend/.venv/bin/python frontend/scripts/record-demo-fixture.py --photo test_data/page3_english.png --yes-fictional`
     - Isolation: set `DATABASE_URL`, `PAGE_IMAGE_DIR`, `CORRECTIONS_DIR` to a fresh temp directory before importing `app`; use `fastapi.testclient.TestClient(app)`; never touch the real database
@@ -396,6 +396,29 @@ Conventions for every task:
     - Invalid fixture: show the "sample could not be loaded" Error_Screen, keep Demo Mode off and the capture buttons usable
     - Component tests (REQUIRED): sample button visible with and without `VITE_DEMO_MODE`; Demo_Badge on each of the six screens in each of the three Languages with no close control; "Exit demo" turns Demo Mode off, empties the store and returns to `/`; confirm, edit and reminder approve send 0 `fetch` calls and leave `localStorage` unchanged; "send on WhatsApp" opens the dialog, opens no `wa.me` link and calls no `navigator.share`; Ink_Lift plays on the sample page and is skipped under Reduced_Motion; `VITE_DEMO_MODE` values other than `true` start with Demo Mode off; a `sample_data` fixture shows "sample data" wording; invalid fixture path
     - _Requirements: 20.1, 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.10, 20.11, 20.12, 20.13, 20.14, 20.20, 20.21, 20.22, 20.23, 20.24, 20.25, 16.14_
+
+  - [x] 15.7 Make the Fixture_Recorder live-read timeout honour READER_TIMEOUT_SECONDS
+    - In `frontend/scripts/record-demo-fixture.py` (recorder only, no Backend change): read `READER_TIMEOUT_SECONDS`; unset or blank gives 90 seconds; a set value that is not a finite number > 0 stops the run with a `RecorderError` naming the variable (the Backend would otherwise silently use its 60 s default)
+    - Live mode only: set the chosen value in the recorder process environment before the sandbox starts, so `backend/app/config.py` (read per request) passes it to `GeminiReader(timeout_s=...)`
+    - Print `live timeout: <N>s (from READER_TIMEOUT_SECONDS or the default)` next to the existing live-model line; mention the variable and its 90 s default in the module docstring and `--help`
+    - Tests (no Gemini call): unset, blank, valid and invalid values; the `--help` Vitest test still passes
+    - _Requirements: 20.15, 20.16_
+
+  - [x] 15.8 Find and fix "the earlier-history page produced no confirmed entry" with real Gemini output
+    - Symptom: with `READER_TIMEOUT_SECONDS=120` the live read of `test_data/page3_english.png` succeeds, then `record()` stops with "the earlier-history page produced no confirmed entry" after `POST /pages/{id}/confirm-all`
+    - Find the root cause from the Backend rules (`backend/app/services/row_rules.py`: confirm-all skips rows with ROW_INCOMPLETE, CUSTOMER_UNRESOLVED, UNCLEAR_FIELD, or LOW_CONFIDENCE when amount, type or date is not `high`); a live read can give `medium`/`low` confidence or unclear fields that the recorded sample outputs never had
+    - Fix the recorder so it works with real Gemini output through the real endpoints only, never inventing or editing a value: e.g. confirm each complete history row with `POST /pages/{id}/rows/{row_id}/confirm` (the per-row confirm a shopkeeper does after review) instead of relying on confirm-all eligibility; rows that are incomplete or unclear stay unconfirmed
+    - When a step fails, the error names the step and gives details without any secret or customer value beyond what the fixture already holds: for the history page, per row the line number, `missing_fields`, unclear field names, confidences, link status and the confirm-all skip reason or confirm error code
+    - Test (REQUIRED, no Gemini call, runs in an existing suite such as `backend/tests` with `backend/.venv`): drive the recorder's `record()` against the in-process Backend with the existing `FakeReaderFactory` and a reader output shaped like a real live read (e.g. `medium` confidence on amount/type/date, one unclear field, all built with the existing `backend/tests/helpers` builders) and assert the history page now gives confirmed entries; also assert that a page with no confirmable row fails with a message naming the step and the per-row reasons
+    - _Requirements: 20.15, 20.17, 20.18_
+  - [-] 15.9 Re-record the Demo_Fixture with a live read after the entry-type word mapping
+    - Depends on ghost-reader task 16.1
+    - From the repository root, load the operator's environment from `.env` without printing it (`set -a; . ./.env; set +a`), set `READER_TIMEOUT_SECONDS=120` if it is not already set, and run `backend/.venv/bin/python frontend/scripts/record-demo-fixture.py --photo test_data/page3_english.png --yes-fictional`; never print, log or copy the key
+    - Accept whichever result the recorder gives. If it fails loudly, report its full message (step and per-row reasons) to the user and do not edit any value or the fixture by hand
+    - If it writes a fixture: run `npm run check:contract`, then the full frontend suite and `tsc`. Where frontend tests hard-code values from the old fixture (customer names, balances, dates, row counts, missing fields), change them to read the values from the fixture. Do not change the fixture to fit the tests
+    - Update the "Fixture source used" line in the Notes section of this file: source, label, recording date, reader model
+    - Outcome: re-record stopped (no 'unclear' field); the committed live_gemini fixture (gemini-3.8-flash, 2026-11-11) was kept by the operator's decision
+    - _Requirements: 20.15, 20.17, 20.18_
 
 - [x] 16. Checkpoint - Demo Mode
   - Ensure all tests pass, ask the user if questions arise.
@@ -448,7 +471,7 @@ Conventions for every task:
 ## Notes
 
 - Delivery_Rule: no test task is optional. Do not skip any sub-task named "Write ... test" or any "Component tests" bullet.
-- Fixture source used: source `sample_data`, source label "sample data", recorded on 2026-11-11, reader model `primary-test-model`. Fallback ran: the live Gemini read of `test_data/page3_english.png` failed with `READER_NOT_CONFIGURED` (no `GEMINI_API_KEY` in the environment), so the real Backend ran in-process with the existing FakeReader on `test_data/page3_english.png`, using the recorded output `test_data/day1_results.json` (6 rows, 3 customers, 6 entries; `page.arithmetic` is null because the recorded output has no written total). Fixture passed the recorder's `--dry-check`; `npm run check:contract` deferred to task 2.6 because `frontend/scripts/check-fixture-contract.py` does not exist yet.
+- Fixture source used: source `live_gemini`, source label "live Gemini read", recorded on 2026-11-11, reader model `gemini-3.8-flash`; no fallback ran. A re-record with `gemini-3.5-flash-lite` (after the entry-type word mapping, ghost-reader task 16.1) read the page but gave no unclear field, so the recorder wrote nothing and this fixture was kept (task 15.9).
 - Lighthouse scores and date: measured on 2026-11-11 with `npm run lighthouse` (accessibility only, mobile 360x640, Mock_Backend on 8787, preview on 3000); the script exited 0 and no fixes were needed. Copied into the README by task 19.1.
 
   | Screen | Language | Score |

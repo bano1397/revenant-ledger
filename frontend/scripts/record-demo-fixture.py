@@ -14,7 +14,13 @@ corrections directory. The real database is never touched.
 
 Mode 1, live: the photo is read by Gemini through the Backend. The key comes
 from the ``GEMINI_API_KEY`` environment variable only and is never written to
-any file, header or log.
+any file, header or log. The model comes from ``GEMINI_MODEL`` (default
+``gemini-3.5-flash-lite``) and is passed to the Backend's reader as
+``GHOST_READER_MODEL``. The live-read timeout comes from
+``READER_TIMEOUT_SECONDS`` (default 90 seconds; a set value must be a finite
+number greater than 0, otherwise the run stops). The recorder sets it in its own
+process environment before the Backend starts, so the Backend's reader uses it
+instead of the Backend's 60-second default.
 
 Mode 2, fallback: when the live read fails (busy, rate limited, unavailable,
 unreachable, timeout, not configured, or no key), the same real Backend runs
@@ -27,13 +33,15 @@ mechanically and writes no value of its own. The fixture is then labelled
 
 Every value in the fixture is a Backend response. The only values the script
 supplies are request inputs (the placeholder phone ``0000000000``, language,
-the upload year of the "earlier history" page, and the deliberate error calls).
+the upload years of the demo page and the "earlier history" page, and the
+deliberate error calls).
 """
 from __future__ import annotations
 
 import argparse
 import datetime as dt
 import json
+import math
 import os
 import re
 import sys
@@ -50,6 +58,17 @@ DEFAULT_FIXTURE = REPO_ROOT / "frontend" / "src" / "demo" / "fixtures" / "demo-f
 DEFAULT_ASSETS = REPO_ROOT / "frontend" / "src" / "demo" / "assets"
 
 SAMPLE_PAGE_KEY = "page3_english"
+# Live-read model: GEMINI_MODEL from the environment, else this default. It is
+# handed to the Backend's reader through GHOST_READER_MODEL (Mode 1 only).
+MODEL_ENV_VAR = "GEMINI_MODEL"
+DEFAULT_RECORDER_MODEL = "gemini-3.5-flash-lite"
+READER_MODEL_ENV_VAR = "GHOST_READER_MODEL"
+# Live-read timeout: READER_TIMEOUT_SECONDS from the environment, else this
+# default. Set in the recorder process before the Backend starts (Mode 1 only).
+TIMEOUT_ENV_VAR = "READER_TIMEOUT_SECONDS"
+DEFAULT_RECORDER_TIMEOUT_SECONDS = 90.0
+# The shopkeeper's optional Year field for the demo page: its heading says "Sept 2026".
+DEMO_PAGE_YEAR = 2026
 PLACEHOLDER_PHONE = "0000000000"  # Requirement 20.21
 LIVE_LABEL = "live Gemini read"
 SAMPLE_LABEL = "sample data"
@@ -339,13 +358,72 @@ def upload(sandbox: Sandbox, photo: Path, year: int | None, duplicate: bool, lab
     return response.json()
 
 
+STEP_DEMO = "step 1 (demo page)"
+STEP_HISTORY = "step 2 (earlier-history page)"
+STEP_SETTINGS = "step 3 (reminder settings)"
+STEP_REMINDER = "step 4 (reminder)"
+STEP_ERRORS = "step 5 (deliberate error calls)"
+STEP_FINAL = "step 6 (final state)"
+
+
+def _row_diagnosis(row: dict[str, Any], outcome: str) -> str:
+    """One line per row for a failure message: no value, only names, flags and codes."""
+    fields = row["fields"]
+    unclear = [name for name in _ROW_FIELDS if fields[name]["unclear"]]
+    confidences = ", ".join(f"{name}={fields[name]['confidence']}" for name in _ROW_FIELDS)
+    return (
+        f"line {row['line_number']}: status={row['status']}, "
+        f"missing_fields={row['missing_fields']}, unclear={unclear}, "
+        f"confidence({confidences}), link_status={row['customer_link']['link_status']}, "
+        f"eligible_for_confirm_all={row['eligible_for_confirm_all']}, confirm: {outcome}"
+    )
+
+
+def _confirm_row(client: Any, page_id: str, row: dict[str, Any]) -> tuple[bool, str]:
+    """Confirm one reviewed row the way the shopkeeper does; return (confirmed, outcome)."""
+    if row["status"] != "proposed":
+        return False, f"not attempted (status {row['status']})"
+    if not row["complete"]:
+        return False, "not attempted (incomplete)"
+    response = client.post(f"/pages/{page_id}/rows/{row['row_id']}/confirm")
+    if response.status_code == 200:
+        return True, "confirmed"
+    return False, f"{response.status_code} {_code(response)}".strip()
+
+
+def confirm_history_rows(client: Any, page_id: str) -> list[str]:
+    """Per-row confirm of every complete `proposed` row; no value is edited.
+
+    Confirm-all is not used: it skips any row with an unclear field or a
+    non-`high` amount, type or date, which a live read often has. Incomplete
+    rows stay unconfirmed. Raises RecorderError, with per-row reasons, when no
+    row could be confirmed.
+    """
+    rows = expect(
+        client.get(f"/pages/{page_id}/rows", params={"limit": 200}),
+        f"{STEP_HISTORY}: GET rows after linking",
+    )["items"]
+    confirmed: list[str] = []
+    report: list[str] = []
+    for row in rows:
+        ok, outcome = _confirm_row(client, page_id, row)
+        if ok:
+            confirmed.append(row["row_id"])
+        report.append(_row_diagnosis(row, outcome))
+    if not confirmed:
+        raise RecorderError(
+            f"{STEP_HISTORY}: no row could be confirmed\n  " + "\n  ".join(report or ["no rows"])
+        )
+    return confirmed
+
+
 def _record_error(errors: dict, response: Any, label: str) -> None:
     if response.status_code < 400:
-        raise RecorderError(f"deliberate error call '{label}' unexpectedly succeeded")
+        raise RecorderError(f"{STEP_ERRORS}: '{label}' unexpectedly succeeded")
     body = _body(response)
     code = body.get("error_code") if isinstance(body, dict) else None
     if not code:
-        raise RecorderError(f"deliberate error call '{label}' returned no error_code")
+        raise RecorderError(f"{STEP_ERRORS}: '{label}' returned no error_code")
     errors.setdefault(code, {"status": response.status_code, "body": body})
 
 
@@ -362,18 +440,22 @@ def record(
     client = sandbox.client
     history_year = today.year - 1
 
-    # 1. The demo page: no year, so nothing is guessed.
-    demo_page = upload(sandbox, photo, None, False, "demo page")
+    # 1. The demo page, with the year the shopkeeper would type (the heading says
+    #    "Sept 2026"), so day/month dates resolve. Lantern content must still come
+    #    from the read itself (for example the overwritten "eggs 2" line).
+    demo_page = upload(sandbox, photo, DEMO_PAGE_YEAR, False, f"{STEP_DEMO}: upload")
     demo_id = demo_page["page_id"]
     gaps = lantern_gaps(demo_page["rows"])
     if gaps:
         raise LanternContentMissing(gaps)
 
-    # 2. Earlier history: read, create the named customers, link, confirm all.
-    history_page = upload(sandbox, photo, history_year, True, "earlier-history page")
+    # 2. Earlier history: read, create the named customers, link, then confirm
+    #    each complete row on its own (the shopkeeper's per-row confirm).
+    history_page = upload(sandbox, photo, history_year, True, f"{STEP_HISTORY}: upload")
     history_id = history_page["page_id"]
     history_rows = expect(
-        client.get(f"/pages/{history_id}/rows", params={"limit": 200}), "GET history rows"
+        client.get(f"/pages/{history_id}/rows", params={"limit": 200}),
+        f"{STEP_HISTORY}: GET rows",
     )["items"]
 
     customers_by_key: dict[str, dict] = {}
@@ -384,20 +466,19 @@ def record(
         key = " ".join(name.split()).casefold()
         if key not in customers_by_key:
             customers_by_key[key] = expect(
-                client.post("/customers", json={"name": name}), "POST /customers"
+                client.post("/customers", json={"name": name}),
+                f"{STEP_HISTORY}: POST /customers",
             )
         expect(
             client.post(
                 f"/pages/{history_id}/rows/{row['row_id']}/customer",
                 json={"action": "link", "customer_id": customers_by_key[key]["id"]},
             ),
-            "link history row",
+            f"{STEP_HISTORY}: link line {row['line_number']}",
         )
     if not customers_by_key:
-        raise RecorderError("the earlier-history page named no customer")
-    confirmed = expect(client.post(f"/pages/{history_id}/confirm-all", json={}), "confirm-all")
-    if confirmed["confirmed_count"] < 1:
-        raise RecorderError("the earlier-history page produced no confirmed entry")
+        raise RecorderError(f"{STEP_HISTORY}: no row names a readable customer")
+    confirm_history_rows(client, history_id)
 
     # 3. Reminder settings with the placeholder phone.
     reminder_settings: dict[str, Any] = {}
@@ -407,12 +488,13 @@ def record(
                 f"/customers/{customer['id']}/reminder-settings",
                 json={"do_not_remind": False, "phone": PLACEHOLDER_PHONE},
             ),
-            "PUT reminder-settings",
+            f"{STEP_SETTINGS}: PUT reminder-settings",
         )
 
     # 4. Reminder candidates, draft, proof, approve.
     candidates = expect(
-        client.get("/reminders/candidates", params={"limit": 200}), "GET candidates"
+        client.get("/reminders/candidates", params={"limit": 200}),
+        f"{STEP_REMINDER}: GET candidates",
     )
     chosen = next(
         (
@@ -423,22 +505,29 @@ def record(
         None,
     )
     if chosen is None:
-        raise RecorderError("no reminder candidate with a phone and a proof is available")
+        raise RecorderError(
+            f"{STEP_REMINDER}: no reminder candidate with a phone and a proof is available"
+        )
     draft = expect(
         client.post(
             "/reminders/drafts", json={"customer_id": chosen["customer_id"], "language": "urdu"}
         ),
-        "POST /reminders/drafts",
+        f"{STEP_REMINDER}: POST /reminders/drafts",
     )
     proof = client.get(f"/reminders/{draft['reminder_id']}/proof")
     if proof.status_code != 200:
-        raise RecorderError(f"GET proof answered {proof.status_code} {_code(proof)}".strip())
-    approved = expect(client.post(f"/reminders/{draft['reminder_id']}/approve"), "approve")
+        raise RecorderError(
+            f"{STEP_REMINDER}: GET proof answered {proof.status_code} {_code(proof)}".strip()
+        )
+    approved = expect(
+        client.post(f"/reminders/{draft['reminder_id']}/approve"), f"{STEP_REMINDER}: approve"
+    )
 
     # 5. Deliberate error calls (their real bodies go into `errors`).
     errors: dict[str, Any] = {}
     demo_rows = expect(
-        client.get(f"/pages/{demo_id}/rows", params={"limit": 200}), "GET demo rows"
+        client.get(f"/pages/{demo_id}/rows", params={"limit": 200}),
+        f"{STEP_ERRORS}: GET demo rows",
     )["items"]
     incomplete = next((r for r in demo_rows if not r["complete"]), None)
     if incomplete is not None:
@@ -458,7 +547,10 @@ def record(
             errors, client.patch(f"/pages/{demo_id}/rows/{first}", json=patch), label
         )
     confirmed_row = next(
-        r for r in expect(client.get(f"/pages/{history_id}/rows"), "GET rows")["items"]
+        r
+        for r in expect(
+            client.get(f"/pages/{history_id}/rows"), f"{STEP_ERRORS}: GET history rows"
+        )["items"]
         if r["status"] == "confirmed"
     )
     _record_error(
@@ -471,12 +563,15 @@ def record(
     )
 
     # 6. Final state of the demo page, assets and the rest of the ledger.
-    page_read = expect(client.get(f"/pages/{demo_id}"), "GET demo page")
-    rows = expect(client.get(f"/pages/{demo_id}/rows", params={"limit": 200}), "GET rows")["items"]
+    page_read = expect(client.get(f"/pages/{demo_id}"), f"{STEP_FINAL}: GET demo page")
+    rows = expect(
+        client.get(f"/pages/{demo_id}/rows", params={"limit": 200}), f"{STEP_FINAL}: GET rows"
+    )["items"]
     page = {**page_read, "rows": rows}  # PageWithRows shape from real responses
     matches = {
         row["row_id"]: expect(
-            client.get(f"/pages/{demo_id}/rows/{row['row_id']}/customer-matches"), "matches"
+            client.get(f"/pages/{demo_id}/rows/{row['row_id']}/customer-matches"),
+            f"{STEP_FINAL}: GET customer-matches",
         )
         for row in rows
     }
@@ -484,34 +579,40 @@ def record(
     crops: dict[str, str] = {}
     photo_response = client.get(f"/pages/{demo_id}/image")
     if photo_response.status_code != 200:
-        raise RecorderError(f"GET page image answered {photo_response.status_code}")
+        raise RecorderError(
+            f"{STEP_FINAL}: GET page image answered {photo_response.status_code}"
+        )
     photo_name = f"page-photo{photo.suffix.lower() or '.png'}"
     assets[photo_name] = photo_response.content
     for row in rows:
         crop = client.get(f"/pages/{demo_id}/rows/{row['row_id']}/crop")
         if crop.status_code != 200:
-            raise RecorderError(f"GET crop answered {crop.status_code} {_code(crop)}".strip())
+            raise RecorderError(
+                f"{STEP_FINAL}: GET crop answered {crop.status_code} {_code(crop)}".strip()
+            )
         crop_name = f"crop-{row['line_number']:02d}.png"
         assets[crop_name] = crop.content
         crops[row["row_id"]] = crop_name
     assets["reminder-proof.png"] = proof.content
 
-    entries = expect(client.get("/entries", params={"status": "confirmed"}), "GET entries")
+    entries = expect(
+        client.get("/entries", params={"status": "confirmed"}), f"{STEP_FINAL}: GET entries"
+    )
     if not entries:
-        raise RecorderError("no confirmed entry was recorded")
+        raise RecorderError(f"{STEP_FINAL}: no confirmed entry was recorded")
     latest = max(entry["entry_date"] for entry in entries)
     summary = expect(
         client.get("/summary", params={"year": latest[:4], "month": str(int(latest[5:7]))}),
-        "GET summary",
+        f"{STEP_FINAL}: GET summary",
     )
     fixture_parts = {
         "reference_date": today.isoformat(),
         "page": page,
         "rows": rows,
         "customer_matches": matches,
-        "customers": expect(client.get("/customers"), "GET customers"),
+        "customers": expect(client.get("/customers"), f"{STEP_FINAL}: GET customers"),
         "entries": entries,
-        "balances": expect(client.get("/balances"), "GET balances"),
+        "balances": expect(client.get("/balances"), f"{STEP_FINAL}: GET balances"),
         "summary": summary,
         "reminder_candidates": candidates,
         "reminder_settings": reminder_settings,
@@ -549,9 +650,43 @@ def assemble(
 # --------------------------------------------------------------------------
 # Modes
 # --------------------------------------------------------------------------
+def recorder_model() -> str:
+    """The live-read model: a non-blank GEMINI_MODEL, else the default."""
+    return os.environ.get(MODEL_ENV_VAR, "").strip() or DEFAULT_RECORDER_MODEL
+
+
+def recorder_timeout_seconds() -> float:
+    """The live-read timeout: READER_TIMEOUT_SECONDS if set, else 90 seconds.
+
+    A set value that is not a finite number greater than 0 is a RecorderError;
+    the Backend would otherwise silently fall back to its 60-second default.
+    """
+    raw = os.environ.get(TIMEOUT_ENV_VAR, "").strip()
+    if not raw:
+        return DEFAULT_RECORDER_TIMEOUT_SECONDS
+    try:
+        value = float(raw)
+    except ValueError:
+        value = math.nan
+    if not math.isfinite(value) or value <= 0:
+        raise RecorderError(
+            f"{TIMEOUT_ENV_VAR} must be a finite number of seconds greater than 0, got {raw!r}"
+        )
+    return value
+
+
+def format_seconds(value: float) -> str:
+    """``90.0`` -> ``"90"``, ``7.5`` -> ``"7.5"``."""
+    return str(int(value)) if value.is_integer() else repr(value)
+
+
 def run_live(photo: Path, today: dt.date) -> tuple[dict[str, Any], dict[str, bytes]]:
     if not os.environ.get("GEMINI_API_KEY", "").strip():
         raise LiveReadFailed("READER_NOT_CONFIGURED", "GEMINI_API_KEY is not set")
+    # The Backend's GeminiReader resolves its model from GHOST_READER_MODEL.
+    os.environ[READER_MODEL_ENV_VAR] = recorder_model()
+    # backend/app/config.py reads READER_TIMEOUT_SECONDS on every request.
+    os.environ[TIMEOUT_ENV_VAR] = format_seconds(recorder_timeout_seconds())
     with tempfile.TemporaryDirectory(prefix="ghost-khata-live-") as tmp:
         sandbox = Sandbox(Path(tmp))
         try:
@@ -626,6 +761,11 @@ def record_fixture(args: argparse.Namespace) -> int:
     if args.sample_only:
         failure = LiveReadFailed("SAMPLE_ONLY_REQUESTED", "--sample-only was given")
     else:
+        timeout_s = recorder_timeout_seconds()  # fails before any read when invalid
+        notes.append(f"live model: {recorder_model()} (from {MODEL_ENV_VAR} or the default)")
+        notes.append(
+            f"live timeout: {format_seconds(timeout_s)}s (from {TIMEOUT_ENV_VAR} or the default)"
+        )
         for photo in photos:
             try:
                 result = run_live(photo, today)
@@ -732,7 +872,9 @@ def build_parser() -> argparse.ArgumentParser:
         prog="record-demo-fixture.py",
         description=(
             "Record the Demo_Fixture from a real in-process Backend run. Tries a live Gemini "
-            "read first (GEMINI_API_KEY from the environment only); if that fails, falls back "
+            "read first (GEMINI_API_KEY from the environment only; model from GEMINI_MODEL, "
+            f"default {DEFAULT_RECORDER_MODEL}; timeout from {TIMEOUT_ENV_VAR}, default "
+            f"{format_seconds(DEFAULT_RECORDER_TIMEOUT_SECONDS)} seconds); if that fails, falls back "
             "to the existing FakeReader on test_data/page3_english.png and labels the fixture "
             "'sample data'. Run from the repository root with backend/.venv."
         ),

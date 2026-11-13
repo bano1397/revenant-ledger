@@ -60,7 +60,8 @@ amount_texts = st.one_of(
     st.sampled_from(["0", "100", "1,250", "99.50", "۱۲۰۰", "abc", "", "5000000"]),
     st.integers(min_value=1, max_value=99999).map(str),
 )
-type_texts = st.one_of(st.none(), st.sampled_from(["udhaar", "jama", "maybe", ""]))
+type_texts = st.one_of(st.none(), st.sampled_from(["udhaar", "jama", "maybe", "", "credit", " Paid ", "ادھار", "diya"])
+)
 boxes = st.one_of(
     st.none(),
     st.just("junk"),

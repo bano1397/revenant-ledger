@@ -201,10 +201,14 @@ const URDU_DIGIT = /[۰-۹]/;
 
 describe("Feature: haunted-ui, Property 12: Digit localisation and date display", () => {
   /** **Validates: Requirements 4.14, 4.15** */
-  it("fromUrduDigits(toUrduDigits(s)) equals s for any string", () => {
+  it("fromUrduDigits(toUrduDigits(s)) equals s for any string without Urdu digits", () => {
+    // A string that already holds ۰-۹ cannot round-trip: fromUrduDigits turns them into 0-9.
+    const noUrduDigits = (s: string) => !/[۰-۹]/.test(s);
     fc.assert(
       fc.property(
-        fc.oneof(fc.string(), fc.string({ unit: "grapheme" }), fc.stringMatching(/^[0-9a-z ]*$/)),
+        fc
+          .oneof(fc.string(), fc.string({ unit: "grapheme" }), fc.stringMatching(/^[0-9a-z ]*$/))
+          .filter(noUrduDigits),
         (s) => {
           expect(fromUrduDigits(toUrduDigits(s))).toBe(s);
         },

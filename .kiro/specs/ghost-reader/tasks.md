@@ -261,6 +261,17 @@ Ghost Reader is built in Python 3.12+ as a standalone package under `ghost_reade
 - [x] 15. Final checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
+- [x] 16. Map written entry-type words to udhaar / jama
+  - [x] 16.1 Add enum aliases to the schema, the cell normaliser, the prompt and khata.yaml
+    - `schema.py`: optional `aliases` on enum columns (keys must be allowed values; each alias 1 to 64 chars; no alias repeated across values after casefold+strip; an alias may not equal a different value); `aliases` on a non-enum column is an error; YAML round-trip keeps aliases
+    - `cells.py`: an enum text that, after strip + casefold, equals an allowed value or one of its aliases maps to that value, keeps the reader's confidence, and keeps the text as written in `raw_text`; any other text stays unclear/null/`low`
+    - `readers/gemini.py` `build_prompt`: include the schema description and, per enum value, its accepted written words; still ask for text exactly as written
+    - `schemas/khata.yaml`: udhaar: udhaar, udhar, baqi, baaki, qarz, credit, due, ادھار; jama: jama, wusool, wasool, mila, ada, paid, payment, received, cash, جمع. "diya" is not listed
+    - Keep the existing static tests green (the single model-literal test, the khata schema tests, description length limits); update tests that assert exact khata.yaml contents or exact prompt text
+    - Tests: "credit", " Credit ", "PAID", "wusool", "ادھار" map correctly; "diya", "gift" and "" stay unclear/low; raw_text keeps the written text; confidence kept; schema validation errors for a duplicate alias, an alias key that is not a value, and aliases on a text column; the prompt contains the description and the alias words; a Hypothesis property that any alias with random case and surrounding whitespace maps to its value
+    - Check the Backend still passes (`backend/tests`), because it uses the khata schema; Backend row views must show `raw_text` for mapped cells without breaking existing tests
+    - _Requirements: 1.12, 1.13, 3.16, 5.9, 11.10, 11.11_
+
 ## Notes
 
 - All tasks, including test tasks, are required
@@ -282,7 +293,8 @@ Ghost Reader is built in Python 3.12+ as a standalone package under `ghost_reade
     { "id": 4, "tasks": ["2.5", "3.3", "6.8", "6.10", "6.11", "8.4", "9.1", "10.1", "11.2"] },
     { "id": 5, "tasks": ["8.5", "8.6", "8.7", "9.2", "10.2", "10.3", "13.1"] },
     { "id": 6, "tasks": ["13.2", "13.3", "14.1"] },
-    { "id": 7, "tasks": ["14.2", "14.3"] }
+    { "id": 7, "tasks": ["14.2", "14.3"] },
+    { "id": 8, "tasks": ["16.1"] }
   ]
 }
 ```

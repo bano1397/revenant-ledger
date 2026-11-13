@@ -250,7 +250,7 @@ describe("Demo_Badge and chrome", () => {
   });
 
   it("only a live_gemini fixture says 'recorded from a live read'", () => {
-    const { sample_origin: _origin, ...rest } = structuredClone(rawFixture);
+    const { sample_origin: _origin, ...rest } = structuredClone(rawFixture) as typeof rawFixture & { sample_origin?: unknown };
     const live = { ...rest, source: "live_gemini", source_label: "live Gemini read" };
     renderApp({ path: "/customers", fixture: live, autoEnter: true });
     expect(badge()).toHaveTextContent(en["demo.source.live"]);
@@ -299,7 +299,7 @@ describe("changes stay in the Demo_Store", () => {
     const before = storageSnapshot();
     const row = () => card(FIRST_ROW);
 
-    // Edit: the unclear date.
+    // Edit: the date (unclear only in fixtures recorded without a page year).
     await user.click(within(row()).getByRole("button", { name: "Edit: Date" }));
     const date = within(row()).getByLabelText(en["review.field.date"]);
     await user.clear(date);

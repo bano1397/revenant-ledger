@@ -989,6 +989,30 @@
         "chatSessionId": "sess_cadb5a95-ff38-4306-ba2a-6941681ee4f7",
         "timestamp": 1794295390786
       }
+    ],
+    "16.1 Add enum aliases to the schema, the cell normaliser, the prompt and khata.yaml": [
+      {
+        "executionId": "bdc281da-50d1-46c4-ab17-51603f55ac59",
+        "chatSessionId": "sess_2fb73726-b323-4664-9d81-584cedfd7a26",
+        "timestamp": 1794558240020
+      },
+      {
+        "executionId": "bdc281da-50d1-46c4-ab17-51603f55ac59",
+        "chatSessionId": "sess_2fb73726-b323-4664-9d81-584cedfd7a26",
+        "timestamp": 1794558250451
+      },
+      {
+        "executionId": "bdc281da-50d1-46c4-ab17-51603f55ac59",
+        "chatSessionId": "sess_2fb73726-b323-4664-9d81-584cedfd7a26",
+        "timestamp": 1794559139687
+      }
+    ],
+    "16. Map written entry-type words to udhaar / jama": [
+      {
+        "executionId": "bdc281da-50d1-46c4-ab17-51603f55ac59",
+        "chatSessionId": "sess_2fb73726-b323-4664-9d81-584cedfd7a26",
+        "timestamp": 1794559139748
+      }
     ]
   }
 }
