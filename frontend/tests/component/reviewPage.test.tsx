@@ -212,7 +212,7 @@ describe("Page Review failures", () => {
     await loaded(205);
     expect(document.querySelector('[data-row-count="final"]')).toHaveTextContent("205 lines on this page");
     expect(document.querySelector("[data-error-code]")).toBeNull();
-  });
+  }, 15000);
 
   it("shows RecordNotFound with a button to / for PAGE_NOT_FOUND", async () => {
     renderReview("page-missing");

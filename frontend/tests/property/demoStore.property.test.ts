@@ -2,8 +2,14 @@ import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import type { Entry } from "../../src/api/schemas";
 import rawFixture from "../../src/demo/fixtures/demo-fixture.json";
-import { balanceRecord, fifoSummary, type FifoEntry } from "../../src/demo/demoFifo";
-import { createDemoStore, initialDemoState, type DemoAction, type DemoState } from "../../src/demo/demoStore";
+import { balanceRecord, daysOverdue, demoBalances, fifoSummary, type FifoEntry } from "../../src/demo/demoFifo";
+import {
+  createDemoStore,
+  initialDemoState,
+  selectBalances,
+  type DemoAction,
+  type DemoState,
+} from "../../src/demo/demoStore";
 import { validateFixture, type DemoFixture } from "../../src/demo/validateFixture";
 
 const RUNS = { numRuns: 150 };
@@ -134,6 +140,62 @@ describe("Feature: haunted-ui, Property 33: Demo store reset restores the record
         expect(store.getState()).toEqual(recorded);
         expect(createDemoStore(fx).getState()).toEqual(recorded);
         expect(fx).toEqual(pristine);
+      }),
+      RUNS,
+    );
+  });
+});
+
+// ------------------------------------------------------------------ demo-fixture-year-fix, Property 2
+// Preservation: balances stay the integer-paisa FIFO sum of confirmed entries. Nothing here depends on
+// the recorded years, so it passes before and after the fixture is re-recorded.
+
+const RECORDED_BALANCES: Record<string, number> = { Hamza: 45_000, Imran: 128_000, Ayesha: 0 };
+
+function expectFifoBalances(state: DemoState): void {
+  const counted = state.entries.filter((e) => e.status === "confirmed" && !e.deleted);
+  for (const b of selectBalances(state)) {
+    const own = counted.filter((e) => e.customer_id === b.customer_id);
+    const sum = (type: string) => own.filter((e) => e.entry_type === type).reduce((s, e) => s + BigInt(e.amount_paisa), 0n);
+    expect(Number.isSafeInteger(b.balance_paisa)).toBe(true);
+    expect(BigInt(b.balance_paisa)).toBe(sum("udhaar") - sum("jama"));
+    expect(Number.isSafeInteger(b.days_overdue) && b.days_overdue >= 0).toBe(true);
+    if (b.oldest_unpaid_date === null) expect(b.days_overdue).toBe(0);
+    else expect(b.days_overdue).toBe(daysOverdue(b.oldest_unpaid_date, state.reference_date));
+  }
+}
+
+describe("Feature: demo-fixture-year-fix, Property 2: Preservation - demo balances stay the FIFO sum", () => {
+  /** **Validates: Requirements 3.4, 3.5** */
+  it("recorded entries give Hamza 45000, Imran 128000, Ayesha 0 paisa for any entry order and reference date", () => {
+    const nameOf = new Map(fx.customers.map((c) => [c.id, c.name]));
+    fc.assert(
+      fc.property(
+        fc.shuffledSubarray(fx.entries, { minLength: fx.entries.length, maxLength: fx.entries.length }),
+        isoDate,
+        (shuffled, referenceDate) => {
+          const balances = demoBalances(fx.customers, shuffled, referenceDate);
+          const byName = Object.fromEntries(balances.map((b) => [nameOf.get(b.customer_id), b]));
+          for (const [name, paisa] of Object.entries(RECORDED_BALANCES)) expect(byName[name]?.balance_paisa).toBe(paisa);
+          for (const b of balances) {
+            expect(b.days_overdue >= 0).toBe(true);
+            // Days come from the reference date, and a date after it gives 0.
+            if (b.oldest_unpaid_date !== null && b.oldest_unpaid_date >= referenceDate) expect(b.days_overdue).toBe(0);
+          }
+        },
+      ),
+      RUNS,
+    );
+  });
+
+  /** **Validates: Requirements 3.4, 3.5** */
+  it("after any action sequence, every balance is the integer FIFO sum of confirmed entries with days from reference_date", () => {
+    expectFifoBalances(createDemoStore(fx).getState());
+    fc.assert(
+      fc.property(fc.array(step, { maxLength: 25 }), (steps) => {
+        const store = createDemoStore(fx);
+        for (const s of steps) store.dispatch(resolve(s, store.getState()));
+        expectFifoBalances(store.getState());
       }),
       RUNS,
     );

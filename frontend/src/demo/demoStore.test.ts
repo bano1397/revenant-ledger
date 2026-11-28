@@ -48,7 +48,7 @@ function code(outcome: DemoOutcome): string {
   return outcome.error.error_code;
 }
 
-function makeComplete(store: DemoStore, line: number, customerId: string, date = "2025-10-02"): void {
+function makeComplete(store: DemoStore, line: number, customerId: string, date = "2026-10-02"): void {
   ok(store.dispatch({ type: "patchRow", rowId: rowAt(line), patch: { date } }));
   ok(store.dispatch({ type: "linkCustomer", rowId: rowAt(line), customerId }));
 }
@@ -105,16 +105,16 @@ describe("Demo_Store row actions", () => {
       customer_id: HAMZA,
       amount_paisa: 145000,
       entry_type: "udhaar",
-      entry_date: "2025-10-02",
+      entry_date: "2026-10-02",
       source: `page:${fx.page.page_id}:row1`,
       notes: "rice 5kg",
       status: "confirmed",
     });
     expect(selectBalance(store.getState(), HAMZA)).toMatchObject({
       balance_paisa: 45000 + 145000,
-      oldest_unpaid_date: "2025-09-01",
+      oldest_unpaid_date: fx.balances.find((b) => b.customer_id === HAMZA)!.oldest_unpaid_date,
     });
-    expect(selectSummary(store.getState(), 2025, 10)).toMatchObject({
+    expect(selectSummary(store.getState(), 2026, 10)).toMatchObject({
       udhaar_total_paisa: 145000,
       jama_total_paisa: 0,
       total_outstanding_paisa: fx.summary.total_outstanding_paisa + 145000,
@@ -125,8 +125,8 @@ describe("Demo_Store row actions", () => {
 
   it("lists a same-key entry as a duplicate but confirms it, as the Backend does for another source", () => {
     const store = createDemoStore(fx);
-    makeComplete(store, 1, HAMZA, "2025-09-01");
     const recorded = fx.entries.find((e) => e.customer_id === HAMZA && e.entry_type === "udhaar")!;
+    makeComplete(store, 1, HAMZA, recorded.entry_date);
     expect(selectRow(store.getState(), rowAt(1))!.duplicate_of_entry_ids).toEqual([recorded.id]);
     expect(store.dispatch({ type: "confirmRow", rowId: rowAt(1) }).ok).toBe(true);
   });
@@ -194,8 +194,8 @@ describe("Demo_Store row actions", () => {
 
   it("confirm-all confirms eligible rows and skips the others with their reasons", () => {
     const store = createDemoStore(fx);
-    ok(store.dispatch({ type: "patchRow", rowId: rowAt(2), patch: { date: "2025-10-03" } }));
-    makeComplete(store, 4, IMRAN, "2025-10-04");
+    ok(store.dispatch({ type: "patchRow", rowId: rowAt(2), patch: { date: "2026-10-03" } }));
+    makeComplete(store, 4, IMRAN, "2026-10-04");
     const res = store.dispatch({ type: "confirmAll" });
     expect(ok(res)).toEqual({
       confirmed: [rowAt(4)],
@@ -240,7 +240,13 @@ describe("Demo_Store reminder actions", () => {
       store.dispatch({ type: "draftReminder", body: { customer_id: IMRAN, language: "roman_urdu", shop_name: " Ali Store " } }),
     );
     expect(draft.reminder_id).not.toBe(fx.reminder_draft.reminder_id);
-    expect(draft).toMatchObject({ balance_paisa: 128000, oldest_unpaid_date: "2025-09-09", days_overdue: 428, direction: "ltr" });
+    const imran = fx.balances.find((b) => b.customer_id === IMRAN)!;
+    expect(draft).toMatchObject({
+      balance_paisa: 128000,
+      oldest_unpaid_date: imran.oldest_unpaid_date,
+      days_overdue: imran.days_overdue,
+      direction: "ltr",
+    });
     expect(draft.message_text).toContain("Rs. 1,280");
     expect(draft.message_text.endsWith("\nAli Store")).toBe(true);
     expect(code(store.dispatch({ type: "editReminder", reminderId: draft.reminder_id, messageText: "   " }))).toBe(
@@ -286,5 +292,48 @@ describe("Demo_Store reset", () => {
     expect(fx).toEqual(pristine);
     const action: DemoAction = { type: "reset" };
     expect(reduceDemo(fx, store.getState(), action).state).toEqual(initialDemoState(fx));
+  });
+});
+
+// Bug condition exploration (demo-fixture-year-fix, Property 1). The page heading says
+// "Sept 2026", so the recorded page year and resolved day/month dates must be in 2026.
+// **Validates: Requirements 2.1, 2.2, 2.3, 2.4**
+describe("Bug condition: the demo page is recorded with year 2026", () => {
+  it("the recorded page year is 2026", () => {
+    expect(fx.page.year).toBe(2026);
+  });
+
+  it("line 1 ('01/09') resolves to 2026-09-01 with the Backend's own confidence", () => {
+    const line1 = fx.rows.find((r) => r.line_number === 1)!;
+    const date = line1.fields.date;
+    expect(date.current).toBe("2026-09-01");
+    expect(date.ai).toBe(date.current); // unedited: the value is the read's, not typed in
+    expect(date.unclear).toBe(false);
+    expect(["high", "medium", "low"]).toContain(date.confidence);
+    expect(line1.missing_fields).toEqual(["customer"]);
+  });
+
+  it("every resolvable day/month date on the page is an ISO date in 2026", () => {
+    // The Backend keeps raw_text only for a date it could not resolve; a plain
+    // day/month left unresolved means the page year was missing.
+    const unresolvedDayMonth = fx.rows
+      .filter((r) => r.fields.date.current === null && /^\d{2}\/\d{2}$/.test(r.fields.date.raw_text ?? ""))
+      .map((r) => ({ line: r.line_number, raw_text: r.fields.date.raw_text }));
+    expect(unresolvedDayMonth).toEqual([]);
+    const notIn2026 = fx.rows
+      .filter((r) => r.fields.date.current !== null && !String(r.fields.date.current).startsWith("2026-"))
+      .map((r) => ({ line: r.line_number, current: r.fields.date.current }));
+    expect(notIn2026).toEqual([]);
+  });
+
+  it("linking Hamza on line 1 without a date edit makes it confirm-all eligible and confirmed", () => {
+    const store = createDemoStore(fx);
+    ok(store.dispatch({ type: "linkCustomer", rowId: rowAt(1), customerId: HAMZA }));
+    expect(selectRow(store.getState(), rowAt(1))!.eligible_for_confirm_all).toBe(true);
+    const res = ok<{ confirmed: string[]; skipped: { row_id: string; reason: string }[] }>(
+      store.dispatch({ type: "confirmAll" }),
+    );
+    expect(res.skipped.find((s) => s.row_id === rowAt(1))).toBeUndefined();
+    expect(res.confirmed).toContain(rowAt(1));
   });
 });

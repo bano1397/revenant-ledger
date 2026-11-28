@@ -68,7 +68,7 @@ describe("demoTransport reads", () => {
     expect((await balances.getBalance(HAMZA)).balance_paisa).toBe(45_000);
     const confirmed = await entries.listEntries({ customerId: HAMZA, status: "confirmed" });
     expect(confirmed.every((e) => e.customer_id === HAMZA && e.status === "confirmed")).toBe(true);
-    expect((await summary.getSummary({ year: 2025, month: 9 })).year).toBe(2025);
+    expect((await summary.getSummary({ year: fx.summary.year, month: fx.summary.month })).year).toBe(2026);
     expect((await reminders.listCandidates()).items.map((c) => c.customer_name)).toEqual(["Hamza", "Imran"]);
     expect((await reminders.getReminderSettings(HAMZA)).phone).toBe("920000000");
     expect((await reminders.listReminders({ status: "draft" })).total).toBe(0);
@@ -95,8 +95,8 @@ describe("demoTransport writes", () => {
   it("runs link, edit, confirm, reject, restore and confirm-all in the Demo_Store", async () => {
     const linked = await rows.customerAction(PAGE, rowAt(1), { action: "link", customer_id: HAMZA, save_alias: false });
     expect(linked.row.customer_link.link_status).toBe("shopkeeper");
-    const edited = await rows.patchRow(PAGE, rowAt(1), { date: "2025-09-01" });
-    expect(edited.fields.date.current).toBe("2025-09-01");
+    const edited = await rows.patchRow(PAGE, rowAt(1), { date: "2026-09-01" });
+    expect(edited.fields.date.current).toBe("2026-09-01");
     expect(edited.notices).toEqual([]);
     expect((await rows.confirmRow(PAGE, rowAt(1))).status).toBe("confirmed");
     expect((await rows.rejectRow(PAGE, rowAt(2))).status).toBe("rejected");
@@ -132,8 +132,10 @@ describe("demoTransport errors", () => {
     expect(incomplete.error_code).toBe("ROW_INCOMPLETE");
     expect(incomplete.http_status).toBe(422);
     // The Backend's recorded missing fields: with the page year given, only the customer.
-    const recordedMissing = fx.rows.find((r) => r.line_number === 1)!.missing_fields;
+    const line1 = fx.rows.find((r) => r.line_number === 1)!;
+    const recordedMissing = line1.missing_fields;
     expect(recordedMissing).toContain("customer");
+    if (line1.fields.date.current !== null) expect(recordedMissing).toEqual(["customer"]);
     expect(incomplete.missing_fields).toEqual(recordedMissing);
     expect(incomplete.message).toBe(fx.errors.ROW_INCOMPLETE.body.message);
 
@@ -161,3 +163,18 @@ describe("demoTransport errors", () => {
   });
 });
 
+
+// Bug condition exploration (demo-fixture-year-fix, Property 1).
+// **Validates: Requirements 2.4, 2.7**
+describe("Bug condition: demoTransport serves the 2026 recording", () => {
+  it("the recorded summary month is in 2026", async () => {
+    const s = await summary.getSummary({ year: fx.summary.year, month: fx.summary.month });
+    expect(s.year).toBe(2026);
+  });
+
+  it("confirming unlinked line 1 is refused with only the customer missing", async () => {
+    const incomplete = await apiError(rows.confirmRow(PAGE, rowAt(1)));
+    expect(incomplete.error_code).toBe("ROW_INCOMPLETE");
+    expect(incomplete.missing_fields).toEqual(["customer"]);
+  });
+});

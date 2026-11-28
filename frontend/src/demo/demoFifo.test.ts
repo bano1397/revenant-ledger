@@ -40,8 +40,14 @@ describe("demoFifo against the recorded Backend output", () => {
   });
 
   it("takes days overdue from reference_date, not the device clock", () => {
-    expect(daysOverdue("2025-09-01", "2026-11-11")).toBe(436);
-    expect(daysOverdue("2026-11-12", "2026-11-11")).toBe(0);
+    const fx = fixture();
+    for (const b of fx.balances.filter((x) => x.oldest_unpaid_date !== null)) {
+      expect(b.oldest_unpaid_date!.startsWith("2026-")).toBe(true);
+      expect(daysOverdue(b.oldest_unpaid_date!, fx.reference_date)).toBe(b.days_overdue);
+      expect(b.days_overdue).toBeLessThan(365);
+    }
+    expect(daysOverdue("2026-09-01", "2026-11-28")).toBe(88);
+    expect(daysOverdue("2026-11-29", "2026-11-28")).toBe(0);
   });
 });
 
@@ -125,5 +131,29 @@ describe("demoFifo ordering and tie-breaks (balance.py _sort_key)", () => {
     expect(compareCodePoints("\uFF5E", "\u{1F600}")).toBe(-1);
     expect(compareCodePoints("a", "ab")).toBe(-1);
     expect(compareCodePoints("b", "a")).toBe(1);
+  });
+});
+
+// Bug condition exploration (demo-fixture-year-fix, Property 1): the earlier history
+// shares the page heading's year, so balances are in 2026 and under a year overdue.
+// **Validates: Requirements 2.5, 2.7**
+describe("Bug condition: the recorded history is in 2026", () => {
+  it("every oldest unpaid date is in 2026 and days overdue are measured from reference_date", () => {
+    const fx = fixture();
+    const dated = fx.balances.filter((b) => b.oldest_unpaid_date !== null);
+    expect(dated.length).toBeGreaterThan(0);
+    for (const b of dated) {
+      const got = { name: b.customer_name, date: b.oldest_unpaid_date, days: b.days_overdue };
+      expect(got.date!.startsWith("2026-"), JSON.stringify(got)).toBe(true);
+      expect(b.days_overdue, JSON.stringify(got)).toBe(daysOverdue(b.oldest_unpaid_date!, fx.reference_date));
+      expect(b.days_overdue, JSON.stringify(got)).toBeLessThan(365);
+    }
+  });
+
+  it("every recorded entry and the monthly summary are in 2026", () => {
+    const fx = fixture();
+    expect(fx.entries.map((e) => e.entry_date).filter((d) => !d.startsWith("2026-"))).toEqual([]);
+    expect(fx.summary.year).toBe(2026);
+    expect(fx.reminder_draft.oldest_unpaid_date?.startsWith("2026-")).toBe(true);
   });
 });

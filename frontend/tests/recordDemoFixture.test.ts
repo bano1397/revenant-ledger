@@ -15,5 +15,6 @@ describe("Fixture_Recorder", () => {
     expect(result.status).toBe(0);
     expect(result.stdout).toContain("--yes-fictional");
     expect(result.stdout).toContain("--dry-check");
+    expect(result.stdout).toContain("--live-only");
   });
 });

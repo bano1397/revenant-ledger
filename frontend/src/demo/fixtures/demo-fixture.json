@@ -1,21 +1,21 @@
 {
-  "recorded_at": "2026-11-11",
-  "reference_date": "2026-11-11",
+  "recorded_at": "2026-11-28",
+  "reference_date": "2026-11-28",
   "source": "live_gemini",
   "source_label": "live Gemini read",
-  "reader_model": "gemini-3.8-flash",
-  "recorded_on": "2026-11-11",
+  "reader_model": "gemini-3.5-flash-lite",
+  "recorded_on": "2026-11-28",
   "page": {
-    "page_id": "192e2516-1b97-4cc4-a774-69b49e20f2d0",
+    "page_id": "dcf1947b-a05c-4eb7-b046-2d818ea55e03",
     "status": "ready_for_review",
     "page_number": null,
-    "year": null,
+    "year": 2026,
     "import_batch_id": null,
     "schema_name": "khata",
-    "model_used": "gemini-3.8-flash",
+    "model_used": "gemini-3.5-flash-lite",
     "fallback_used": false,
     "models_tried": [
-      "gemini-3.8-flash"
+      "gemini-3.5-flash-lite"
     ],
     "arithmetic": null,
     "warnings": [
@@ -28,21 +28,21 @@
       "confirmed": 0,
       "rejected": 0
     },
-    "created_at": "2026-11-11T17:14:36.452575",
+    "created_at": "2026-11-28T08:10:35.305172",
     "rows": [
       {
-        "row_id": "e8f07a72-29bb-477d-82f2-ff1de0ef7d02",
-        "page_id": "192e2516-1b97-4cc4-a774-69b49e20f2d0",
+        "row_id": "1a56ee79-8f0c-40ab-ac48-898cc601e672",
+        "page_id": "dcf1947b-a05c-4eb7-b046-2d818ea55e03",
         "line_number": 1,
         "status": "proposed",
         "fields": {
           "date": {
-            "current": null,
-            "ai": null,
-            "confidence": "low",
-            "unclear": true,
+            "current": "2026-09-01",
+            "ai": "2026-09-01",
+            "confidence": "high",
+            "unclear": false,
             "edited": false,
-            "raw_text": "01/09"
+            "raw_text": null
           },
           "customer": {
             "current": "Hamza",
@@ -74,19 +74,18 @@
             "confidence": "high",
             "unclear": false,
             "edited": false,
-            "raw_text": null
+            "raw_text": "credit"
           }
         },
         "bbox": {
-          "x_min": 0.172,
+          "x_min": 0.179,
           "y_min": 0.155,
-          "x_max": 0.875,
-          "y_max": 0.201
+          "x_max": 0.867,
+          "y_max": 0.198
         },
-        "crop_url": "/pages/192e2516-1b97-4cc4-a774-69b49e20f2d0/rows/e8f07a72-29bb-477d-82f2-ff1de0ef7d02/crop",
+        "crop_url": "/pages/dcf1947b-a05c-4eb7-b046-2d818ea55e03/rows/1a56ee79-8f0c-40ab-ac48-898cc601e672/crop",
         "warnings": [],
         "missing_fields": [
-          "date",
           "customer"
         ],
         "complete": false,
@@ -100,7 +99,7 @@
           "status": "exact",
           "candidates": [
             {
-              "customer_id": "aa23b8c2-1006-4290-b7c8-8910f64103c1",
+              "customer_id": "eb926763-8212-4037-b446-b82570b73bcf",
               "customer_name": "Hamza",
               "score": 100,
               "matched_string": "Hamza",
@@ -114,18 +113,18 @@
         "duplicate_of_entry_ids": []
       },
       {
-        "row_id": "e006b4d6-0c0b-4b62-9ef0-dc21301d45ff",
-        "page_id": "192e2516-1b97-4cc4-a774-69b49e20f2d0",
+        "row_id": "18b14486-be91-4639-9ba7-9a33ea9bd847",
+        "page_id": "dcf1947b-a05c-4eb7-b046-2d818ea55e03",
         "line_number": 2,
         "status": "proposed",
         "fields": {
           "date": {
-            "current": null,
-            "ai": null,
-            "confidence": "low",
-            "unclear": true,
+            "current": "2026-09-03",
+            "ai": "2026-09-03",
+            "confidence": "high",
+            "unclear": false,
             "edited": false,
-            "raw_text": "03/09"
+            "raw_text": null
           },
           "customer": {
             "current": "Ayesha",
@@ -157,19 +156,18 @@
             "confidence": "high",
             "unclear": false,
             "edited": false,
-            "raw_text": null
+            "raw_text": "credit"
           }
         },
         "bbox": {
-          "x_min": 0.171,
+          "x_min": 0.179,
           "y_min": 0.205,
-          "x_max": 0.871,
-          "y_max": 0.248
+          "x_max": 0.867,
+          "y_max": 0.244
         },
-        "crop_url": "/pages/192e2516-1b97-4cc4-a774-69b49e20f2d0/rows/e006b4d6-0c0b-4b62-9ef0-dc21301d45ff/crop",
+        "crop_url": "/pages/dcf1947b-a05c-4eb7-b046-2d818ea55e03/rows/18b14486-be91-4639-9ba7-9a33ea9bd847/crop",
         "warnings": [],
         "missing_fields": [
-          "date",
           "customer"
         ],
         "complete": false,
@@ -183,7 +181,7 @@
           "status": "exact",
           "candidates": [
             {
-              "customer_id": "a47260bd-2a31-4ded-84ae-ff5222e7e698",
+              "customer_id": "f2608932-557e-4509-a31f-ffd614fda3b2",
               "customer_name": "Ayesha",
               "score": 100,
               "matched_string": "Ayesha",
@@ -197,18 +195,18 @@
         "duplicate_of_entry_ids": []
       },
       {
-        "row_id": "c312e392-ce6c-48b7-8019-b3c532288929",
-        "page_id": "192e2516-1b97-4cc4-a774-69b49e20f2d0",
+        "row_id": "d3a9ba03-ce51-4402-90cd-6bd9324d8103",
+        "page_id": "dcf1947b-a05c-4eb7-b046-2d818ea55e03",
         "line_number": 3,
         "status": "proposed",
         "fields": {
           "date": {
-            "current": null,
-            "ai": null,
-            "confidence": "low",
-            "unclear": true,
+            "current": "2026-09-06",
+            "ai": "2026-09-06",
+            "confidence": "high",
+            "unclear": false,
             "edited": false,
-            "raw_text": "06/09"
+            "raw_text": null
           },
           "customer": {
             "current": "Hamza",
@@ -240,19 +238,18 @@
             "confidence": "high",
             "unclear": false,
             "edited": false,
-            "raw_text": null
+            "raw_text": "paid"
           }
         },
         "bbox": {
-          "x_min": 0.172,
-          "y_min": 0.25,
-          "x_max": 0.856,
-          "y_max": 0.298
+          "x_min": 0.178,
+          "y_min": 0.254,
+          "x_max": 0.854,
+          "y_max": 0.292
         },
-        "crop_url": "/pages/192e2516-1b97-4cc4-a774-69b49e20f2d0/rows/c312e392-ce6c-48b7-8019-b3c532288929/crop",
+        "crop_url": "/pages/dcf1947b-a05c-4eb7-b046-2d818ea55e03/rows/d3a9ba03-ce51-4402-90cd-6bd9324d8103/crop",
         "warnings": [],
         "missing_fields": [
-          "date",
           "customer"
         ],
         "complete": false,
@@ -266,7 +263,7 @@
           "status": "exact",
           "candidates": [
             {
-              "customer_id": "aa23b8c2-1006-4290-b7c8-8910f64103c1",
+              "customer_id": "eb926763-8212-4037-b446-b82570b73bcf",
               "customer_name": "Hamza",
               "score": 100,
               "matched_string": "Hamza",
@@ -280,18 +277,18 @@
         "duplicate_of_entry_ids": []
       },
       {
-        "row_id": "bfb18a30-de17-4222-8c0d-ac80d423e273",
-        "page_id": "192e2516-1b97-4cc4-a774-69b49e20f2d0",
+        "row_id": "f06ac4a9-1633-4452-b89d-6b24131f5760",
+        "page_id": "dcf1947b-a05c-4eb7-b046-2d818ea55e03",
         "line_number": 4,
         "status": "proposed",
         "fields": {
           "date": {
-            "current": null,
-            "ai": null,
-            "confidence": "low",
-            "unclear": true,
+            "current": "2026-09-09",
+            "ai": "2026-09-09",
+            "confidence": "high",
+            "unclear": false,
             "edited": false,
-            "raw_text": "09/09"
+            "raw_text": null
           },
           "customer": {
             "current": "Imran",
@@ -323,19 +320,18 @@
             "confidence": "high",
             "unclear": false,
             "edited": false,
-            "raw_text": null
+            "raw_text": "credit"
           }
         },
         "bbox": {
-          "x_min": 0.171,
-          "y_min": 0.297,
-          "x_max": 0.867,
-          "y_max": 0.341
+          "x_min": 0.179,
+          "y_min": 0.3,
+          "x_max": 0.865,
+          "y_max": 0.339
         },
-        "crop_url": "/pages/192e2516-1b97-4cc4-a774-69b49e20f2d0/rows/bfb18a30-de17-4222-8c0d-ac80d423e273/crop",
+        "crop_url": "/pages/dcf1947b-a05c-4eb7-b046-2d818ea55e03/rows/f06ac4a9-1633-4452-b89d-6b24131f5760/crop",
         "warnings": [],
         "missing_fields": [
-          "date",
           "customer"
         ],
         "complete": false,
@@ -349,7 +345,7 @@
           "status": "exact",
           "candidates": [
             {
-              "customer_id": "8b4c8299-edac-4146-8155-4c99a395e6cb",
+              "customer_id": "b77a78a2-0767-4aa6-bdf1-7e4e82ab47e5",
               "customer_name": "Imran",
               "score": 100,
               "matched_string": "Imran",
@@ -363,18 +359,18 @@
         "duplicate_of_entry_ids": []
       },
       {
-        "row_id": "6d9001bc-79a9-4ee2-8f24-17e78ea1fc92",
-        "page_id": "192e2516-1b97-4cc4-a774-69b49e20f2d0",
+        "row_id": "0a58d337-ebf9-4e77-9d44-4842b43929aa",
+        "page_id": "dcf1947b-a05c-4eb7-b046-2d818ea55e03",
         "line_number": 5,
         "status": "proposed",
         "fields": {
           "date": {
-            "current": null,
-            "ai": null,
-            "confidence": "low",
-            "unclear": true,
+            "current": "2026-09-14",
+            "ai": "2026-09-14",
+            "confidence": "high",
+            "unclear": false,
             "edited": false,
-            "raw_text": "14/09"
+            "raw_text": null
           },
           "customer": {
             "current": "Ayesha",
@@ -385,8 +381,8 @@
             "raw_text": null
           },
           "item": {
-            "current": "paid",
-            "ai": "paid",
+            "current": "paid\neggs 2 dozen",
+            "ai": "paid\neggs 2 dozen",
             "confidence": "medium",
             "unclear": false,
             "edited": false,
@@ -406,19 +402,18 @@
             "confidence": "high",
             "unclear": false,
             "edited": false,
-            "raw_text": null
+            "raw_text": "paid"
           }
         },
         "bbox": {
-          "x_min": 0.169,
-          "y_min": 0.344,
-          "x_max": 0.854,
-          "y_max": 0.395
+          "x_min": 0.173,
+          "y_min": 0.346,
+          "x_max": 0.849,
+          "y_max": 0.4
         },
-        "crop_url": "/pages/192e2516-1b97-4cc4-a774-69b49e20f2d0/rows/6d9001bc-79a9-4ee2-8f24-17e78ea1fc92/crop",
+        "crop_url": "/pages/dcf1947b-a05c-4eb7-b046-2d818ea55e03/rows/0a58d337-ebf9-4e77-9d44-4842b43929aa/crop",
         "warnings": [],
         "missing_fields": [
-          "date",
           "customer"
         ],
         "complete": false,
@@ -432,7 +427,7 @@
           "status": "exact",
           "candidates": [
             {
-              "customer_id": "a47260bd-2a31-4ded-84ae-ff5222e7e698",
+              "customer_id": "f2608932-557e-4509-a31f-ffd614fda3b2",
               "customer_name": "Ayesha",
               "score": 100,
               "matched_string": "Ayesha",
@@ -446,18 +441,18 @@
         "duplicate_of_entry_ids": []
       },
       {
-        "row_id": "b597bb4b-87e8-492c-b8a1-23aa57ee9115",
-        "page_id": "192e2516-1b97-4cc4-a774-69b49e20f2d0",
+        "row_id": "5f8ba590-7200-4c07-973d-c9829cfc353a",
+        "page_id": "dcf1947b-a05c-4eb7-b046-2d818ea55e03",
         "line_number": 6,
         "status": "proposed",
         "fields": {
           "date": {
-            "current": null,
-            "ai": null,
-            "confidence": "low",
-            "unclear": true,
+            "current": "2026-09-21",
+            "ai": "2026-09-21",
+            "confidence": "high",
+            "unclear": false,
             "edited": false,
-            "raw_text": "21/09"
+            "raw_text": null
           },
           "customer": {
             "current": "Imran",
@@ -468,9 +463,9 @@
             "raw_text": null
           },
           "item": {
-            "current": "eggs 2 dozen",
-            "ai": "eggs 2 dozen",
-            "confidence": "medium",
+            "current": "dozen",
+            "ai": "dozen",
+            "confidence": "low",
             "unclear": false,
             "edited": false,
             "raw_text": null
@@ -489,19 +484,18 @@
             "confidence": "high",
             "unclear": false,
             "edited": false,
-            "raw_text": null
+            "raw_text": "credit"
           }
         },
         "bbox": {
-          "x_min": 0.169,
-          "y_min": 0.389,
-          "x_max": 0.866,
-          "y_max": 0.436
+          "x_min": 0.174,
+          "y_min": 0.392,
+          "x_max": 0.86,
+          "y_max": 0.431
         },
-        "crop_url": "/pages/192e2516-1b97-4cc4-a774-69b49e20f2d0/rows/b597bb4b-87e8-492c-b8a1-23aa57ee9115/crop",
+        "crop_url": "/pages/dcf1947b-a05c-4eb7-b046-2d818ea55e03/rows/5f8ba590-7200-4c07-973d-c9829cfc353a/crop",
         "warnings": [],
         "missing_fields": [
-          "date",
           "customer"
         ],
         "complete": false,
@@ -515,7 +509,7 @@
           "status": "exact",
           "candidates": [
             {
-              "customer_id": "8b4c8299-edac-4146-8155-4c99a395e6cb",
+              "customer_id": "b77a78a2-0767-4aa6-bdf1-7e4e82ab47e5",
               "customer_name": "Imran",
               "score": 100,
               "matched_string": "Imran",
@@ -532,18 +526,18 @@
   },
   "rows": [
     {
-      "row_id": "e8f07a72-29bb-477d-82f2-ff1de0ef7d02",
-      "page_id": "192e2516-1b97-4cc4-a774-69b49e20f2d0",
+      "row_id": "1a56ee79-8f0c-40ab-ac48-898cc601e672",
+      "page_id": "dcf1947b-a05c-4eb7-b046-2d818ea55e03",
       "line_number": 1,
       "status": "proposed",
       "fields": {
         "date": {
-          "current": null,
-          "ai": null,
-          "confidence": "low",
-          "unclear": true,
+          "current": "2026-09-01",
+          "ai": "2026-09-01",
+          "confidence": "high",
+          "unclear": false,
           "edited": false,
-          "raw_text": "01/09"
+          "raw_text": null
         },
         "customer": {
           "current": "Hamza",
@@ -575,19 +569,18 @@
           "confidence": "high",
           "unclear": false,
           "edited": false,
-          "raw_text": null
+          "raw_text": "credit"
         }
       },
       "bbox": {
-        "x_min": 0.172,
+        "x_min": 0.179,
         "y_min": 0.155,
-        "x_max": 0.875,
-        "y_max": 0.201
+        "x_max": 0.867,
+        "y_max": 0.198
       },
-      "crop_url": "/pages/192e2516-1b97-4cc4-a774-69b49e20f2d0/rows/e8f07a72-29bb-477d-82f2-ff1de0ef7d02/crop",
+      "crop_url": "/pages/dcf1947b-a05c-4eb7-b046-2d818ea55e03/rows/1a56ee79-8f0c-40ab-ac48-898cc601e672/crop",
       "warnings": [],
       "missing_fields": [
-        "date",
         "customer"
       ],
       "complete": false,
@@ -601,7 +594,7 @@
         "status": "exact",
         "candidates": [
           {
-            "customer_id": "aa23b8c2-1006-4290-b7c8-8910f64103c1",
+            "customer_id": "eb926763-8212-4037-b446-b82570b73bcf",
             "customer_name": "Hamza",
             "score": 100,
             "matched_string": "Hamza",
@@ -615,18 +608,18 @@
       "duplicate_of_entry_ids": []
     },
     {
-      "row_id": "e006b4d6-0c0b-4b62-9ef0-dc21301d45ff",
-      "page_id": "192e2516-1b97-4cc4-a774-69b49e20f2d0",
+      "row_id": "18b14486-be91-4639-9ba7-9a33ea9bd847",
+      "page_id": "dcf1947b-a05c-4eb7-b046-2d818ea55e03",
       "line_number": 2,
       "status": "proposed",
       "fields": {
         "date": {
-          "current": null,
-          "ai": null,
-          "confidence": "low",
-          "unclear": true,
+          "current": "2026-09-03",
+          "ai": "2026-09-03",
+          "confidence": "high",
+          "unclear": false,
           "edited": false,
-          "raw_text": "03/09"
+          "raw_text": null
         },
         "customer": {
           "current": "Ayesha",
@@ -658,19 +651,18 @@
           "confidence": "high",
           "unclear": false,
           "edited": false,
-          "raw_text": null
+          "raw_text": "credit"
         }
       },
       "bbox": {
-        "x_min": 0.171,
+        "x_min": 0.179,
         "y_min": 0.205,
-        "x_max": 0.871,
-        "y_max": 0.248
+        "x_max": 0.867,
+        "y_max": 0.244
       },
-      "crop_url": "/pages/192e2516-1b97-4cc4-a774-69b49e20f2d0/rows/e006b4d6-0c0b-4b62-9ef0-dc21301d45ff/crop",
+      "crop_url": "/pages/dcf1947b-a05c-4eb7-b046-2d818ea55e03/rows/18b14486-be91-4639-9ba7-9a33ea9bd847/crop",
       "warnings": [],
       "missing_fields": [
-        "date",
         "customer"
       ],
       "complete": false,
@@ -684,7 +676,7 @@
         "status": "exact",
         "candidates": [
           {
-            "customer_id": "a47260bd-2a31-4ded-84ae-ff5222e7e698",
+            "customer_id": "f2608932-557e-4509-a31f-ffd614fda3b2",
             "customer_name": "Ayesha",
             "score": 100,
             "matched_string": "Ayesha",
@@ -698,18 +690,18 @@
       "duplicate_of_entry_ids": []
     },
     {
-      "row_id": "c312e392-ce6c-48b7-8019-b3c532288929",
-      "page_id": "192e2516-1b97-4cc4-a774-69b49e20f2d0",
+      "row_id": "d3a9ba03-ce51-4402-90cd-6bd9324d8103",
+      "page_id": "dcf1947b-a05c-4eb7-b046-2d818ea55e03",
       "line_number": 3,
       "status": "proposed",
       "fields": {
         "date": {
-          "current": null,
-          "ai": null,
-          "confidence": "low",
-          "unclear": true,
+          "current": "2026-09-06",
+          "ai": "2026-09-06",
+          "confidence": "high",
+          "unclear": false,
           "edited": false,
-          "raw_text": "06/09"
+          "raw_text": null
         },
         "customer": {
           "current": "Hamza",
@@ -741,19 +733,18 @@
           "confidence": "high",
           "unclear": false,
           "edited": false,
-          "raw_text": null
+          "raw_text": "paid"
         }
       },
       "bbox": {
-        "x_min": 0.172,
-        "y_min": 0.25,
-        "x_max": 0.856,
-        "y_max": 0.298
+        "x_min": 0.178,
+        "y_min": 0.254,
+        "x_max": 0.854,
+        "y_max": 0.292
       },
-      "crop_url": "/pages/192e2516-1b97-4cc4-a774-69b49e20f2d0/rows/c312e392-ce6c-48b7-8019-b3c532288929/crop",
+      "crop_url": "/pages/dcf1947b-a05c-4eb7-b046-2d818ea55e03/rows/d3a9ba03-ce51-4402-90cd-6bd9324d8103/crop",
       "warnings": [],
       "missing_fields": [
-        "date",
         "customer"
       ],
       "complete": false,
@@ -767,7 +758,7 @@
         "status": "exact",
         "candidates": [
           {
-            "customer_id": "aa23b8c2-1006-4290-b7c8-8910f64103c1",
+            "customer_id": "eb926763-8212-4037-b446-b82570b73bcf",
             "customer_name": "Hamza",
             "score": 100,
             "matched_string": "Hamza",
@@ -781,18 +772,18 @@
       "duplicate_of_entry_ids": []
     },
     {
-      "row_id": "bfb18a30-de17-4222-8c0d-ac80d423e273",
-      "page_id": "192e2516-1b97-4cc4-a774-69b49e20f2d0",
+      "row_id": "f06ac4a9-1633-4452-b89d-6b24131f5760",
+      "page_id": "dcf1947b-a05c-4eb7-b046-2d818ea55e03",
       "line_number": 4,
       "status": "proposed",
       "fields": {
         "date": {
-          "current": null,
-          "ai": null,
-          "confidence": "low",
-          "unclear": true,
+          "current": "2026-09-09",
+          "ai": "2026-09-09",
+          "confidence": "high",
+          "unclear": false,
           "edited": false,
-          "raw_text": "09/09"
+          "raw_text": null
         },
         "customer": {
           "current": "Imran",
@@ -824,19 +815,18 @@
           "confidence": "high",
           "unclear": false,
           "edited": false,
-          "raw_text": null
+          "raw_text": "credit"
         }
       },
       "bbox": {
-        "x_min": 0.171,
-        "y_min": 0.297,
-        "x_max": 0.867,
-        "y_max": 0.341
+        "x_min": 0.179,
+        "y_min": 0.3,
+        "x_max": 0.865,
+        "y_max": 0.339
       },
-      "crop_url": "/pages/192e2516-1b97-4cc4-a774-69b49e20f2d0/rows/bfb18a30-de17-4222-8c0d-ac80d423e273/crop",
+      "crop_url": "/pages/dcf1947b-a05c-4eb7-b046-2d818ea55e03/rows/f06ac4a9-1633-4452-b89d-6b24131f5760/crop",
       "warnings": [],
       "missing_fields": [
-        "date",
         "customer"
       ],
       "complete": false,
@@ -850,7 +840,7 @@
         "status": "exact",
         "candidates": [
           {
-            "customer_id": "8b4c8299-edac-4146-8155-4c99a395e6cb",
+            "customer_id": "b77a78a2-0767-4aa6-bdf1-7e4e82ab47e5",
             "customer_name": "Imran",
             "score": 100,
             "matched_string": "Imran",
@@ -864,18 +854,18 @@
       "duplicate_of_entry_ids": []
     },
     {
-      "row_id": "6d9001bc-79a9-4ee2-8f24-17e78ea1fc92",
-      "page_id": "192e2516-1b97-4cc4-a774-69b49e20f2d0",
+      "row_id": "0a58d337-ebf9-4e77-9d44-4842b43929aa",
+      "page_id": "dcf1947b-a05c-4eb7-b046-2d818ea55e03",
       "line_number": 5,
       "status": "proposed",
       "fields": {
         "date": {
-          "current": null,
-          "ai": null,
-          "confidence": "low",
-          "unclear": true,
+          "current": "2026-09-14",
+          "ai": "2026-09-14",
+          "confidence": "high",
+          "unclear": false,
           "edited": false,
-          "raw_text": "14/09"
+          "raw_text": null
         },
         "customer": {
           "current": "Ayesha",
@@ -886,8 +876,8 @@
           "raw_text": null
         },
         "item": {
-          "current": "paid",
-          "ai": "paid",
+          "current": "paid\neggs 2 dozen",
+          "ai": "paid\neggs 2 dozen",
           "confidence": "medium",
           "unclear": false,
           "edited": false,
@@ -907,19 +897,18 @@
           "confidence": "high",
           "unclear": false,
           "edited": false,
-          "raw_text": null
+          "raw_text": "paid"
         }
       },
       "bbox": {
-        "x_min": 0.169,
-        "y_min": 0.344,
-        "x_max": 0.854,
-        "y_max": 0.395
+        "x_min": 0.173,
+        "y_min": 0.346,
+        "x_max": 0.849,
+        "y_max": 0.4
       },
-      "crop_url": "/pages/192e2516-1b97-4cc4-a774-69b49e20f2d0/rows/6d9001bc-79a9-4ee2-8f24-17e78ea1fc92/crop",
+      "crop_url": "/pages/dcf1947b-a05c-4eb7-b046-2d818ea55e03/rows/0a58d337-ebf9-4e77-9d44-4842b43929aa/crop",
       "warnings": [],
       "missing_fields": [
-        "date",
         "customer"
       ],
       "complete": false,
@@ -933,7 +922,7 @@
         "status": "exact",
         "candidates": [
           {
-            "customer_id": "a47260bd-2a31-4ded-84ae-ff5222e7e698",
+            "customer_id": "f2608932-557e-4509-a31f-ffd614fda3b2",
             "customer_name": "Ayesha",
             "score": 100,
             "matched_string": "Ayesha",
@@ -947,18 +936,18 @@
       "duplicate_of_entry_ids": []
     },
     {
-      "row_id": "b597bb4b-87e8-492c-b8a1-23aa57ee9115",
-      "page_id": "192e2516-1b97-4cc4-a774-69b49e20f2d0",
+      "row_id": "5f8ba590-7200-4c07-973d-c9829cfc353a",
+      "page_id": "dcf1947b-a05c-4eb7-b046-2d818ea55e03",
       "line_number": 6,
       "status": "proposed",
       "fields": {
         "date": {
-          "current": null,
-          "ai": null,
-          "confidence": "low",
-          "unclear": true,
+          "current": "2026-09-21",
+          "ai": "2026-09-21",
+          "confidence": "high",
+          "unclear": false,
           "edited": false,
-          "raw_text": "21/09"
+          "raw_text": null
         },
         "customer": {
           "current": "Imran",
@@ -969,9 +958,9 @@
           "raw_text": null
         },
         "item": {
-          "current": "eggs 2 dozen",
-          "ai": "eggs 2 dozen",
-          "confidence": "medium",
+          "current": "dozen",
+          "ai": "dozen",
+          "confidence": "low",
           "unclear": false,
           "edited": false,
           "raw_text": null
@@ -990,19 +979,18 @@
           "confidence": "high",
           "unclear": false,
           "edited": false,
-          "raw_text": null
+          "raw_text": "credit"
         }
       },
       "bbox": {
-        "x_min": 0.169,
-        "y_min": 0.389,
-        "x_max": 0.866,
-        "y_max": 0.436
+        "x_min": 0.174,
+        "y_min": 0.392,
+        "x_max": 0.86,
+        "y_max": 0.431
       },
-      "crop_url": "/pages/192e2516-1b97-4cc4-a774-69b49e20f2d0/rows/b597bb4b-87e8-492c-b8a1-23aa57ee9115/crop",
+      "crop_url": "/pages/dcf1947b-a05c-4eb7-b046-2d818ea55e03/rows/5f8ba590-7200-4c07-973d-c9829cfc353a/crop",
       "warnings": [],
       "missing_fields": [
-        "date",
         "customer"
       ],
       "complete": false,
@@ -1016,7 +1004,7 @@
         "status": "exact",
         "candidates": [
           {
-            "customer_id": "8b4c8299-edac-4146-8155-4c99a395e6cb",
+            "customer_id": "b77a78a2-0767-4aa6-bdf1-7e4e82ab47e5",
             "customer_name": "Imran",
             "score": 100,
             "matched_string": "Imran",
@@ -1031,11 +1019,11 @@
     }
   ],
   "customer_matches": {
-    "e8f07a72-29bb-477d-82f2-ff1de0ef7d02": {
+    "1a56ee79-8f0c-40ab-ac48-898cc601e672": {
       "status": "exact",
       "candidates": [
         {
-          "customer_id": "aa23b8c2-1006-4290-b7c8-8910f64103c1",
+          "customer_id": "eb926763-8212-4037-b446-b82570b73bcf",
           "customer_name": "Hamza",
           "score": 100,
           "matched_string": "Hamza",
@@ -1044,11 +1032,11 @@
       ],
       "suggestion": null
     },
-    "e006b4d6-0c0b-4b62-9ef0-dc21301d45ff": {
+    "18b14486-be91-4639-9ba7-9a33ea9bd847": {
       "status": "exact",
       "candidates": [
         {
-          "customer_id": "a47260bd-2a31-4ded-84ae-ff5222e7e698",
+          "customer_id": "f2608932-557e-4509-a31f-ffd614fda3b2",
           "customer_name": "Ayesha",
           "score": 100,
           "matched_string": "Ayesha",
@@ -1057,11 +1045,11 @@
       ],
       "suggestion": null
     },
-    "c312e392-ce6c-48b7-8019-b3c532288929": {
+    "d3a9ba03-ce51-4402-90cd-6bd9324d8103": {
       "status": "exact",
       "candidates": [
         {
-          "customer_id": "aa23b8c2-1006-4290-b7c8-8910f64103c1",
+          "customer_id": "eb926763-8212-4037-b446-b82570b73bcf",
           "customer_name": "Hamza",
           "score": 100,
           "matched_string": "Hamza",
@@ -1070,11 +1058,11 @@
       ],
       "suggestion": null
     },
-    "bfb18a30-de17-4222-8c0d-ac80d423e273": {
+    "f06ac4a9-1633-4452-b89d-6b24131f5760": {
       "status": "exact",
       "candidates": [
         {
-          "customer_id": "8b4c8299-edac-4146-8155-4c99a395e6cb",
+          "customer_id": "b77a78a2-0767-4aa6-bdf1-7e4e82ab47e5",
           "customer_name": "Imran",
           "score": 100,
           "matched_string": "Imran",
@@ -1083,11 +1071,11 @@
       ],
       "suggestion": null
     },
-    "6d9001bc-79a9-4ee2-8f24-17e78ea1fc92": {
+    "0a58d337-ebf9-4e77-9d44-4842b43929aa": {
       "status": "exact",
       "candidates": [
         {
-          "customer_id": "a47260bd-2a31-4ded-84ae-ff5222e7e698",
+          "customer_id": "f2608932-557e-4509-a31f-ffd614fda3b2",
           "customer_name": "Ayesha",
           "score": 100,
           "matched_string": "Ayesha",
@@ -1096,11 +1084,11 @@
       ],
       "suggestion": null
     },
-    "b597bb4b-87e8-492c-b8a1-23aa57ee9115": {
+    "5f8ba590-7200-4c07-973d-c9829cfc353a": {
       "status": "exact",
       "candidates": [
         {
-          "customer_id": "8b4c8299-edac-4146-8155-4c99a395e6cb",
+          "customer_id": "b77a78a2-0767-4aa6-bdf1-7e4e82ab47e5",
           "customer_name": "Imran",
           "score": 100,
           "matched_string": "Imran",
@@ -1112,111 +1100,111 @@
   },
   "customers": [
     {
-      "id": "aa23b8c2-1006-4290-b7c8-8910f64103c1",
+      "id": "eb926763-8212-4037-b446-b82570b73bcf",
       "name": "Hamza",
-      "created_at": "2026-11-11T17:15:57.635593",
+      "created_at": "2026-11-28T08:10:43.521739",
       "deleted": false
     },
     {
-      "id": "a47260bd-2a31-4ded-84ae-ff5222e7e698",
+      "id": "f2608932-557e-4509-a31f-ffd614fda3b2",
       "name": "Ayesha",
-      "created_at": "2026-11-11T17:15:57.644045",
+      "created_at": "2026-11-28T08:10:43.535316",
       "deleted": false
     },
     {
-      "id": "8b4c8299-edac-4146-8155-4c99a395e6cb",
+      "id": "b77a78a2-0767-4aa6-bdf1-7e4e82ab47e5",
       "name": "Imran",
-      "created_at": "2026-11-11T17:15:57.652850",
+      "created_at": "2026-11-28T08:10:43.545916",
       "deleted": false
     }
   ],
   "entries": [
     {
-      "id": "ba12dc1e-4d97-44e4-a3f7-e366d44df110",
-      "customer_id": "aa23b8c2-1006-4290-b7c8-8910f64103c1",
+      "id": "487c561a-07a2-45a3-8fd3-ff879e7c469a",
+      "customer_id": "eb926763-8212-4037-b446-b82570b73bcf",
       "amount_paisa": 145000,
       "entry_type": "udhaar",
-      "entry_date": "2025-09-01",
-      "source": "page:d0fe50b0-e888-4bc1-94f2-de7bb5c5ffb4:row1",
+      "entry_date": "2026-09-01",
+      "source": "page:251b623d-7159-4207-be78-8254d03233ae:row1",
       "status": "confirmed",
       "notes": "rice 5kg",
       "deleted": false,
-      "created_at": "2026-11-11T17:15:57.667958",
+      "created_at": "2026-11-28T08:10:43.564213",
       "confidence_amount": "high",
       "confidence_type": "high",
       "confidence_date": "high"
     },
     {
-      "id": "ba267d00-25d2-4583-bf2e-d5611c84dc05",
-      "customer_id": "a47260bd-2a31-4ded-84ae-ff5222e7e698",
+      "id": "3d4cdc03-3212-44df-9a4c-d1f264467b87",
+      "customer_id": "f2608932-557e-4509-a31f-ffd614fda3b2",
       "amount_paisa": 189000,
       "entry_type": "udhaar",
-      "entry_date": "2025-09-03",
-      "source": "page:d0fe50b0-e888-4bc1-94f2-de7bb5c5ffb4:row2",
+      "entry_date": "2026-09-03",
+      "source": "page:251b623d-7159-4207-be78-8254d03233ae:row2",
       "status": "confirmed",
       "notes": "oil 3L",
       "deleted": false,
-      "created_at": "2026-11-11T17:15:57.671318",
+      "created_at": "2026-11-28T08:10:43.570326",
       "confidence_amount": "high",
       "confidence_type": "high",
       "confidence_date": "high"
     },
     {
-      "id": "35c7d1c5-2f5a-4259-85df-10db7719c77e",
-      "customer_id": "aa23b8c2-1006-4290-b7c8-8910f64103c1",
+      "id": "d252d618-0745-4111-a8dc-26f26d5deb72",
+      "customer_id": "eb926763-8212-4037-b446-b82570b73bcf",
       "amount_paisa": 100000,
       "entry_type": "jama",
-      "entry_date": "2025-09-06",
-      "source": "page:d0fe50b0-e888-4bc1-94f2-de7bb5c5ffb4:row3",
+      "entry_date": "2026-09-06",
+      "source": "page:251b623d-7159-4207-be78-8254d03233ae:row3",
       "status": "confirmed",
       "notes": "paid",
       "deleted": false,
-      "created_at": "2026-11-11T17:15:57.673147",
+      "created_at": "2026-11-28T08:10:43.574136",
       "confidence_amount": "high",
       "confidence_type": "high",
       "confidence_date": "high"
     },
     {
-      "id": "f36cbb76-425d-4c2f-a77a-4bea99f1f4d5",
-      "customer_id": "8b4c8299-edac-4146-8155-4c99a395e6cb",
+      "id": "9f1eb6e7-7aaa-4e1e-ab6f-ab42781c289f",
+      "customer_id": "b77a78a2-0767-4aa6-bdf1-7e4e82ab47e5",
       "amount_paisa": 56000,
       "entry_type": "udhaar",
-      "entry_date": "2025-09-09",
-      "source": "page:d0fe50b0-e888-4bc1-94f2-de7bb5c5ffb4:row4",
+      "entry_date": "2026-09-09",
+      "source": "page:251b623d-7159-4207-be78-8254d03233ae:row4",
       "status": "confirmed",
       "notes": "biscuits, tea",
       "deleted": false,
-      "created_at": "2026-11-11T17:15:57.674812",
+      "created_at": "2026-11-28T08:10:43.577989",
       "confidence_amount": "high",
       "confidence_type": "high",
       "confidence_date": "high"
     },
     {
-      "id": "3ca426b9-5d1f-42aa-aad2-19299fd64871",
-      "customer_id": "a47260bd-2a31-4ded-84ae-ff5222e7e698",
+      "id": "75827f1a-cd7e-4920-afe0-5753ac661dba",
+      "customer_id": "f2608932-557e-4509-a31f-ffd614fda3b2",
       "amount_paisa": 189000,
       "entry_type": "jama",
-      "entry_date": "2025-09-14",
-      "source": "page:d0fe50b0-e888-4bc1-94f2-de7bb5c5ffb4:row5",
+      "entry_date": "2026-09-14",
+      "source": "page:251b623d-7159-4207-be78-8254d03233ae:row5",
       "status": "confirmed",
-      "notes": "paid",
+      "notes": "paid\neggs 2",
       "deleted": false,
-      "created_at": "2026-11-11T17:15:57.676446",
+      "created_at": "2026-11-28T08:10:43.581500",
       "confidence_amount": "high",
       "confidence_type": "high",
       "confidence_date": "high"
     },
     {
-      "id": "76365569-a70b-448b-83ba-9af41617974c",
-      "customer_id": "8b4c8299-edac-4146-8155-4c99a395e6cb",
+      "id": "354a713d-499d-4043-b20a-de4358ab597a",
+      "customer_id": "b77a78a2-0767-4aa6-bdf1-7e4e82ab47e5",
       "amount_paisa": 72000,
       "entry_type": "udhaar",
-      "entry_date": "2025-09-21",
-      "source": "page:d0fe50b0-e888-4bc1-94f2-de7bb5c5ffb4:row6",
+      "entry_date": "2026-09-21",
+      "source": "page:251b623d-7159-4207-be78-8254d03233ae:row6",
       "status": "confirmed",
-      "notes": "eggs 2 dozen",
+      "notes": "dozen",
       "deleted": false,
-      "created_at": "2026-11-11T17:15:57.678028",
+      "created_at": "2026-11-28T08:10:43.585710",
       "confidence_amount": "high",
       "confidence_type": "high",
       "confidence_date": "high"
@@ -1224,23 +1212,23 @@
   ],
   "balances": [
     {
-      "customer_id": "aa23b8c2-1006-4290-b7c8-8910f64103c1",
+      "customer_id": "eb926763-8212-4037-b446-b82570b73bcf",
       "customer_name": "Hamza",
       "balance_paisa": 45000,
       "is_advance": false,
-      "days_overdue": 436,
-      "oldest_unpaid_date": "2025-09-01"
+      "days_overdue": 88,
+      "oldest_unpaid_date": "2026-09-01"
     },
     {
-      "customer_id": "8b4c8299-edac-4146-8155-4c99a395e6cb",
+      "customer_id": "b77a78a2-0767-4aa6-bdf1-7e4e82ab47e5",
       "customer_name": "Imran",
       "balance_paisa": 128000,
       "is_advance": false,
-      "days_overdue": 428,
-      "oldest_unpaid_date": "2025-09-09"
+      "days_overdue": 80,
+      "oldest_unpaid_date": "2026-09-09"
     },
     {
-      "customer_id": "a47260bd-2a31-4ded-84ae-ff5222e7e698",
+      "customer_id": "f2608932-557e-4509-a31f-ffd614fda3b2",
       "customer_name": "Ayesha",
       "balance_paisa": 0,
       "is_advance": false,
@@ -1249,7 +1237,7 @@
     }
   ],
   "summary": {
-    "year": 2025,
+    "year": 2026,
     "month": 9,
     "customer_id": null,
     "udhaar_total_paisa": 462000,
@@ -1260,11 +1248,11 @@
   "reminder_candidates": {
     "items": [
       {
-        "customer_id": "aa23b8c2-1006-4290-b7c8-8910f64103c1",
+        "customer_id": "eb926763-8212-4037-b446-b82570b73bcf",
         "customer_name": "Hamza",
         "balance_paisa": 45000,
-        "oldest_unpaid_date": "2025-09-01",
-        "days_overdue": 436,
+        "oldest_unpaid_date": "2026-09-01",
+        "days_overdue": 88,
         "has_phone": true,
         "do_not_remind": false,
         "proof_available": true,
@@ -1272,11 +1260,11 @@
         "open_draft_id": null
       },
       {
-        "customer_id": "8b4c8299-edac-4146-8155-4c99a395e6cb",
+        "customer_id": "b77a78a2-0767-4aa6-bdf1-7e4e82ab47e5",
         "customer_name": "Imran",
         "balance_paisa": 128000,
-        "oldest_unpaid_date": "2025-09-09",
-        "days_overdue": 428,
+        "oldest_unpaid_date": "2026-09-09",
+        "days_overdue": 80,
         "has_phone": true,
         "do_not_remind": false,
         "proof_available": true,
@@ -1289,90 +1277,89 @@
     "offset": 0
   },
   "reminder_settings": {
-    "aa23b8c2-1006-4290-b7c8-8910f64103c1": {
-      "customer_id": "aa23b8c2-1006-4290-b7c8-8910f64103c1",
+    "eb926763-8212-4037-b446-b82570b73bcf": {
+      "customer_id": "eb926763-8212-4037-b446-b82570b73bcf",
       "do_not_remind": false,
       "phone": "920000000",
       "has_phone": true
     },
-    "a47260bd-2a31-4ded-84ae-ff5222e7e698": {
-      "customer_id": "a47260bd-2a31-4ded-84ae-ff5222e7e698",
+    "f2608932-557e-4509-a31f-ffd614fda3b2": {
+      "customer_id": "f2608932-557e-4509-a31f-ffd614fda3b2",
       "do_not_remind": false,
       "phone": "920000000",
       "has_phone": true
     },
-    "8b4c8299-edac-4146-8155-4c99a395e6cb": {
-      "customer_id": "8b4c8299-edac-4146-8155-4c99a395e6cb",
+    "b77a78a2-0767-4aa6-bdf1-7e4e82ab47e5": {
+      "customer_id": "b77a78a2-0767-4aa6-bdf1-7e4e82ab47e5",
       "do_not_remind": false,
       "phone": "920000000",
       "has_phone": true
     }
   },
   "reminder_draft": {
-    "reminder_id": "080ab013-9506-401e-9ba3-9fc9c12374df",
-    "customer_id": "aa23b8c2-1006-4290-b7c8-8910f64103c1",
+    "reminder_id": "a7c210bf-65aa-4dca-b06d-4e37be9d923f",
+    "customer_id": "eb926763-8212-4037-b446-b82570b73bcf",
     "customer_name": "Hamza",
     "status": "draft",
     "language": "urdu",
     "direction": "rtl",
     "shop_name": null,
     "include_proof_note": true,
-    "message_text": "السلام علیکم ⁨Hamza⁩،\n\nہمارے کھاتے کے مطابق آپ کے ذمے ⁨Rs. 450⁩ باقی ہیں، جن میں سب سے پرانا حساب ⁨1 ستمبر 2025⁩ کا ہے۔ حوالے کے لیے ہمارے کھاتے کے صفحے کی تصویر ساتھ شامل ہے۔ جب آپ کو سہولت ہو، براہِ مہربانی یہ رقم ادا کر دیجیے۔\n\nآپ کے تعاون کا شکریہ۔",
+    "message_text": "السلام علیکم ⁨Hamza⁩،\n\nہمارے کھاتے کے مطابق آپ کے ذمے ⁨Rs. 450⁩ باقی ہیں، جن میں سب سے پرانا حساب ⁨1 ستمبر 2026⁩ کا ہے۔ حوالے کے لیے ہمارے کھاتے کے صفحے کی تصویر ساتھ شامل ہے۔ جب آپ کو سہولت ہو، براہِ مہربانی یہ رقم ادا کر دیجیے۔\n\nآپ کے تعاون کا شکریہ۔",
     "balance_paisa": 45000,
-    "oldest_unpaid_date": "2025-09-01",
-    "days_overdue": 436,
+    "oldest_unpaid_date": "2026-09-01",
+    "days_overdue": 88,
     "proof_available": true,
-    "proof_url": "/reminders/080ab013-9506-401e-9ba3-9fc9c12374df/proof",
+    "proof_url": "/reminders/a7c210bf-65aa-4dca-b06d-4e37be9d923f/proof",
     "proof_filename": "reminder-hamza-proof.png",
     "share_link": null,
     "share": {
       "share_link": null,
       "share_text": null,
-      "proof_url": "/reminders/080ab013-9506-401e-9ba3-9fc9c12374df/proof",
+      "proof_url": "/reminders/a7c210bf-65aa-4dca-b06d-4e37be9d923f/proof",
       "proof_filename": "reminder-hamza-proof.png",
       "proof_content_type": "image/png"
     },
     "approved_at": null,
     "delivery": null,
-    "created_at": "2026-11-11T17:15:57.708085"
+    "created_at": "2026-11-28T08:10:43.608509"
   },
   "reminder_approved": {
-    "reminder_id": "080ab013-9506-401e-9ba3-9fc9c12374df",
-    "customer_id": "aa23b8c2-1006-4290-b7c8-8910f64103c1",
+    "reminder_id": "a7c210bf-65aa-4dca-b06d-4e37be9d923f",
+    "customer_id": "eb926763-8212-4037-b446-b82570b73bcf",
     "customer_name": "Hamza",
     "status": "approved",
     "language": "urdu",
     "direction": "rtl",
     "shop_name": null,
     "include_proof_note": true,
-    "message_text": "السلام علیکم ⁨Hamza⁩،\n\nہمارے کھاتے کے مطابق آپ کے ذمے ⁨Rs. 450⁩ باقی ہیں، جن میں سب سے پرانا حساب ⁨1 ستمبر 2025⁩ کا ہے۔ حوالے کے لیے ہمارے کھاتے کے صفحے کی تصویر ساتھ شامل ہے۔ جب آپ کو سہولت ہو، براہِ مہربانی یہ رقم ادا کر دیجیے۔\n\nآپ کے تعاون کا شکریہ۔",
+    "message_text": "السلام علیکم ⁨Hamza⁩،\n\nہمارے کھاتے کے مطابق آپ کے ذمے ⁨Rs. 450⁩ باقی ہیں، جن میں سب سے پرانا حساب ⁨1 ستمبر 2026⁩ کا ہے۔ حوالے کے لیے ہمارے کھاتے کے صفحے کی تصویر ساتھ شامل ہے۔ جب آپ کو سہولت ہو، براہِ مہربانی یہ رقم ادا کر دیجیے۔\n\nآپ کے تعاون کا شکریہ۔",
     "balance_paisa": 45000,
-    "oldest_unpaid_date": "2025-09-01",
-    "days_overdue": 436,
+    "oldest_unpaid_date": "2026-09-01",
+    "days_overdue": 88,
     "proof_available": true,
-    "proof_url": "/reminders/080ab013-9506-401e-9ba3-9fc9c12374df/proof",
+    "proof_url": "/reminders/a7c210bf-65aa-4dca-b06d-4e37be9d923f/proof",
     "proof_filename": "reminder-hamza-proof.png",
-    "share_link": "https://wa.me/920000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%20%E2%81%A8Hamza%E2%81%A9%D8%8C%0A%0A%DB%81%D9%85%D8%A7%D8%B1%DB%92%20%DA%A9%DA%BE%D8%A7%D8%AA%DB%92%20%DA%A9%DB%92%20%D9%85%D8%B7%D8%A7%D8%A8%D9%82%20%D8%A2%D9%BE%20%DA%A9%DB%92%20%D8%B0%D9%85%DB%92%20%E2%81%A8Rs.%20450%E2%81%A9%20%D8%A8%D8%A7%D9%82%DB%8C%20%DB%81%DB%8C%DA%BA%D8%8C%20%D8%AC%D9%86%20%D9%85%DB%8C%DA%BA%20%D8%B3%D8%A8%20%D8%B3%DB%92%20%D9%BE%D8%B1%D8%A7%D9%86%D8%A7%20%D8%AD%D8%B3%D8%A7%D8%A8%20%E2%81%A81%20%D8%B3%D8%AA%D9%85%D8%A8%D8%B1%202025%E2%81%A9%20%DA%A9%D8%A7%20%DB%81%DB%92%DB%94%20%D8%AD%D9%88%D8%A7%D9%84%DB%92%20%DA%A9%DB%92%20%D9%84%DB%8C%DB%92%20%DB%81%D9%85%D8%A7%D8%B1%DB%92%20%DA%A9%DA%BE%D8%A7%D8%AA%DB%92%20%DA%A9%DB%92%20%D8%B5%D9%81%D8%AD%DB%92%20%DA%A9%DB%8C%20%D8%AA%D8%B5%D9%88%DB%8C%D8%B1%20%D8%B3%D8%A7%D8%AA%DA%BE%20%D8%B4%D8%A7%D9%85%D9%84%20%DB%81%DB%92%DB%94%20%D8%AC%D8%A8%20%D8%A2%D9%BE%20%DA%A9%D9%88%20%D8%B3%DB%81%D9%88%D9%84%D8%AA%20%DB%81%D9%88%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%81%D9%90%20%D9%85%DB%81%D8%B1%D8%A8%D8%A7%D9%86%DB%8C%20%DB%8C%DB%81%20%D8%B1%D9%82%D9%85%20%D8%A7%D8%AF%D8%A7%20%DA%A9%D8%B1%20%D8%AF%DB%8C%D8%AC%DB%8C%DB%92%DB%94%0A%0A%D8%A2%D9%BE%20%DA%A9%DB%92%20%D8%AA%D8%B9%D8%A7%D9%88%D9%86%20%DA%A9%D8%A7%20%D8%B4%DA%A9%D8%B1%DB%8C%DB%81%DB%94",
+    "share_link": "https://wa.me/920000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%20%E2%81%A8Hamza%E2%81%A9%D8%8C%0A%0A%DB%81%D9%85%D8%A7%D8%B1%DB%92%20%DA%A9%DA%BE%D8%A7%D8%AA%DB%92%20%DA%A9%DB%92%20%D9%85%D8%B7%D8%A7%D8%A8%D9%82%20%D8%A2%D9%BE%20%DA%A9%DB%92%20%D8%B0%D9%85%DB%92%20%E2%81%A8Rs.%20450%E2%81%A9%20%D8%A8%D8%A7%D9%82%DB%8C%20%DB%81%DB%8C%DA%BA%D8%8C%20%D8%AC%D9%86%20%D9%85%DB%8C%DA%BA%20%D8%B3%D8%A8%20%D8%B3%DB%92%20%D9%BE%D8%B1%D8%A7%D9%86%D8%A7%20%D8%AD%D8%B3%D8%A7%D8%A8%20%E2%81%A81%20%D8%B3%D8%AA%D9%85%D8%A8%D8%B1%202026%E2%81%A9%20%DA%A9%D8%A7%20%DB%81%DB%92%DB%94%20%D8%AD%D9%88%D8%A7%D9%84%DB%92%20%DA%A9%DB%92%20%D9%84%DB%8C%DB%92%20%DB%81%D9%85%D8%A7%D8%B1%DB%92%20%DA%A9%DA%BE%D8%A7%D8%AA%DB%92%20%DA%A9%DB%92%20%D8%B5%D9%81%D8%AD%DB%92%20%DA%A9%DB%8C%20%D8%AA%D8%B5%D9%88%DB%8C%D8%B1%20%D8%B3%D8%A7%D8%AA%DA%BE%20%D8%B4%D8%A7%D9%85%D9%84%20%DB%81%DB%92%DB%94%20%D8%AC%D8%A8%20%D8%A2%D9%BE%20%DA%A9%D9%88%20%D8%B3%DB%81%D9%88%D9%84%D8%AA%20%DB%81%D9%88%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%81%D9%90%20%D9%85%DB%81%D8%B1%D8%A8%D8%A7%D9%86%DB%8C%20%DB%8C%DB%81%20%D8%B1%D9%82%D9%85%20%D8%A7%D8%AF%D8%A7%20%DA%A9%D8%B1%20%D8%AF%DB%8C%D8%AC%DB%8C%DB%92%DB%94%0A%0A%D8%A2%D9%BE%20%DA%A9%DB%92%20%D8%AA%D8%B9%D8%A7%D9%88%D9%86%20%DA%A9%D8%A7%20%D8%B4%DA%A9%D8%B1%DB%8C%DB%81%DB%94",
     "share": {
-      "share_link": "https://wa.me/920000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%20%E2%81%A8Hamza%E2%81%A9%D8%8C%0A%0A%DB%81%D9%85%D8%A7%D8%B1%DB%92%20%DA%A9%DA%BE%D8%A7%D8%AA%DB%92%20%DA%A9%DB%92%20%D9%85%D8%B7%D8%A7%D8%A8%D9%82%20%D8%A2%D9%BE%20%DA%A9%DB%92%20%D8%B0%D9%85%DB%92%20%E2%81%A8Rs.%20450%E2%81%A9%20%D8%A8%D8%A7%D9%82%DB%8C%20%DB%81%DB%8C%DA%BA%D8%8C%20%D8%AC%D9%86%20%D9%85%DB%8C%DA%BA%20%D8%B3%D8%A8%20%D8%B3%DB%92%20%D9%BE%D8%B1%D8%A7%D9%86%D8%A7%20%D8%AD%D8%B3%D8%A7%D8%A8%20%E2%81%A81%20%D8%B3%D8%AA%D9%85%D8%A8%D8%B1%202025%E2%81%A9%20%DA%A9%D8%A7%20%DB%81%DB%92%DB%94%20%D8%AD%D9%88%D8%A7%D9%84%DB%92%20%DA%A9%DB%92%20%D9%84%DB%8C%DB%92%20%DB%81%D9%85%D8%A7%D8%B1%DB%92%20%DA%A9%DA%BE%D8%A7%D8%AA%DB%92%20%DA%A9%DB%92%20%D8%B5%D9%81%D8%AD%DB%92%20%DA%A9%DB%8C%20%D8%AA%D8%B5%D9%88%DB%8C%D8%B1%20%D8%B3%D8%A7%D8%AA%DA%BE%20%D8%B4%D8%A7%D9%85%D9%84%20%DB%81%DB%92%DB%94%20%D8%AC%D8%A8%20%D8%A2%D9%BE%20%DA%A9%D9%88%20%D8%B3%DB%81%D9%88%D9%84%D8%AA%20%DB%81%D9%88%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%81%D9%90%20%D9%85%DB%81%D8%B1%D8%A8%D8%A7%D9%86%DB%8C%20%DB%8C%DB%81%20%D8%B1%D9%82%D9%85%20%D8%A7%D8%AF%D8%A7%20%DA%A9%D8%B1%20%D8%AF%DB%8C%D8%AC%DB%8C%DB%92%DB%94%0A%0A%D8%A2%D9%BE%20%DA%A9%DB%92%20%D8%AA%D8%B9%D8%A7%D9%88%D9%86%20%DA%A9%D8%A7%20%D8%B4%DA%A9%D8%B1%DB%8C%DB%81%DB%94",
-      "share_text": "السلام علیکم ⁨Hamza⁩،\n\nہمارے کھاتے کے مطابق آپ کے ذمے ⁨Rs. 450⁩ باقی ہیں، جن میں سب سے پرانا حساب ⁨1 ستمبر 2025⁩ کا ہے۔ حوالے کے لیے ہمارے کھاتے کے صفحے کی تصویر ساتھ شامل ہے۔ جب آپ کو سہولت ہو، براہِ مہربانی یہ رقم ادا کر دیجیے۔\n\nآپ کے تعاون کا شکریہ۔",
-      "proof_url": "/reminders/080ab013-9506-401e-9ba3-9fc9c12374df/proof",
+      "share_link": "https://wa.me/920000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%20%E2%81%A8Hamza%E2%81%A9%D8%8C%0A%0A%DB%81%D9%85%D8%A7%D8%B1%DB%92%20%DA%A9%DA%BE%D8%A7%D8%AA%DB%92%20%DA%A9%DB%92%20%D9%85%D8%B7%D8%A7%D8%A8%D9%82%20%D8%A2%D9%BE%20%DA%A9%DB%92%20%D8%B0%D9%85%DB%92%20%E2%81%A8Rs.%20450%E2%81%A9%20%D8%A8%D8%A7%D9%82%DB%8C%20%DB%81%DB%8C%DA%BA%D8%8C%20%D8%AC%D9%86%20%D9%85%DB%8C%DA%BA%20%D8%B3%D8%A8%20%D8%B3%DB%92%20%D9%BE%D8%B1%D8%A7%D9%86%D8%A7%20%D8%AD%D8%B3%D8%A7%D8%A8%20%E2%81%A81%20%D8%B3%D8%AA%D9%85%D8%A8%D8%B1%202026%E2%81%A9%20%DA%A9%D8%A7%20%DB%81%DB%92%DB%94%20%D8%AD%D9%88%D8%A7%D9%84%DB%92%20%DA%A9%DB%92%20%D9%84%DB%8C%DB%92%20%DB%81%D9%85%D8%A7%D8%B1%DB%92%20%DA%A9%DA%BE%D8%A7%D8%AA%DB%92%20%DA%A9%DB%92%20%D8%B5%D9%81%D8%AD%DB%92%20%DA%A9%DB%8C%20%D8%AA%D8%B5%D9%88%DB%8C%D8%B1%20%D8%B3%D8%A7%D8%AA%DA%BE%20%D8%B4%D8%A7%D9%85%D9%84%20%DB%81%DB%92%DB%94%20%D8%AC%D8%A8%20%D8%A2%D9%BE%20%DA%A9%D9%88%20%D8%B3%DB%81%D9%88%D9%84%D8%AA%20%DB%81%D9%88%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%81%D9%90%20%D9%85%DB%81%D8%B1%D8%A8%D8%A7%D9%86%DB%8C%20%DB%8C%DB%81%20%D8%B1%D9%82%D9%85%20%D8%A7%D8%AF%D8%A7%20%DA%A9%D8%B1%20%D8%AF%DB%8C%D8%AC%DB%8C%DB%92%DB%94%0A%0A%D8%A2%D9%BE%20%DA%A9%DB%92%20%D8%AA%D8%B9%D8%A7%D9%88%D9%86%20%DA%A9%D8%A7%20%D8%B4%DA%A9%D8%B1%DB%8C%DB%81%DB%94",
+      "share_text": "السلام علیکم ⁨Hamza⁩،\n\nہمارے کھاتے کے مطابق آپ کے ذمے ⁨Rs. 450⁩ باقی ہیں، جن میں سب سے پرانا حساب ⁨1 ستمبر 2026⁩ کا ہے۔ حوالے کے لیے ہمارے کھاتے کے صفحے کی تصویر ساتھ شامل ہے۔ جب آپ کو سہولت ہو، براہِ مہربانی یہ رقم ادا کر دیجیے۔\n\nآپ کے تعاون کا شکریہ۔",
+      "proof_url": "/reminders/a7c210bf-65aa-4dca-b06d-4e37be9d923f/proof",
       "proof_filename": "reminder-hamza-proof.png",
       "proof_content_type": "image/png"
     },
-    "approved_at": "2026-11-11T17:15:57.735072",
+    "approved_at": "2026-11-28T08:10:43.624358",
     "delivery": "manual_share",
-    "created_at": "2026-11-11T17:15:57.708085"
+    "created_at": "2026-11-28T08:10:43.608509"
   },
   "errors": {
     "ROW_INCOMPLETE": {
       "status": 422,
       "body": {
         "error_code": "ROW_INCOMPLETE",
-        "message": "This row is incomplete, fill in: date, customer",
-        "message_ur": "یہ سطر مکمل نہیں ہے، یہ معلومات پُر کریں: date, customer",
+        "message": "This row is incomplete, fill in: customer",
+        "message_ur": "یہ سطر مکمل نہیں ہے، یہ معلومات پُر کریں: customer",
         "missing_fields": [
-          "date",
           "customer"
         ]
       }
@@ -1429,12 +1416,12 @@
   "assets": {
     "page_photo": "page-photo.png",
     "crops": {
-      "e8f07a72-29bb-477d-82f2-ff1de0ef7d02": "crop-01.png",
-      "e006b4d6-0c0b-4b62-9ef0-dc21301d45ff": "crop-02.png",
-      "c312e392-ce6c-48b7-8019-b3c532288929": "crop-03.png",
-      "bfb18a30-de17-4222-8c0d-ac80d423e273": "crop-04.png",
-      "6d9001bc-79a9-4ee2-8f24-17e78ea1fc92": "crop-05.png",
-      "b597bb4b-87e8-492c-b8a1-23aa57ee9115": "crop-06.png"
+      "1a56ee79-8f0c-40ab-ac48-898cc601e672": "crop-01.png",
+      "18b14486-be91-4639-9ba7-9a33ea9bd847": "crop-02.png",
+      "d3a9ba03-ce51-4402-90cd-6bd9324d8103": "crop-03.png",
+      "f06ac4a9-1633-4452-b89d-6b24131f5760": "crop-04.png",
+      "0a58d337-ebf9-4e77-9d44-4842b43929aa": "crop-05.png",
+      "5f8ba590-7200-4c07-973d-c9829cfc353a": "crop-06.png"
     },
     "proof": "reminder-proof.png"
   }

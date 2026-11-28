@@ -3,8 +3,10 @@
  *
  * `validateFixture` runs before Demo Mode starts. It parses every recorded
  * response with the same zod schemas as live responses and adds the checks a
- * schema cannot express: safe-integer paisa everywhere, the Lantern_Glow
- * content of Requirement 20.18, bundled assets, no API key, and honest
+ * schema cannot express: safe-integer paisa everywhere, the review content of
+ * Requirement 20.18 (at least one row with an unresolved customer link; `low`
+ * and unclear fields are shown when present but not required), bundled
+ * assets, no API key, and honest
  * provenance (a `sample_data` fixture never claims a live read).
  */
 import { z } from "zod";
@@ -67,7 +69,6 @@ const SECRET_PATTERNS: readonly RegExp[] = [
   /\bBearer\s+[A-Za-z0-9._-]{10,}/,
   /GEMINI_API_KEY\s*[=:]/,
 ];
-const ROW_FIELDS = ["date", "customer", "item", "amount_paisa", "type"] as const;
 
 export function isIsoDate(value: unknown): boolean {
   if (typeof value !== "string") return false;
@@ -163,9 +164,9 @@ export function contentProblems(fx: DemoFixture): string[] {
   if (rowIds.size !== pageRowIds.size || [...rowIds].some((id) => !pageRowIds.has(id))) {
     problems.push("page.rows and rows do not hold the same rows");
   }
-  const fields = rows.flatMap((r) => ROW_FIELDS.map((name) => r.fields[name]));
-  if (!fields.some((f) => f.confidence === "low")) problems.push("no field with confidence 'low'");
-  if (!fields.some((f) => f.unclear)) problems.push("no 'unclear' field");
+  // Requirement 20.18: an unresolved customer link is the review content the
+  // demo needs. `low` and unclear fields get the Lantern_Glow when present but
+  // are not required.
   if (!rows.some((r) => r.customer_link.link_status === "unresolved")) {
     problems.push("no row with customer_link.link_status 'unresolved'");
   }

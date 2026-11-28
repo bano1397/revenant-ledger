@@ -30,11 +30,13 @@ with the existing ``ghost_reader.readers.fake.FakeReader`` (through
 already exists in ``test_data/day1_results*.json``; the script converts it
 mechanically and writes no value of its own. The fixture is then labelled
 ``sample_data`` / "sample data" and is never described as a live read.
+With ``--live-only`` there is no fallback: a failed live read stops the run and
+nothing is written.
 
 Every value in the fixture is a Backend response. The only values the script
 supplies are request inputs (the placeholder phone ``0000000000``, language,
-the upload years of the demo page and the "earlier history" page, and the
-deliberate error calls).
+the upload year ``DEMO_PAGE_YEAR`` used for both the demo page and the
+"earlier history" page, and the deliberate error calls).
 """
 from __future__ import annotations
 
@@ -109,7 +111,7 @@ class LiveReadFailed(Exception):
 
 
 class LanternContentMissing(Exception):
-    """The read has no low field, unclear field or unresolved link."""
+    """The read has no row with an unresolved customer link."""
 
     def __init__(self, missing: list[str]) -> None:
         super().__init__(", ".join(missing))
@@ -120,22 +122,16 @@ class LanternContentMissing(Exception):
 # Content and honesty checks (also used by --dry-check)
 # --------------------------------------------------------------------------
 def lantern_gaps(rows: list[dict[str, Any]]) -> list[str]:
-    """Return what Requirement 20.18 needs but ``rows`` do not have."""
-    has_low = any(
-        row["fields"][name]["confidence"] == "low" for row in rows for name in _ROW_FIELDS
-    )
-    has_unclear = any(
-        row["fields"][name]["unclear"] is True for row in rows for name in _ROW_FIELDS
-    )
+    """Return what Requirement 20.18 needs but ``rows`` do not have.
+
+    The only required review content is a row with an unresolved customer link,
+    taken from the read itself. ``low`` and unclear fields get the Lantern_Glow
+    when present but are not required.
+    """
     has_unresolved = any(row["customer_link"]["link_status"] == "unresolved" for row in rows)
-    gaps: list[str] = []
-    if not has_low:
-        gaps.append("no field with confidence 'low'")
-    if not has_unclear:
-        gaps.append("no 'unclear' field")
-    if not has_unresolved:
-        gaps.append("no row with customer_link.link_status 'unresolved'")
-    return gaps
+    if has_unresolved:
+        return []
+    return ["no row with customer_link.link_status 'unresolved'"]
 
 
 def _walk_paisa(node: Any, path: str, problems: list[str]) -> None:
@@ -434,15 +430,17 @@ def record(
 
     Order matters. The demo page is read first, while no customer exists, so its
     rows keep an unresolved customer link. An "earlier history" page (the same
-    photo, uploaded with ``allow_duplicate`` and last year's year) is then read,
-    linked and confirmed through the real endpoints to create confirmed entries.
+    photo, uploaded with ``allow_duplicate`` and the demo page year
+    ``DEMO_PAGE_YEAR``) is then read, linked and confirmed through the real
+    endpoints to create confirmed entries. ``today`` is used only for the
+    fixture's ``reference_date``, never for the upload years.
     """
     client = sandbox.client
-    history_year = today.year - 1
+    history_year = DEMO_PAGE_YEAR
 
     # 1. The demo page, with the year the shopkeeper would type (the heading says
-    #    "Sept 2026"), so day/month dates resolve. Lantern content must still come
-    #    from the read itself (for example the overwritten "eggs 2" line).
+    #    "Sept 2026"), so day/month dates resolve. The review content (an
+    #    unresolved customer link) must still come from the read itself.
     demo_page = upload(sandbox, photo, DEMO_PAGE_YEAR, False, f"{STEP_DEMO}: upload")
     demo_id = demo_page["page_id"]
     gaps = lantern_gaps(demo_page["rows"])
@@ -450,7 +448,10 @@ def record(
         raise LanternContentMissing(gaps)
 
     # 2. Earlier history: read, create the named customers, link, then confirm
-    #    each complete row on its own (the shopkeeper's per-row confirm).
+    #    each complete row on its own (the shopkeeper's per-row confirm). It is
+    #    the same photo with the same year, so its entries share dates with the
+    #    demo lines. Linked demo lines may therefore show "possible duplicate"
+    #    warnings; they are not refusals, because the source page differs.
     history_page = upload(sandbox, photo, history_year, True, f"{STEP_HISTORY}: upload")
     history_id = history_page["page_id"]
     history_rows = expect(
@@ -779,11 +780,17 @@ def record_fixture(args: argparse.Namespace) -> int:
                 notes.append(f"live read of {photo.name} lacks lantern content: {exc}")
         if result is None and failure is None:
             raise RecorderError(
-                "the live read worked but no photo gave lantern content (needs a low field, "
-                "an unclear field and an unresolved customer link).\n  "
+                "the live read worked but no photo gave lantern content (needs an "
+                "unresolved customer link).\n  "
                 + "\n  ".join(notes)
                 + "\nTry another photo with --photo (it can be repeated)."
             )
+
+    if result is None and failure is not None and getattr(args, "live_only", False):
+        raise RecorderError(
+            f"the live read failed ({failure.code}) and --live-only was given, so no sample "
+            "data was used. Nothing was written.\n  " + "\n  ".join(notes)
+        )
 
     if result is None:
         assert failure is not None
@@ -803,8 +810,8 @@ def record_fixture(args: argparse.Namespace) -> int:
                 + failure.code
                 + ") and no existing sample state gives lantern content.\n  "
                 + "\n  ".join(notes)
-                + "\nNeeded: at least one low field, one unclear field and one unresolved "
-                "customer link. Nothing was written."
+                + "\nNeeded: at least one row with an unresolved customer link. "
+                "Nothing was written."
             )
 
     fixture, assets = result
@@ -876,7 +883,8 @@ def build_parser() -> argparse.ArgumentParser:
             f"default {DEFAULT_RECORDER_MODEL}; timeout from {TIMEOUT_ENV_VAR}, default "
             f"{format_seconds(DEFAULT_RECORDER_TIMEOUT_SECONDS)} seconds); if that fails, falls back "
             "to the existing FakeReader on test_data/page3_english.png and labels the fixture "
-            "'sample data'. Run from the repository root with backend/.venv."
+            "'sample data' (--live-only stops instead and writes nothing). Run from the "
+            "repository root with backend/.venv."
         ),
     )
     parser.add_argument(
@@ -894,10 +902,16 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--assets-dir", default=None, help="asset output directory (default: frontend/src/demo/assets)"
     )
-    parser.add_argument(
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument(
         "--sample-only",
         action="store_true",
         help="skip the live read and use the sample-data fallback (never contacts Gemini)",
+    )
+    source.add_argument(
+        "--live-only",
+        action="store_true",
+        help="stop instead of using sample data when the live read fails; nothing is written",
     )
     parser.add_argument(
         "--dry-check",

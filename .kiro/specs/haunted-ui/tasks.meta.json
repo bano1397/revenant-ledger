@@ -1721,6 +1721,11 @@
         "executionId": "24d41821-7b4f-48f2-8173-5f813b24fbba",
         "chatSessionId": "sess_2fb73726-b323-4664-9d81-584cedfd7a26",
         "timestamp": 1794555920034
+      },
+      {
+        "executionId": "fa740001-6fd3-4d37-bc0a-8aca7b195985",
+        "chatSessionId": "sess_2fb73726-b323-4664-9d81-584cedfd7a26",
+        "timestamp": 1794560447796
       }
     ],
     "15.7 Make the Fixture_Recorder live-read timeout honour READER_TIMEOUT_SECONDS": [
@@ -1777,6 +1782,11 @@
         "executionId": "fa740001-6fd3-4d37-bc0a-8aca7b195985",
         "chatSessionId": "sess_2fb73726-b323-4664-9d81-584cedfd7a26",
         "timestamp": 1794560300938
+      },
+      {
+        "executionId": "fa740001-6fd3-4d37-bc0a-8aca7b195985",
+        "chatSessionId": "sess_2fb73726-b323-4664-9d81-584cedfd7a26",
+        "timestamp": 1794560447750
       }
     ]
   }

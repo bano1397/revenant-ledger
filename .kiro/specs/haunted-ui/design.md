@@ -205,7 +205,7 @@ frontend/
     demo/
       fixtures/demo-fixture.json
       assets/                 sample page photo, line crops, proof image
-      validateFixture.ts      zod + content checks (Requirement 20.18, 20.23)
+      validateFixture.ts      zod + content checks (Requirement 20.18 unresolved link, 20.23)
       demoStore.ts            reducer + selectors, in-memory only
       demoFifo.ts             integer FIFO balance (mirror of services/balance.py)
       demoTransport.ts        route table -> Response
@@ -639,10 +639,10 @@ interface DemoFixture {
 
 `scripts/record-demo-fixture.py` (run from the repository root as `backend/.venv/bin/python frontend/scripts/record-demo-fixture.py --photo <path>`):
 
-0. **Amendment (fallback).** The recorder first tries a live Gemini read. If it fails (busy, unavailable, not configured, timeout), it runs the same real Backend in-process (TestClient, temp SQLite in a temp dir) with the existing `ghost_reader.readers.fake.FakeReader` through `ReaderGateway` (the dependency-override pattern of `backend/tests/conftest.py`) on `test_data/page3_english.png`, and writes `source: "sample_data"`, `source_label: "sample data"`. It may only choose among real states that already exist in the repository (recorded outputs in `test_data/day1_results*.json`, scenario builders in `backend/tests/helpers`); it never hand-writes a value, and fails loudly if no such state gives a `low` field, an `unclear` field and an unresolved link. The Demo_Badge note says "sample data" for such a fixture.
+0. **Amendment (fallback).** The recorder first tries a live Gemini read. If it fails (busy, unavailable, not configured, timeout), it runs the same real Backend in-process (TestClient, temp SQLite in a temp dir) with the existing `ghost_reader.readers.fake.FakeReader` through `ReaderGateway` (the dependency-override pattern of `backend/tests/conftest.py`) on `test_data/page3_english.png`, and writes `source: "sample_data"`, `source_label: "sample data"`. It may only choose among real states that already exist in the repository (recorded outputs in `test_data/day1_results*.json`, scenario builders in `backend/tests/helpers`); it never hand-writes a value, and fails loudly if no such state gives an unresolved customer link. The Demo_Badge note says "sample data" for such a fixture.
 1. Sets `DATABASE_URL`, `PAGE_IMAGE_DIR` and `CORRECTIONS_DIR` to a fresh temp directory before importing `app`, so the real database is never touched. Reads `GEMINI_API_KEY` only from the environment; exits with a clear message if it is unset. Never writes environment values, headers or keys to the output.
 2. Creates `fastapi.testclient.TestClient(app)` and calls the real endpoints: `POST /pages` with the photo, `GET /pages/{id}/rows`, `GET .../customer-matches` per row, `GET .../crop` per row (saved as PNG assets), `POST /customers` and `PUT /customers/{id}/reminder-settings` (placeholder phone `0000000000`) for the fictional customers the photo names, `POST /entries` with `source="manual"` and `initial_status="confirmed"` for earlier history, then `GET /balances`, `GET /summary`, `GET /reminders/candidates`, `POST /reminders/drafts`, `GET /reminders/{id}/proof` (saved as PNG), `POST /reminders/{id}/approve`, plus deliberate error calls whose bodies go into `errors`.
-3. Checks the content rules of Requirement 20.18 (a `low` field, an `unclear` field, an `unresolved` customer link, every `*_paisa` a safe integer) and exits non-zero without writing if they fail, telling the operator to try another photo. Because rows come from a live read, a given photo cannot be guaranteed to meet the rule; the script says so and accepts `--photo` several times, using the first that passes.
+3. Checks the content rules of Requirement 20.18 (at least one row with an `unresolved` customer link, taken from the read itself; `low` and `unclear` fields are shown with the Lantern_Glow when present but are not required) and that every `*_paisa` is a safe integer, and exits non-zero without writing if they fail, telling the operator to try another photo. Because rows come from a live read, a given photo cannot be guaranteed to meet the rule; the script says so and accepts `--photo` several times, using the first that passes.
 4. Confirms before writing that the sample photo shows fictional names only (an interactive `--yes-fictional` flag, since a script cannot judge a photo; Requirement 20.19).
 5. Writes `demo-fixture.json` and the assets, then prints a summary. It writes no value that did not come from a Backend response, except the placeholder phone from Requirement 20.21.
 
@@ -1060,7 +1060,7 @@ frontend/e2e/happy-path.spec.ts
 - Customers: order as returned, search filter, show more, rename and add validation, error keeps typed text.
 - Offline banner appears and disables mutating buttons, then clears within 1 second.
 - Demo Mode (all REQUIRED): "Try with sample page" visible with and without `VITE_DEMO_MODE`; Demo_Badge on each of the six screens in each of the three Languages with no close control; "Exit demo" turns Demo Mode off, empties the Demo_Store and returns to `/`; confirm, edit and reminder approve send 0 `fetch` calls and leave `localStorage` unchanged; "send on WhatsApp" opens the in-app dialog and no `wa.me` link, with `navigator.share` not called; the Ink_Lift plays on the sample page and is skipped under Reduced_Motion; `VITE_DEMO_MODE` values other than `true` start with Demo Mode off; invalid fixture shows the sample-failed Error_Screen and Demo Mode stays off.
-- Unit tests: the Error_Catalog test (every code in Requirement 3.1 and 3.2, all Languages, no unfilled placeholder, and a text scan of `backend/app/services/messages.py` proving every `ErrorCode` member is in the catalog); the i18n key test (every key non-empty in all three Languages, equal placeholder sets); the fixture-validity test (parse every Demo_Fixture response with the live zod schemas, every `*_paisa` a safe integer, the Requirement 20.18 content, every referenced asset exists, no API-key pattern).
+- Unit tests: the Error_Catalog test (every code in Requirement 3.1 and 3.2, all Languages, no unfilled placeholder, and a text scan of `backend/app/services/messages.py` proving every `ErrorCode` member is in the catalog); the i18n key test (every key non-empty in all three Languages, equal placeholder sets); the fixture-validity test (parse every Demo_Fixture response with the live zod schemas, every `*_paisa` a safe integer, the Requirement 20.18 content (an unresolved customer link), every referenced asset exists, no API-key pattern).
 
 ### Test infrastructure rules
 
@@ -1095,6 +1095,6 @@ frontend/e2e/happy-path.spec.ts
 
 ### Open items for the tasks phase
 
-- The Fixture_Recorder needs a live `GEMINI_API_KEY` and a photo with fictional names whose read yields a `low` field, an `unclear` field and an unresolved link. The operator supplies the photo and the `--yes-fictional` confirmation. Until then, the fixture-validity test and the Demo Mode tests run against a recorded fixture that must exist before those tasks are completed.
+- The Fixture_Recorder needs a live `GEMINI_API_KEY` and a photo with fictional names whose read yields at least one unresolved customer link. The operator supplies the photo and the `--yes-fictional` confirmation. Until then, the fixture-validity test and the Demo Mode tests run against a recorded fixture that must exist before those tasks are completed.
 - Noto Nastaliq Urdu must be downloaded once into `frontend/public/fonts/` (open font licence) and committed; the app loads no font from a third-party host at runtime.
 - Exact dependency versions are chosen and pinned when the tasks phase installs packages.

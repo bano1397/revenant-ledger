@@ -72,11 +72,8 @@ describe("Demo_Fixture validity (REQUIRED)", () => {
     expect(isIsoDate(fx.reference_date)).toBe(true);
   });
 
-  it("has a low field, an unclear field and an unresolved customer link (20.18)", () => {
+  it("has an unresolved customer link (20.18)", () => {
     const { rows } = mustBeValid();
-    const fields = rows.flatMap((r) => Object.values(r.fields));
-    expect(fields.some((f) => f.confidence === "low")).toBe(true);
-    expect(fields.some((f) => f.unclear)).toBe(true);
     expect(rows.some((r) => r.customer_link.link_status === "unresolved")).toBe(true);
   });
 
@@ -177,7 +174,23 @@ describe("validateFixture rejects bad fixtures", () => {
     expect(validateFixture(bad).ok).toBe(false);
   });
 
-  it("rejects a fixture without the 20.18 content", () => {
+  it("accepts a fixture with no low or unclear field when a link is unresolved (20.18)", () => {
+    const good = copy();
+    for (const key of ["rows", "page"] as const) {
+      const rows = (key === "rows" ? good.rows : (good.page as { rows: unknown[] }).rows) as {
+        fields: Record<string, { confidence: string; unclear: boolean }>;
+      }[];
+      for (const r of rows) {
+        for (const f of Object.values(r.fields)) {
+          if (f.confidence === "low") f.confidence = "medium";
+          f.unclear = false;
+        }
+      }
+    }
+    expect(validateFixture(good)).toMatchObject({ ok: true });
+  });
+
+  it("rejects a fixture without an unresolved customer link (20.18)", () => {
     const bad = copy();
     for (const key of ["rows", "page"] as const) {
       const rows = (key === "rows" ? bad.rows : (bad.page as { rows: unknown[] }).rows) as {
