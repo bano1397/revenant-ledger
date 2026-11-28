@@ -101,7 +101,7 @@
     - **EXPECTED OUTCOME**: Tests PASS (confirms no regressions)
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11_
 
-- [-] 4. Checkpoint - Ensure all tests pass
+- [x] 4. Checkpoint - Ensure all tests pass
   - From `frontend/`: run `npx vitest run` and `npm run check:contract`
   - From `backend/`: run `.venv/bin/python -m pytest tests/test_record_demo_fixture.py`
   - Ensure all tests pass. Ask the user if questions arise
