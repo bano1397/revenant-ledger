@@ -1,8 +1,8 @@
-# Ghost Khata Frontend
+# Revenant Ledger Frontend
 
-The Frontend is the phone-first web app for Ghost Khata. The shopkeeper photographs a handwritten khata page, reviews every line before it is saved, sees per-customer balances (oldest debts first), prepares polite WhatsApp reminders, asks questions such as "Ali ka kitna udhaar hai?", and reads the old-register audit report. The UI is available in Urdu (right-to-left), Roman Urdu and English.
+The Frontend is the phone-first web app for Revenant Ledger. The shopkeeper photographs a handwritten khata page, reviews every line before it is saved, sees per-customer balances (oldest debts first), prepares polite WhatsApp reminders, asks questions such as "Ali ka kitna udhaar hai?", and reads the old-register audit report. The UI is available in Urdu (right-to-left), Roman Urdu and English.
 
-It is a single-page application. All data comes from the Ghost Khata Backend (FastAPI) through its HTTP API. The Frontend stores no ledger data in the browser.
+It is a single-page application. All data comes from the Revenant Ledger Backend (FastAPI) through its HTTP API. The Frontend stores no ledger data in the browser.
 
 ## Deviation from the workspace tech rule
 

@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Ghost Khata digitises the traditional paper shop ledger (khata) for small shopkeepers in Pakistan and South Asia. A shopkeeper photographs a handwritten ledger page; the system reads every line and turns it into a structured entry. The shopkeeper reviews and confirms entries before they affect any customer balance. Ghost Khata then tracks per-customer credit (udhaar) and payment (jama) balances, supports WhatsApp reminders, and answers voice or text queries.
+Revenant Ledger digitises the traditional paper shop ledger (khata) for small shopkeepers in Pakistan and South Asia. A shopkeeper photographs a handwritten ledger page; the system reads every line and turns it into a structured entry. The shopkeeper reviews and confirms entries before they affect any customer balance. Revenant Ledger then tracks per-customer credit (udhaar) and payment (jama) balances, supports WhatsApp reminders, and answers voice or text queries.
 
 The **ledger-core** spec defines the foundational data layer and business logic: customer management, entry lifecycle (proposed → confirmed, or manual direct-to-confirmed), FIFO payment allocation, balance calculation with advance support, monthly summaries, a full audit trail, and a complete set of property-based tests that enforce the integer-money invariant and other correctness guarantees.
 

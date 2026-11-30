@@ -3,7 +3,7 @@ export const en = {
   "privacy.intro": "Only these four things leave your phone:",
   "privacy.listLabel": "What leaves your phone",
   "privacy.item.server":
-    "Requests to the Ghost Khata server. The entries, customers, reminders and questions you work with are sent to the server and stored there.",
+    "Requests to the Revenant Ledger server. The entries, customers, reminders and questions you work with are sent to the server and stored there.",
   "privacy.item.vision":
     "The page photo. The server sends the photo of your ledger page to the Google Gemini vision model so it can read the writing.",
   "privacy.item.whatsapp":
@@ -17,7 +17,7 @@ export const ur: Record<keyof typeof en, string> = {
   "privacy.intro": "آپ کے فون سے صرف یہ چار چیزیں باہر جاتی ہیں:",
   "privacy.listLabel": "آپ کے فون سے کیا باہر جاتا ہے",
   "privacy.item.server":
-    "گھوسٹ کھاتہ سرور کو درخواستیں۔ جن اندراجات، گاہکوں، یاد دہانیوں اور سوالوں پر آپ کام کرتے ہیں وہ سرور کو بھیجے جاتے ہیں اور وہاں محفوظ ہوتے ہیں۔",
+    "ریوینینٹ لیجر سرور کو درخواستیں۔ جن اندراجات، گاہکوں، یاد دہانیوں اور سوالوں پر آپ کام کرتے ہیں وہ سرور کو بھیجے جاتے ہیں اور وہاں محفوظ ہوتے ہیں۔",
   "privacy.item.vision":
     "صفحے کی تصویر۔ سرور آپ کے کھاتے کے صفحے کی تصویر گوگل جیمنائی کے تصویر پڑھنے والے ماڈل کو بھیجتا ہے تاکہ وہ لکھائی پڑھ سکے۔",
   "privacy.item.whatsapp":
@@ -31,7 +31,7 @@ export const roman: Record<keyof typeof en, string> = {
   "privacy.intro": "Aap ke phone se sirf yeh chaar cheezen bahar jati hain:",
   "privacy.listLabel": "Aap ke phone se kya bahar jata hai",
   "privacy.item.server":
-    "Ghost Khata server ko requests. Jin entries, gahakon, yaad dihaniyon aur sawalon par aap kaam karte hain woh server ko bheje jate hain aur wahan mehfooz hote hain.",
+    "Revenant Ledger server ko requests. Jin entries, gahakon, yaad dihaniyon aur sawalon par aap kaam karte hain woh server ko bheje jate hain aur wahan mehfooz hote hain.",
   "privacy.item.vision":
     "Safhe ki tasveer. Server aap ke khate ke safhe ki tasveer Google Gemini ke tasveer parhne wale model ko bhejta hai taake woh likhai parh sake.",
   "privacy.item.whatsapp":

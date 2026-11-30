@@ -5,7 +5,7 @@ import { App } from "../src/App";
 describe("smoke", () => {
   it("renders the app", () => {
     render(<App />);
-    expect(screen.getByText("Ghost Khata")).toBeInTheDocument();
+    expect(screen.getByText("Revenant Ledger")).toBeInTheDocument();
   });
 
   it("blocks unmocked fetch calls", () => {

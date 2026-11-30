@@ -2,7 +2,7 @@
 
 ## Overview
 
-Implement the Ghost Khata ledger-core backend in Python/FastAPI, progressing from project scaffolding through database models, Pydantic schemas, service layer, API routes, and finally a full test suite (unit tests + Hypothesis property-based tests). Every step wires into the previous one; no orphaned code is left unintegrated.
+Implement the Revenant Ledger ledger-core backend in Python/FastAPI, progressing from project scaffolding through database models, Pydantic schemas, service layer, API routes, and finally a full test suite (unit tests + Hypothesis property-based tests). Every step wires into the previous one; no orphaned code is left unintegrated.
 
 ## Tasks
 

@@ -1,4 +1,6 @@
-# Ghost Khata 👻📒
+# Revenant Ledger 👻📒
+
+Revenant Ledger — brings dead paper khata registers back to life.
 
 The paper shop ledger (khata) rises from the dead. Photograph a handwritten page in Urdu, Roman Urdu or English, review every line, and get per-customer balances and polite WhatsApp reminders.
 

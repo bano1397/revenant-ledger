@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Ghost Reader is a reusable Python 3.12+ package (`ghost_reader/`), separate from the Ghost Khata app. It reads a photo of any handwritten register page (shop khata, dairy milk book, school attendance, mosque donations) and returns structured rows. The register layout is described by a Register_Schema in YAML. A Gemini vision model does the reading, behind an interface so tests can use a fake reader. The default model is Gemini 2.5 Flash, and the model is configurable through the optional environment variable `GHOST_READER_MODEL`. Every cell carries a value, a confidence, and the bounding box of its line so the host app can crop the original handwriting. Output rows are always proposals that a human must confirm. Ghost Reader is also exposed as an MCP server (`ghost-reader-mcp`) packaged as a Kiro Power.
+Ghost Reader is a reusable Python 3.12+ package (`ghost_reader/`), separate from the Revenant Ledger app. It reads a photo of any handwritten register page (shop khata, dairy milk book, school attendance, mosque donations) and returns structured rows. The register layout is described by a Register_Schema in YAML. A Gemini vision model does the reading, behind an interface so tests can use a fake reader. The default model is Gemini 2.5 Flash, and the model is configurable through the optional environment variable `GHOST_READER_MODEL`. Every cell carries a value, a confidence, and the bounding box of its line so the host app can crop the original handwriting. Output rows are always proposals that a human must confirm. Ghost Reader is also exposed as an MCP server (`ghost-reader-mcp`) packaged as a Kiro Power.
 
 Note (not a requirement): in day-1 testing with the default model, amounts on Urdu-script pages were read correctly 57% of the time, versus 100% on Roman Urdu and English pages. This is why the model is configurable, and why unclear flagging, the arithmetic check, and mandatory human review matter most for Urdu-script pages.
 
@@ -270,9 +270,9 @@ Note (not a requirement): in day-1 testing with the default model, amounts on Ur
 
 #### Acceptance Criteria
 
-1. THE Ghost_Reader SHALL contain zero import statements, in any source or test file, that reference a module in the Ghost Khata application package, so that a static scan of all Ghost_Reader files finds 0 such imports.
+1. THE Ghost_Reader SHALL contain zero import statements, in any source or test file, that reference a module in the Revenant Ledger application package, so that a static scan of all Ghost_Reader files finds 0 such imports.
 2. THE Ghost_Reader SHALL have its own `pyproject.toml` that lists every runtime dependency and lists pytest and Hypothesis as test dependencies, each with a pinned or bounded version.
-3. WHEN Ghost_Reader is installed from its own `pyproject.toml` into a clean Python 3.12+ environment (tested on 3.14) that does not contain the Ghost Khata application package, THE Ghost_Reader SHALL import successfully and its test suite SHALL complete with 0 collection errors.
+3. WHEN Ghost_Reader is installed from its own `pyproject.toml` into a clean Python 3.12+ environment (tested on 3.14) that does not contain the Revenant Ledger application package, THE Ghost_Reader SHALL import successfully and its test suite SHALL complete with 0 collection errors.
 4. THE Ghost_Reader SHALL define every request type and every response type as a Pydantic model, including a `confidence` field with the values `high`, `medium` or `low` for each extracted field in the response.
 5. WHILE `GEMINI_API_KEY` is unset and the network is unavailable, THE Ghost_Reader test suite SHALL run to completion using the Fake_Reader and make 0 outbound network connections.
 6. IF a Ghost_Reader test attempts an outbound network connection while the Fake_Reader is in use, THEN THE Ghost_Reader test suite SHALL fail that test with an error identifying the attempted connection.

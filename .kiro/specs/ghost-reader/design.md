@@ -2,7 +2,7 @@
 
 ## Overview
 
-Ghost Reader is a standalone Python 3.12+ package (tested on 3.14) that turns a photo of a handwritten register page plus a YAML Register_Schema into a typed `ReadResult` of Proposed_Rows. It has no dependency on the Ghost Khata app. The host app (or the MCP server) owns persistence.
+Ghost Reader is a standalone Python 3.12+ package (tested on 3.14) that turns a photo of a handwritten register page plus a YAML Register_Schema into a typed `ReadResult` of Proposed_Rows. It has no dependency on the Revenant Ledger app. The host app (or the MCP server) owns persistence.
 
 The design rests on five ideas:
 
@@ -58,7 +58,7 @@ ghost_reader/                    # repo-level folder, own pyproject.toml
   tests/
 ```
 
-The package name `ghost_reader` never imports anything from the Ghost Khata `app` package (Req 14.1). A test scans every file for such imports.
+The package name `ghost_reader` never imports anything from the Revenant Ledger `app` package (Req 14.1). A test scans every file for such imports.
 
 ### Data flow
 
@@ -806,10 +806,10 @@ An autouse fixture in `conftest.py` replaces `socket.socket.connect` and `socket
 
 ### Smoke and static checks
 
-- Static scan of every `.py` file for imports of the Ghost Khata `app` package: zero matches (14.1).
+- Static scan of every `.py` file for imports of the Revenant Ledger `app` package: zero matches (14.1).
 - Scan the repo for any committed key-like value; `.env.example` has `GEMINI_API_KEY` with no value (3.12, 13.7).
 - `pyproject.toml` has bounded versions for every runtime and test dependency (14.2).
-- CI job: create a clean venv, `pip install ./ghost_reader[test]`, run `pytest --collect-only` (0 collection errors) and then the suite, with no Ghost Khata package installed (14.3).
+- CI job: create a clean venv, `pip install ./ghost_reader[test]`, run `pytest --collect-only` (0 collection errors) and then the suite, with no Revenant Ledger package installed (14.3).
 - Subprocess smoke test: launch `ghost-reader-mcp` with no key, confirm the stderr warning and a tool list within 5 seconds (12.11, 13.8). This is the only test that starts a process; it makes no network calls.
 
 ### Not covered by automated tests

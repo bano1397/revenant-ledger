@@ -2,7 +2,7 @@
 
 ## Overview
 
-haunted-ui is the mobile-first web Frontend of Ghost Khata. It is a React + Vite + TypeScript + Tailwind CSS single-page application in a new top-level `frontend/` folder. It talks only to the existing FastAPI Backend (ledger-core, ghost-reader, page-review, reminders-and-voice) and adds no Backend endpoint.
+haunted-ui is the mobile-first web Frontend of Revenant Ledger. It is a React + Vite + TypeScript + Tailwind CSS single-page application in a new top-level `frontend/` folder. It talks only to the existing FastAPI Backend (ledger-core, ghost-reader, page-review, reminders-and-voice) and adds no Backend endpoint.
 
 Six screens carry the product: Camera/Upload, Page Review, Customers & Balances, Reminders, Question Box and Old-Register Audit Report. A privacy page, a not-found page and a Demo Mode complete the app.
 

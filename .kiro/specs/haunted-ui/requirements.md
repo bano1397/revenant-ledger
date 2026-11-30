@@ -2,7 +2,7 @@
 
 ## Introduction
 
-**haunted-ui** is the mobile-first web frontend of Ghost Khata. It lets a small shopkeeper photograph a handwritten ledger page, watch the ink lift off the paper into ghostly entry cards, check every line, see per-customer balances, send polite WhatsApp reminders and ask the khata questions by voice or text. It talks only to the existing FastAPI backend (specs **ledger-core**, **ghost-reader**, **page-review** and **reminders-and-voice**) and adds no backend endpoint.
+**haunted-ui** is the mobile-first web frontend of Revenant Ledger. It lets a small shopkeeper photograph a handwritten ledger page, watch the ink lift off the paper into ghostly entry cards, check every line, see per-customer balances, send polite WhatsApp reminders and ask the khata questions by voice or text. It talks only to the existing FastAPI backend (specs **ledger-core**, **ghost-reader**, **page-review** and **reminders-and-voice**) and adds no backend endpoint.
 
 **Scope.** Frontend only, in a new top-level `frontend/` folder. The screens are: Camera/Upload, Page Review, Customers & Balances, Reminders, Question Box, and Old-Register Audit Report. Out of scope for this spec: manual entry creation, customer merge and customer deletion screens, alias management screens, and any backend change.
 
@@ -23,7 +23,7 @@
 ## Glossary
 
 - **Frontend**: The React + Vite + TypeScript + Tailwind CSS web application in `frontend/`.
-- **Backend**: The existing Ghost Khata FastAPI service.
+- **Backend**: The existing Revenant Ledger FastAPI service.
 - **API_Client**: The Frontend module that sends every request to the Backend and turns every failure into an Api_Error.
 - **API_Base_URL**: The value of `VITE_API_URL`, or `http://localhost:8000` when the variable is unset or blank.
 - **Api_Error**: The Frontend object built from a failed request, with `error_code`, `http_status`, `message`, optional `message_ur`, and the optional pass-through fields `page_id`, `retry_after_seconds`, `missing_fields`, `rejected_files`, `reminder_id` and `balance_paisa`.

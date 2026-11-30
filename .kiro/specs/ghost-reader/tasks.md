@@ -2,7 +2,7 @@
 
 ## Overview
 
-Ghost Reader is built in Python 3.12+ as a standalone package under `ghost_reader/` (own `pyproject.toml`, source in `ghost_reader/src/ghost_reader/`, tests in `ghost_reader/tests/`). The order is bottom-up: scaffold and config first, then the pure modules (digits, money, dates, schema, models, boxes, cells, arithmetic), then the pipeline, readers, decisions, bundled schemas, MCP server and Kiro Power packaging. Each step is wired into the next, so no code is left orphaned. The package must never import from the Ghost Khata `app` package.
+Ghost Reader is built in Python 3.12+ as a standalone package under `ghost_reader/` (own `pyproject.toml`, source in `ghost_reader/src/ghost_reader/`, tests in `ghost_reader/tests/`). The order is bottom-up: scaffold and config first, then the pure modules (digits, money, dates, schema, models, boxes, cells, arithmetic), then the pipeline, readers, decisions, bundled schemas, MCP server and Kiro Power packaging. Each step is wired into the next, so no code is left orphaned. The package must never import from the Revenant Ledger `app` package.
 
 ## Tasks
 
@@ -255,7 +255,7 @@ Ghost Reader is built in Python 3.12+ as a standalone package under `ghost_reade
     - _Requirements: 3.12, 13.1 to 13.7_
 
   - [x] 14.3 Write static and independence checks
-    - Scan every `.py` file for imports from the Ghost Khata `app` package (expect zero); scan the repo for key-like values; assert bounded versions for every dependency in `pyproject.toml`; assert the suite makes no outbound connections with `GEMINI_API_KEY` unset
+    - Scan every `.py` file for imports from the Revenant Ledger `app` package (expect zero); scan the repo for key-like values; assert bounded versions for every dependency in `pyproject.toml`; assert the suite makes no outbound connections with `GEMINI_API_KEY` unset
     - _Requirements: 13.7, 14.1, 14.2, 14.4, 14.5_
 
 - [x] 15. Final checkpoint - Ensure all tests pass

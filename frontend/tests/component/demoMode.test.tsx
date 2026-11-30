@@ -28,7 +28,7 @@ const PAGE_ID = rawFixture.page.page_id;
 const HAMZA = rawFixture.reminder_candidates.items[0]!.customer_id;
 const FIRST_ROW = [...rawFixture.rows].sort((a, b) => a.line_number - b.line_number)[0]!.row_id;
 const SIX_SCREENS = ["/", `/pages/${PAGE_ID}`, "/customers", "/reminders", "/ask", "/reports"] as const;
-const BASE_TITLE = "Ghost Khata";
+const BASE_TITLE = "Revenant Ledger";
 
 let mock: MockTransport;
 let fetchSpy: ReturnType<typeof vi.fn>;

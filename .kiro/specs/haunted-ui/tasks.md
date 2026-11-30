@@ -2,7 +2,7 @@
 
 ## Overview
 
-This plan builds the Ghost Khata Frontend in `frontend/` (React + Vite + TypeScript + Tailwind CSS) in this order: scaffold, API layer and Mock_Backend, pure logic with property tests, shell and shared components, the six screens, Demo Mode, cross-cutting tests, Playwright, Lighthouse, README.
+This plan builds the Revenant Ledger Frontend in `frontend/` (React + Vite + TypeScript + Tailwind CSS) in this order: scaffold, API layer and Mock_Backend, pure logic with property tests, shell and shared components, the six screens, Demo Mode, cross-cutting tests, Playwright, Lighthouse, README.
 
 Delivery_Rule: every test task below is REQUIRED. No task or sub-task is postfixed with `*`, and the executor SHALL implement every test sub-task. A feature task is done only when its tests are written and pass. Tests use fast-check (at least 100 runs per property, tagged `// Feature: haunted-ui, Property N: <title>`), Vitest + React Testing Library + jsdom, `vitest-axe`, and one Playwright test.
 

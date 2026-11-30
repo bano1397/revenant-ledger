@@ -4,7 +4,7 @@
  * Feature strings live in `ns/<feature>.ts` and are merged in `index.ts`.
  */
 export const en = {
-  "app.name": "Ghost Khata",
+  "app.name": "Revenant Ledger",
 
   "nav.scan": "Scan",
   "nav.customers": "Customers",

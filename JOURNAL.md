@@ -1,4 +1,4 @@
-# Ghost Khata journal
+# Revenant Ledger journal
 
 ## 2026-11-13
 

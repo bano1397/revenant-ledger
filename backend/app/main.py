@@ -57,7 +57,11 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     yield
 
 
-app = FastAPI(title="Ghost Khata ledger-core", lifespan=lifespan)
+app = FastAPI(
+    title="Revenant Ledger API",
+    description="Revenant Ledger — brings dead paper khata registers back to life.",
+    lifespan=lifespan,
+)
 app.add_middleware(
     BodySizeLimitMiddleware,
     max_image_bytes=MAX_IMAGE_BYTES,

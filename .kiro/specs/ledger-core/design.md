@@ -2,7 +2,7 @@
 
 ## Overview
 
-Ghost Khata's **ledger-core** backend implements the foundational data layer and business logic for a single-shopkeeper digital khata: customer management, entry lifecycle (proposed → confirmed), FIFO payment allocation, balance calculation with advance detection, monthly summaries, and a full append-only audit trail.
+Revenant Ledger's **ledger-core** backend implements the foundational data layer and business logic for a single-shopkeeper digital khata: customer management, entry lifecycle (proposed → confirmed), FIFO payment allocation, balance calculation with advance detection, monthly summaries, and a full append-only audit trail.
 
 This spec is a 4-week solo hackathon build. Every design decision favours the simplest approach that satisfies the requirements: synchronous SQLAlchemy sessions, a single SQLite database in development, and a plain pytest + Hypothesis test suite. No concurrency primitives, no message queues, no caches.
 

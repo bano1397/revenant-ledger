@@ -1,7 +1,7 @@
 import type { en } from "./en";
 
 export const ur: Record<keyof typeof en, string> = {
-  "app.name": "گھوسٹ کھاتہ",
+  "app.name": "ریوینینٹ لیجر",
 
   "nav.scan": "اسکین",
   "nav.customers": "گاہک",

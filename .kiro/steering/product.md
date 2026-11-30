@@ -2,9 +2,11 @@
 inclusion: always
 ---
 
-# Product: Ghost Khata
+# Product: Revenant Ledger
 
-Ghost Khata brings the paper shop ledger (khata / bahi khata) back to life. Small shopkeepers in Pakistan and South Asia keep customer credit (udhaar) in handwritten notebooks. They do not want to change how they write. Ghost Khata reads a photo of a ledger page and turns it into a digital ledger.
+Tagline: Revenant Ledger — brings dead paper khata registers back to life.
+
+Revenant Ledger brings the paper shop ledger (khata / bahi khata) back to life. Small shopkeepers in Pakistan and South Asia keep customer credit (udhaar) in handwritten notebooks. They do not want to change how they write. Revenant Ledger reads a photo of a ledger page and turns it into a digital ledger.
 
 ## Users
 - Primary: a small shopkeeper (kiryana store, dairy, pharmacy) who writes the khata by hand in Urdu, Roman Urdu or English. Often low on time, uses an Android phone, may read Urdu better than English.
