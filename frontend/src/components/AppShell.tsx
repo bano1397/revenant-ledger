@@ -44,7 +44,7 @@ export function AppShell({ children, demoBadge = <DemoBadge /> }: AppShellProps)
             to={ROUTE_PATTERNS.capture}
             className={`flex min-h-12 items-center gap-2 rounded-lg px-1 text-lg font-bold text-paper-50 ${FOCUS_RING}`}
           >
-            <Icon name="ghost" className="gk-decor text-lantern-300" />
+            <img src="/revenant-icon-192.png" alt={t("app.logoAlt")} width={32} height={32} className="h-8 w-8 rounded-lg" />
             <span>{t("app.name")}</span>
           </Link>
           <LanguageSwitch />

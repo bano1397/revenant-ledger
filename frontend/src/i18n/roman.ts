@@ -2,6 +2,7 @@ import type { en } from "./en";
 
 export const roman: Record<keyof typeof en, string> = {
   "app.name": "Revenant Ledger",
+  "app.logoAlt": "Revenant Ledger logo",
 
   "nav.scan": "Scan",
   "nav.customers": "Gahak",

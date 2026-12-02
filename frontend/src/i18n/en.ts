@@ -5,6 +5,7 @@
  */
 export const en = {
   "app.name": "Revenant Ledger",
+  "app.logoAlt": "Revenant Ledger logo",
 
   "nav.scan": "Scan",
   "nav.customers": "Customers",

@@ -1,3 +1,9 @@
+<p align="center">
+  <img src="branding/revenant-logo-wordmark.png" alt="Revenant Ledger" width="640" />
+</p>
+
+<p align="center"><em>Old khata. New life.</em></p>
+
 # Revenant Ledger 👻📒
 
 Revenant Ledger — brings dead paper khata registers back to life.
