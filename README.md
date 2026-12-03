@@ -24,7 +24,9 @@ Notes for running the page-review feature on Render (free tier).
 - **Python version.** Set `PYTHON_VERSION` to pin Python 3.12.
 - **Service root.** Use the repository root, so `../ghost_reader` is visible to the backend install.
   - Build: `cd backend && pip install -r requirements.txt && alembic upgrade head`
-  - Start: `cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+  - Start: `cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'`
+- **Rate limit and proxy headers.** The routes that call Gemini (upload page, read page, create import, resume import) allow 10 requests a minute per client IP and answer 429 with `Retry-After` after that. Render sits behind a proxy, so the start command needs `--proxy-headers --forwarded-allow-ips='*'`. Without these flags every request appears to come from the proxy, and all users share one limit.
+- **Access token (optional).** `APP_ACCESS_TOKEN` stays unset for the public demo, which is a frontend build with `VITE_DEMO_MODE=true` and makes no Backend calls. When the variable is set, every route except `/health` needs an `X-Access-Token` header with the same value and returns 401 otherwise. The frontend never sends this header, so set the token only for direct API use (scripts, `/docs`), not behind a deployed frontend.
 - **No authentication.** The app runs in single-shopkeeper mode. Do not expose it with data you want kept private.
 - **CORS.** Set `CORS_ALLOW_ORIGINS` to the allowed frontend origins, comma separated. If unset it defaults to `http://localhost:3000`. Set the Vercel origin in the Render dashboard. An empty value allows no cross-origin request. `Content-Disposition` and `Content-Type` are exposed so the frontend can read the proof file name.
 - **Urdu texts.** The Urdu message catalog texts are a draft, pending native review by Shehar Bano.
