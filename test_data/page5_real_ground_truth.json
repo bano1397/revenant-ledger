@@ -1,0 +1,18 @@
+{
+  "page5_real_handwritten": {
+    "image": "test_data/page5_real_handwritten.jpg",
+    "written_by": "Shehar Bano",
+    "language": "mixed",
+    "notes": "Lines as written on the page. Dates are day/month with no year. Only line 6 carries a credit/payment marker (\"paid\"); type is null where the page has no marker. On line 4 the amount 1100 is crossed out and 1200 written; the true amount is 1200.",
+    "rows": [
+      {"date": "02/9", "customer": "Hamza", "item": "Atta 10kg", "amount": "1450", "type": null},
+      {"date": "04/9", "customer": "Imran", "item": "Ghee, Sugar", "amount": "980", "type": null},
+      {"date": "05/9", "customer": "Ayesha Bibi", "item": "Doodh", "amount": "320", "type": null},
+      {"date": "08/9", "customer": "Bilal", "item": "Chawal 5kg", "amount": "1200", "type": null},
+      {"date": "10/9", "customer": "حمزہ", "item": "Chai, Biscuit", "amount": "260", "type": null},
+      {"date": "12/9", "customer": "Nasreen", "item": "Dal, Masala", "amount": "540", "type": "paid"},
+      {"date": "15/9", "customer": "Imran", "item": "Oil 3L", "amount": "1650", "type": null},
+      {"date": "18/9", "customer": "Usman", "item": "Sabun, Surf", "amount": "480", "type": null}
+    ]
+  }
+}

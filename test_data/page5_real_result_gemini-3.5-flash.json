@@ -1,0 +1,354 @@
+{
+ "schema_name": "khata",
+ "rows": [
+  {
+   "line_number": 1,
+   "cells": {
+    "date": {
+     "value": "2026-09-02",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "customer": {
+     "value": "Hamza",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "item": {
+     "value": "Atta 10kg",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "amount": {
+     "value": 145000,
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "type": {
+     "value": null,
+     "confidence": "low",
+     "unclear": true,
+     "raw_text": null
+    }
+   },
+   "bbox": {
+    "x_min": 0.027,
+    "y_min": 0.184,
+    "x_max": 0.878,
+    "y_max": 0.222
+   },
+   "status": "proposed",
+   "warnings": []
+  },
+  {
+   "line_number": 2,
+   "cells": {
+    "date": {
+     "value": "2026-09-04",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "customer": {
+     "value": "Imran",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "item": {
+     "value": "Ghee, Sugar",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "amount": {
+     "value": 98000,
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "type": {
+     "value": null,
+     "confidence": "low",
+     "unclear": true,
+     "raw_text": null
+    }
+   },
+   "bbox": {
+    "x_min": 0.029,
+    "y_min": 0.221,
+    "x_max": 0.859,
+    "y_max": 0.256
+   },
+   "status": "proposed",
+   "warnings": []
+  },
+  {
+   "line_number": 3,
+   "cells": {
+    "date": {
+     "value": "2026-09-05",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "customer": {
+     "value": "Ayesha Bibi",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "item": {
+     "value": "Doodh",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "amount": {
+     "value": 32000,
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "type": {
+     "value": null,
+     "confidence": "low",
+     "unclear": true,
+     "raw_text": null
+    }
+   },
+   "bbox": {
+    "x_min": 0.031,
+    "y_min": 0.253,
+    "x_max": 0.882,
+    "y_max": 0.287
+   },
+   "status": "proposed",
+   "warnings": []
+  },
+  {
+   "line_number": 4,
+   "cells": {
+    "date": {
+     "value": "2026-09-08",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "customer": {
+     "value": "Bilal",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "item": {
+     "value": "Chawal 5kg",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "amount": {
+     "value": 120000,
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "type": {
+     "value": null,
+     "confidence": "low",
+     "unclear": true,
+     "raw_text": null
+    }
+   },
+   "bbox": {
+    "x_min": 0.038,
+    "y_min": 0.288,
+    "x_max": 0.951,
+    "y_max": 0.324
+   },
+   "status": "proposed",
+   "warnings": []
+  },
+  {
+   "line_number": 5,
+   "cells": {
+    "date": {
+     "value": "2026-09-10",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "customer": {
+     "value": "حمزہ",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "item": {
+     "value": "Chai, Biscuit",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "amount": {
+     "value": 26000,
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "type": {
+     "value": null,
+     "confidence": "low",
+     "unclear": true,
+     "raw_text": null
+    }
+   },
+   "bbox": {
+    "x_min": 0.039,
+    "y_min": 0.319,
+    "x_max": 0.888,
+    "y_max": 0.357
+   },
+   "status": "proposed",
+   "warnings": []
+  },
+  {
+   "line_number": 6,
+   "cells": {
+    "date": {
+     "value": "2026-09-12",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "customer": {
+     "value": "Nasreen",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "item": {
+     "value": "Dal, Masala",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "amount": {
+     "value": 54000,
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "type": {
+     "value": "jama",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": "paid"
+    }
+   },
+   "bbox": {
+    "x_min": 0.04,
+    "y_min": 0.356,
+    "x_max": 0.974,
+    "y_max": 0.389
+   },
+   "status": "proposed",
+   "warnings": []
+  },
+  {
+   "line_number": 7,
+   "cells": {
+    "date": {
+     "value": "2026-09-15",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "customer": {
+     "value": "Imran",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "item": {
+     "value": "Oil 3L",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "amount": {
+     "value": 165000,
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "type": {
+     "value": null,
+     "confidence": "low",
+     "unclear": true,
+     "raw_text": null
+    }
+   },
+   "bbox": {
+    "x_min": 0.043,
+    "y_min": 0.389,
+    "x_max": 0.911,
+    "y_max": 0.425
+   },
+   "status": "proposed",
+   "warnings": []
+  },
+  {
+   "line_number": 8,
+   "cells": {
+    "date": {
+     "value": "2026-09-18",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "customer": {
+     "value": "Usman",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "item": {
+     "value": "Sabun, Surf",
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "amount": {
+     "value": 48000,
+     "confidence": "high",
+     "unclear": false,
+     "raw_text": null
+    },
+    "type": {
+     "value": null,
+     "confidence": "low",
+     "unclear": true,
+     "raw_text": null
+    }
+   },
+   "bbox": {
+    "x_min": 0.044,
+    "y_min": 0.419,
+    "x_max": 0.915,
+    "y_max": 0.456
+   },
+   "status": "proposed",
+   "warnings": []
+  }
+ ],
+ "arithmetic": null,
+ "model": "gemini-3.5-flash",
+ "warnings": [
+  "page total was not read"
+ ]
+}
