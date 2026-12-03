@@ -10,7 +10,7 @@ Revenant Ledger — brings dead paper khata registers back to life.
 
 [![CI](https://github.com/bano1397/revenant-ledger/actions/workflows/ci.yml/badge.svg)](https://github.com/bano1397/revenant-ledger/actions/workflows/ci.yml)
 
-**Live demo:** https://revenant-ledger.vercel.app (demo mode, no keys needed) · **Code:** https://github.com/bano1397/revenant-ledger · **Video:** VIDEO_URL
+**Live demo:** https://revenant-ledger.vercel.app (demo mode, no keys needed) · **Code:** https://github.com/bano1397/revenant-ledger · **Video:** https://youtu.be/eItctsXhlMY
 
 Photograph a handwritten shop ledger page in Urdu, Roman Urdu or English, review every line, and get per-customer balances and polite WhatsApp reminders. Built for the Kiroween 2026 hackathon (Resurrection category) with Kiro.
 
@@ -151,7 +151,7 @@ Notes for running the page-review feature on Render (free tier).
 - **Access token (optional).** `APP_ACCESS_TOKEN` stays unset for the public demo, which is a frontend build with `VITE_DEMO_MODE=true` and makes no Backend calls. When the variable is set, every route except `/health` needs an `X-Access-Token` header with the same value and returns 401 otherwise. The frontend never sends this header, so set the token only for direct API use (scripts, `/docs`), not behind a deployed frontend.
 - **No authentication.** The app runs in single-shopkeeper mode. Do not expose it with data you want kept private.
 - **CORS.** Set `CORS_ALLOW_ORIGINS` to the allowed frontend origins, comma separated. If unset it defaults to `http://localhost:3000`. Set the Vercel origin in the Render dashboard. An empty value allows no cross-origin request. `Content-Disposition` and `Content-Type` are exposed so the frontend can read the proof file name.
-- **Urdu texts.** The Urdu message catalog texts are a draft, pending native review by Shehar Bano.
+- **Urdu texts.** The Urdu message catalog texts were reviewed and approved by Shehar Bano, a native Urdu speaker.
 
 New environment variable names (values go in the Render dashboard, never in the repo; see `.env.example`):
 
