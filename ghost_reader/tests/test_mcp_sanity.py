@@ -77,7 +77,7 @@ def test_success_and_redaction(monkeypatch: pytest.MonkeyPatch) -> None:
         raise RuntimeError("failed with sekret-value-123")
 
     out = read_page_tool(ReadPageInput(image_base64=_b64(), schema_name="khata"), bad)
-    assert out.error is not None and out.error.type == "RuntimeError"
+    assert out.error is not None and out.error.type == "internal_error"
     assert "sekret-value-123" not in out.error.message
 
 

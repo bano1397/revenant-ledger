@@ -189,7 +189,7 @@ Steps:
    - Numeric `D/M/Y` or `D/M` (day first).
    - Day + month name (+ optional year), in either order of day and month name.
 3. Month names come from three tables: Urdu script (`جنوری … دسمبر`, including common variants such as `نومبر`), Roman Urdu (`janwari, farwari, march, april, mai, jun, julai, agast, sitambar, aktoobar, navambar, disambar` plus common spellings), and English (full and three-letter, case-insensitive). An unknown month name → unclear.
-4. Year: a four-digit year is used as written. If the year is missing, use `default_year` when supplied (Req 6.5), otherwise unclear (Req 6.6). Two-digit years are not guessed: unclear.
+4. Year: a four-digit year is used as written. If the year is missing, use `default_year` when supplied (Req 6.5), otherwise unclear (Req 6.6). A two-digit year in the form D/M/YY or D-M-YY means 2000 + YY (Req 6.11); any other two-digit year is unclear.
 5. Build with `datetime.date(y, m, d)`. `ValueError` (31 November, 29 February in a non-leap year) → unclear. Nothing is adjusted (Req 6.7).
 6. Any exception path ends in unclear; the parser never raises on text input (Req 6.8).
 
@@ -446,7 +446,7 @@ class ToolError(BaseModel): type: str; message: str
 4. Construct `GeminiReader`; missing key → `ConfigError` mapped to "GEMINI_API_KEY is missing" (Req 12.12).
 5. `read_page(...)`; return `ReadResult` as JSON.
 
-A single wrapper catches everything else and returns `ToolError(type=<class name>, message=redact(str(exc)))`. `redact` removes the key value from any text (Req 12.9).
+A single wrapper catches everything else and returns `ToolError(type="internal_error", message=redact("<class name>: <text>"))`; an `ImageError` returns `type="invalid_image"`. `redact` removes the key value from any text (Req 12.9).
 
 Startup: building the `FastMCP` app does not touch the key or network, so tools list immediately. If the key is absent, `main()` writes `"warning: GEMINI_API_KEY is not set; read_page will fail"` to stderr and continues (Req 12.11, 13.8). stdout stays clean for the protocol.
 

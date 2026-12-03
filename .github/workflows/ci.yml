@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# No secrets: every suite runs without GEMINI_API_KEY, and tests marked `live` are skipped.
+env:
+  CI: "true"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  frontend:
+    name: Frontend (Vitest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: frontend/package.json
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      # Some Vitest suites spawn backend/.venv/bin/python (fixture recorder, contract check).
+      - name: Create backend/.venv
+        working-directory: backend
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -r requirements.txt
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+      - name: Run Vitest
+        working-directory: frontend
+        run: npx vitest run
+
+  backend:
+    name: Backend (pytest, not live)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install backend dependencies
+        working-directory: backend
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -r requirements.txt
+      # CI=true selects the Hypothesis "ci" profile (25 examples) in tests/conftest.py.
+      - name: Run pytest
+        working-directory: backend
+        run: .venv/bin/python -m pytest -m 'not live' -q
+
+  ghost_reader:
+    name: ghost_reader (pytest, not live)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: ghost_reader/pyproject.toml
+      - name: Install ghost_reader with test extras
+        working-directory: ghost_reader
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -e ".[test]"
+      - name: Run pytest
+        working-directory: ghost_reader
+        run: .venv/bin/python -m pytest -m 'not live' -q

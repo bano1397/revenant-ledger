@@ -33,6 +33,8 @@ from ghost_reader.schema import (
 SERVER_NAME = "ghost-reader-mcp"
 KEY_ENV_VAR = "GEMINI_API_KEY"
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
+INVALID_IMAGE = "invalid_image"
+INTERNAL_ERROR = "internal_error"
 
 ReaderFactory = Callable[[], PageReader]
 
@@ -167,11 +169,11 @@ def read_page_tool(inp: ReadPageInput, reader_factory: ReaderFactory | None = No
     except ConfigError:
         return _fail_output("config_error", f"{KEY_ENV_VAR} is missing; set it in the environment")
     except ImageError as exc:
-        return _fail_output(type(exc).__name__, _safe(f"{exc.code}: {exc.message}"))
+        return _fail_output(INVALID_IMAGE, _safe(f"{exc.code}: {exc.message}"))
     except ReadError as exc:
         return _fail_output(exc.kind, _safe(exc.message))
     except Exception as exc:  # noqa: BLE001 - a tool must never raise
-        return _fail_output(type(exc).__name__, _safe(str(exc)))
+        return _fail_output(INTERNAL_ERROR, _safe(f"{type(exc).__name__}: {exc}"))
 
 
 def list_schemas_tool() -> ListSchemasOutput:

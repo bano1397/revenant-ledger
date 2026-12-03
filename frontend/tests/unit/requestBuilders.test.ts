@@ -27,7 +27,8 @@ describe("row patch", () => {
   });
 
   it("converts typed amounts to paisa and passes date text unchanged", () => {
-    expect(rowPatchFromInput("amount_paisa", "1,500")).toMatchObject({ ok: false, reason: "invalid" });
+    expect(rowPatchFromInput("amount_paisa", "1,500")).toEqual({ ok: true, patch: { amount_paisa: 150000 } });
+    expect(rowPatchFromInput("amount_paisa", "1,5000")).toMatchObject({ ok: false, reason: "invalid" });
     expect(rowPatchFromInput("amount_paisa", "۱۵۰۰.۵")).toEqual({ ok: true, patch: { amount_paisa: 150050 } });
     expect(rowPatchFromInput("date", "۵ نومبر")).toEqual({ ok: true, patch: { date: "۵ نومبر" } });
     expect(rowPatchFromInput("date", "")).toMatchObject({ ok: false, reason: "empty" });

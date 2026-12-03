@@ -228,7 +228,7 @@ def test_empty_image_is_tool_error() -> None:
     reader = FakeReader(_page())
     out = _run(ReadPageInput(image_base64="", schema_name="khata"), reader)
     assert out.result is None and out.error is not None
-    assert out.error.type == "ImageError" and "empty" in out.error.message
+    assert out.error.type == "invalid_image" and "empty" in out.error.message
     assert reader.calls == 0
 
 
@@ -237,7 +237,7 @@ def test_unsupported_image_is_tool_error() -> None:
     b64 = base64.b64encode(b"GIF89a not really an image").decode()
     out = _run(ReadPageInput(image_base64=b64, schema_name="khata"), reader)
     assert out.result is None and out.error is not None
-    assert out.error.type == "ImageError"
+    assert out.error.type == "invalid_image"
     assert reader.calls == 0
 
 
@@ -256,7 +256,7 @@ def test_image_error_from_reader_is_tool_error() -> None:
         FakeReader(error=ImageError("unsupported_format", "retake the photo")),
     )
     assert out.result is None and out.error is not None
-    assert out.error.type == "ImageError" and "unsupported_format" in out.error.message
+    assert out.error.type == "invalid_image" and "unsupported_format" in out.error.message
 
 
 def test_unexpected_exception_in_reader_is_redacted(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -266,7 +266,7 @@ def test_unexpected_exception_in_reader_is_redacted(monkeypatch: pytest.MonkeyPa
         FakeReader(error=KeyError(f"lookup failed for {FAKE_KEY}")),
     )
     assert out.result is None and out.error is not None
-    assert out.error.type == "KeyError"
+    assert out.error.type == "internal_error" and out.error.message.startswith("KeyError: ")
     assert FAKE_KEY not in out.model_dump_json()
 
 
@@ -278,7 +278,7 @@ def test_unexpected_exception_in_factory_is_redacted(monkeypatch: pytest.MonkeyP
 
     out = read_page_tool(ReadPageInput(image_base64=PNG_B64, schema_name="khata"), factory)
     assert out.result is None and out.error is not None
-    assert out.error.type == "ValueError"
+    assert out.error.type == "internal_error" and out.error.message.startswith("ValueError: ")
     assert FAKE_KEY not in out.model_dump_json()
 
 

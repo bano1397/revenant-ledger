@@ -82,8 +82,14 @@ def test_make_settings_still_works(tmp_path):
     assert s.query_use_gemini is True
 
 
-def test_get_today_returns_today():
-    assert deps.get_today() == date.today()
+def test_get_today_returns_today_in_karachi():
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    before = datetime.now(ZoneInfo("Asia/Karachi")).date()
+    today = deps.get_today()
+    after = datetime.now(ZoneInfo("Asia/Karachi")).date()
+    assert today in (before, after)
 
 
 def test_provider_none_when_gemini_off(monkeypatch):

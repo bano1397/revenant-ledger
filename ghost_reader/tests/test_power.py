@@ -193,3 +193,33 @@ def test_bundled_yaml_is_package_data(name: str) -> None:
     res = resources.files("ghost_reader").joinpath("schemas", name)
     assert res.is_file()
     assert isinstance(yaml.safe_load(res.read_text(encoding="utf-8")), dict)
+
+
+# ---------------------------------------------------------------- audit fixes
+def test_power_md_names_the_real_default_model() -> None:
+    from ghost_reader.config import DEFAULT_MODEL
+
+    body = _power_text()
+    assert f"`{DEFAULT_MODEL}`" in body
+    assert "2.5 Flash" not in body
+
+
+def test_power_md_has_no_package_index_install() -> None:
+    assert "package index" not in _power_text().lower()
+
+
+def test_power_md_documents_every_mcp_error_type() -> None:
+    from ghost_reader.mcp_server import INTERNAL_ERROR, INVALID_IMAGE
+
+    body = _power_text()
+    for kind in (INVALID_IMAGE, INTERNAL_ERROR, "invalid_input", "config_error"):
+        assert f"`{kind}`" in body
+
+
+def test_pyproject_license_and_readme() -> None:
+    import tomllib
+
+    project = tomllib.loads((PKG_DIR / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    assert project["license"] == "MIT"
+    readme = PKG_DIR / project["readme"]
+    assert readme.is_file() and "POWER/POWER.md" in readme.read_text(encoding="utf-8")

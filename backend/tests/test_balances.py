@@ -170,9 +170,11 @@ def test_other_customers_entries_excluded(db):
 
 
 # --- Balance endpoints ---
-# Req 4.2, 7. Dates are relative to date.today() because the endpoints use it.
+# Req 4.2, 7. Dates are relative to get_today() because the endpoints use it.
 
 from datetime import timedelta
+
+from app.dependencies import get_today
 
 
 def _named_customer(db, name, deleted=False) -> str:
@@ -183,7 +185,7 @@ def _named_customer(db, name, deleted=False) -> str:
 
 
 def _ago(days: int) -> str:
-    return (date.today() - timedelta(days=days)).isoformat()
+    return (get_today() - timedelta(days=days)).isoformat()
 
 
 def test_endpoint_excludes_proposed_entries(client, db):

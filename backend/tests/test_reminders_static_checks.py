@@ -117,5 +117,8 @@ def test_no_audio_upload_routes(openapi_paths: dict) -> None:
 @pytest.mark.parametrize("env_file", [BACKEND / ".env.example", ROOT / ".env.example"])
 def test_env_examples_list_new_names_without_values(env_file: Path) -> None:
     lines = [ln.strip() for ln in env_file.read_text(encoding="utf-8").splitlines()]
+    # CORS_ALLOW_ORIGINS may show its non-secret local default (backend/.env.example).
+    allowed = {"CORS_ALLOW_ORIGINS": "http://localhost:3000"}
     for name in NEW_ENV_NAMES:
-        assert f"{name}=" in lines, f"{name} missing or has a value in {env_file}"
+        ok = f"{name}=" in lines or (name in allowed and f"{name}={allowed[name]}" in lines)
+        assert ok, f"{name} missing or has a value in {env_file}"

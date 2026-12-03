@@ -10,6 +10,9 @@ from ghost_reader.digits import normalise_digits
 
 _SEPARATORS = re.compile(r"[\s/\-.،,]+")
 _NUMBER = re.compile(r"[0-9]+")
+# D/M/YY or D-M-YY (same separator twice): the two-digit year means 2000 + YY.
+_SHORT_YEAR = re.compile(r"([0-9]{1,2})([/-])([0-9]{1,2})\2([0-9]{2})")
+SHORT_YEAR_CENTURY = 2000
 # Arabic letter forms that look the same as the Urdu ones; fold them together.
 _LETTER_FOLD = str.maketrans({"ي": "ی", "ى": "ی", "ك": "ک", "ە": "ہ", "ۃ": "ہ"})
 
@@ -87,6 +90,15 @@ def _pick_ymd(tokens: list[str], default_year: int | None) -> tuple[int, int, in
     return int(year), int(month), int(day)
 
 
+def _short_year_ymd(cleaned: str) -> tuple[int, int, int] | None:
+    """(year, month, day) for D/M/YY or D-M-YY, else None. Other two-digit years stay unclear."""
+    match = _SHORT_YEAR.fullmatch(cleaned)
+    if match is None:
+        return None
+    day, _, month, yy = match.groups()
+    return SHORT_YEAR_CENTURY + int(yy), int(month), int(day)
+
+
 def parse_date_text(text: str | None, default_year: int | None = None) -> DateParse:
     """Parse a date string to ISO. Unclear gives iso=None; never raises."""
     raw = text if isinstance(text, str) else ""
@@ -95,8 +107,10 @@ def parse_date_text(text: str | None, default_year: int | None = None) -> DatePa
         cleaned = normalise_digits(raw).lower().strip().translate(_LETTER_FOLD)
         if not cleaned:
             return unclear
-        tokens = [t for t in _SEPARATORS.split(cleaned) if t]
-        ymd = _pick_ymd(tokens, default_year)
+        ymd = _short_year_ymd(cleaned)
+        if ymd is None:
+            tokens = [t for t in _SEPARATORS.split(cleaned) if t]
+            ymd = _pick_ymd(tokens, default_year)
         if ymd is None:
             return unclear
         year, month, day = ymd

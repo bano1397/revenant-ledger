@@ -114,14 +114,50 @@ def test_feb_29_in_non_leap_year_is_unclear(year: int) -> None:
 
 
 # Feature: ghost-reader, Property 7
-# **Validates: Requirements 6.7**
+# **Validates: Requirements 6.7, 6.11**
 @given(_named(), _days, st.integers(min_value=0, max_value=99))
-def test_two_digit_years_are_unclear(
+def test_two_digit_years_outside_d_m_yy_are_unclear(
     named: tuple[int, str], day: int, yy: int
 ) -> None:
     month, name = named
     assert parse_date_text(f"{day} {name} {yy:02d}").iso is None
-    assert parse_date_text(f"{day}/{month}/{yy:02d}").iso is None
+    assert parse_date_text(f"{day}.{month}.{yy:02d}").iso is None
+    assert parse_date_text(f"{day} {month} {yy:02d}").iso is None
+    assert parse_date_text(f"{day}/{month}-{yy:02d}").iso is None
+
+
+# Feature: ghost-reader, Property 7
+# **Validates: Requirements 6.11**
+@given(_days, st.integers(min_value=1, max_value=12), st.integers(min_value=0, max_value=99),
+       st.sampled_from(["/", "-"]), st.booleans(), st.integers(min_value=1000, max_value=9999))
+def test_d_m_yy_means_two_thousand_plus_yy(
+    day: int, month: int, yy: int, sep: str, padded: bool, default: int
+) -> None:
+    text = f"{day:02d}{sep}{month:02d}{sep}{yy:02d}" if padded else f"{day}{sep}{month}{sep}{yy:02d}"
+    expected = format_iso(date(2000 + yy, month, day))
+    assert parse_date_text(text).iso == expected
+    assert parse_date_text(text, default_year=default).iso == expected
+
+
+# Feature: ghost-reader, Property 7
+# **Validates: Requirements 6.7, 6.11**
+@given(st.integers(min_value=0, max_value=99), st.sampled_from([2, 4, 6, 9, 11]), st.data(),
+       st.sampled_from(["/", "-"]))
+def test_d_m_yy_invalid_calendar_dates_stay_unclear(
+    yy: int, month: int, data: st.DataObject, sep: str
+) -> None:
+    last = calendar.monthrange(2000 + yy, month)[1]
+    day = data.draw(st.integers(min_value=last + 1, max_value=31))
+    assert parse_date_text(f"{day}{sep}{month}{sep}{yy:02d}").iso is None
+
+
+def test_d_m_yy_examples() -> None:
+    assert parse_date_text("1/9/26").iso == "2026-09-01"
+    assert parse_date_text("۱-۹-۲۶").iso == "2026-09-01"
+    assert parse_date_text("31/2/26").iso is None
+    assert parse_date_text("29/2/28").iso == "2028-02-29"
+    assert parse_date_text("29/2/27").iso is None
+    assert parse_date_text("1/9").iso is None  # no year and no page year: still unclear
 
 
 # Feature: ghost-reader, Property 7

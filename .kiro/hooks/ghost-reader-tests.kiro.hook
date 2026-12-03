@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Run ghost_reader tests on save",
+  "description": "When a Python file under ghost_reader/src/ is saved, run the ghost_reader test suite without live Gemini calls and summarise any failures.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["ghost_reader/src/**/*.py"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A ghost_reader source file was saved. From the repository root run: cd ghost_reader && ../backend/.venv/bin/python -m pytest -m 'not live' -q\n\nDo not set GEMINI_API_KEY or GHOST_READER_LIVE, and do not call the live Gemini API. If every test passes, reply with one line giving the pass count. If any fail, list each failing test with its file and line, the assertion or error in one sentence, and the most likely cause in the saved file. Do not change any file; only report. Never print GEMINI_API_KEY."
+  }
+}

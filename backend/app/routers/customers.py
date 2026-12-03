@@ -6,6 +6,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+from app.dependencies import get_today
 from app.errors import app_error
 from app.models.customer import Customer, CustomerAlias
 from app.models.entry import Entry
@@ -83,10 +84,13 @@ def update_customer(
 
 @router.delete("/{customer_id}", status_code=204)
 def delete_customer(
-    customer_id: str, force: bool = False, db: Session = Depends(get_db)
+    customer_id: str,
+    force: bool = False,
+    db: Session = Depends(get_db),
+    today: date = Depends(get_today),
 ) -> Response:
     customer = _get_active_customer(db, customer_id)
-    balance = compute_balance_and_overdue(customer.id, db, date.today()).balance_paisa
+    balance = compute_balance_and_overdue(customer.id, db, today).balance_paisa
     if balance != 0 and not force:
         raise app_error(
             409,

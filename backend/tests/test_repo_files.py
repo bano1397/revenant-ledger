@@ -21,7 +21,14 @@ PAGE_REVIEW_VARS = [
     "QUERY_GEMINI_TIMEOUT_SECONDS",
     "GEMINI_QUERY_MODEL",
     "CORS_ALLOW_ORIGINS",
+    "SHOP_TIMEZONE",
+    "APP_ACCESS_TOKEN",
 ]
+# Non-secret defaults that backend/.env.example may show; every other value stays empty.
+ALLOWED_DEFAULTS = {
+    "CORS_ALLOW_ORIGINS": "http://localhost:3000",
+    "SHOP_TIMEZONE": "Asia/Karachi",
+}
 
 
 def _assignments(path: Path) -> dict[str, str]:
@@ -49,7 +56,8 @@ def test_env_example_lists_names_with_empty_values(path: Path):
     assignments = _assignments(path)
     for name in PAGE_REVIEW_VARS:
         assert name in assignments, f"{name} missing from {path}"
-        assert assignments[name] == "", f"{name} must have no value in {path}"
+        allowed = {"", ALLOWED_DEFAULTS.get(name, "")}
+        assert assignments[name] in allowed, f"{name} must have no value in {path}"
 
 
 @pytest.mark.parametrize("path", ENV_EXAMPLES, ids=lambda p: str(p.relative_to(ROOT)))

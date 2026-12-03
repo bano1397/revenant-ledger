@@ -222,8 +222,10 @@ def test_default_model_only_in_src_config() -> None:
         if p.suffix != ".pyc" and DEFAULT_MODEL in (_read_text(p) or "")
     ]
     assert src_hits == ["src/ghost_reader/config.py"]
+    # POWER.md names the default for users; test_power checks it matches config.py.
     for power_file in _files(ROOT / "POWER"):
-        assert DEFAULT_MODEL not in (_read_text(power_file) or ""), power_file
+        if power_file.name != "POWER.md":
+            assert DEFAULT_MODEL not in (_read_text(power_file) or ""), power_file
     test_hits = [
         p.name for p in _files(ROOT / "tests", (".py",)) if p != THIS_FILE and DEFAULT_MODEL in (_read_text(p) or "")
     ]

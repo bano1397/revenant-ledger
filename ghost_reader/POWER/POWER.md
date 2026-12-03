@@ -30,14 +30,14 @@ Install the package so that the `ghost-reader-mcp` command is on your PATH:
 pip install ./ghost_reader
 ```
 
-Run this from the repository root, or install from the package index if it is published there. Python 3.12 or newer is required. The server talks to the editor over stdio.
+Run this from the repository root. Python 3.12 or newer is required. The server talks to the editor over stdio.
 
 ## Configuration
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `GEMINI_API_KEY` | Yes | Your Google Gemini API key. Set it in your environment. Never commit it. |
-| `GHOST_READER_MODEL` | No | Overrides the Gemini model. Blank or unset means the package default (currently Gemini 2.5 Flash). |
+| `GHOST_READER_MODEL` | No | Overrides the Gemini model. Blank or unset means the package default, `gemini-3.8-flash`. |
 
 `mcp.json` only holds the placeholders `${GEMINI_API_KEY}` and `${GHOST_READER_MODEL}`. If the key is missing, the server still starts and writes a warning to stderr, and `read_page` returns a `config_error`.
 
@@ -63,7 +63,16 @@ Reads one page image into proposed rows.
 
 Give exactly one of `image_path` or `image_base64`, and exactly one of `schema_name` or `schema_yaml`. The output holds either `result` or `error` (`{type, message}`).
 
-Model-call failures come back as these error types: `timeout`, `rate_limit`, `authentication`, `network`, `busy` (Gemini HTTP 503, try again shortly), `model_unavailable` (Gemini HTTP 404, the model name is not available), `invalid_response` and `too_many_rows`. The message never holds the API key.
+Model-call failures come back as these error types: `timeout`, `rate_limit`, `authentication`, `network`, `busy` (Gemini HTTP 503, try again shortly), `model_unavailable` (Gemini HTTP 404, the model name is not available), `invalid_response` and `too_many_rows`.
+
+Other error types:
+
+- `invalid_input`: the arguments are wrong (both or neither image source, an unknown schema, a bad path or bad base64).
+- `invalid_image`: the image is empty, too large, not JPEG, PNG or WebP, or cannot be decoded. The message starts with the reason code, for example `unsupported_format`.
+- `config_error`: `GEMINI_API_KEY` is missing.
+- `internal_error`: an unexpected failure inside the server. The message starts with the exception name.
+
+No message ever holds the API key.
 
 ### list_schemas
 

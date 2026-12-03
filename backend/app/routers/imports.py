@@ -25,6 +25,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models.page import Page
+from app.rate_limit import enforce_reader_rate_limit
 from app.dependencies import get_clock, get_image_store, get_import_runner
 from app.schemas.imports import ImportRead, RegenerateReportsResponse
 from app.services import audit_report, import_service, page_service
@@ -50,7 +51,12 @@ def _parse_reference_date(raw: str | None) -> date | None:
         raise page_error(422, ErrorCode.INVALID_DATE_FORMAT) from None
 
 
-@router.post("", status_code=202, response_model=ImportRead)
+@router.post(
+    "",
+    status_code=202,
+    response_model=ImportRead,
+    dependencies=[Depends(enforce_reader_rate_limit)],
+)
 def create_import(
     background: BackgroundTasks,
     db: Annotated[Session, Depends(get_db)],
@@ -75,7 +81,11 @@ def get_import(
     return import_service.get_import(db, import_id)
 
 
-@router.post("/{import_id}/resume", response_model=ImportRead)
+@router.post(
+    "/{import_id}/resume",
+    response_model=ImportRead,
+    dependencies=[Depends(enforce_reader_rate_limit)],
+)
 def resume_import(
     import_id: str,
     response: Response,

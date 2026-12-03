@@ -149,6 +149,7 @@ Note (not a requirement): in day-1 testing with the default model, amounts on Ur
 8. IF a date text is empty, contains no recognisable day, month name or numeric month, or has a month name that matches no known Urdu, Roman Urdu or English name, THEN THE Date_Parser SHALL return Unclear and SHALL NOT raise an unhandled error.
 9. THE Date_Parser SHALL provide a formatter that writes a date as ISO 8601 text in the form `YYYY-MM-DD`.
 10. FOR ALL valid dates with a year from 1900 to 2100, formatting then parsing the date SHALL produce the original date (round-trip property).
+11. WHEN a date text has the form D/M/YY or D-M-YY (one or two digits for day and month, the same separator twice, and a two-digit year), THE Date_Parser SHALL read the year as 2000 + YY. Any other two-digit year SHALL return Unclear. An invalid calendar date in this form (for example 31/2/26) SHALL return Unclear (criterion 7).
 
 ### Requirement 7: Bounding boxes per line
 

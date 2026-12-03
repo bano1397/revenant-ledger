@@ -24,6 +24,7 @@ from app.dependencies import (
     get_pagination,
 )
 from app.models.audit_report import AuditReportRow
+from app.rate_limit import enforce_reader_rate_limit
 from app.models.page import Page
 from app.models.page_row import PageRow
 from app.schemas.imports import AuditReportRead
@@ -116,7 +117,12 @@ def _load_image(store: ImageStore, page: Page) -> bytes:
         raise page_error(404, ErrorCode.PAGE_IMAGE_MISSING, page_id=page.id) from None
 
 
-@router.post("", status_code=201, response_model=PageWithRows)
+@router.post(
+    "",
+    status_code=201,
+    response_model=PageWithRows,
+    dependencies=[Depends(enforce_reader_rate_limit)],
+)
 def upload_page(
     db: Annotated[Session, Depends(get_db)],
     store: Annotated[ImageStore, Depends(get_image_store)],
@@ -166,7 +172,11 @@ def get_page(page_id: str, db: Annotated[Session, Depends(get_db)]) -> PageRead:
     return page_service.page_read_model(db, page)
 
 
-@router.post("/{page_id}/read", response_model=PageWithRows)
+@router.post(
+    "/{page_id}/read",
+    response_model=PageWithRows,
+    dependencies=[Depends(enforce_reader_rate_limit)],
+)
 def read_page(
     page_id: str,
     db: Annotated[Session, Depends(get_db)],

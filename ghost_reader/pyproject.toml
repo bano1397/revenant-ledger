@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68,<90"]
+requires = ["setuptools>=77,<90"]  # 77+ reads the SPDX `license` string
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,8 @@ name = "ghost-reader"
 version = "0.1.0"
 description = "Reads photos of handwritten ledger pages into structured entries."
 requires-python = ">=3.12"
+license = "MIT"
+readme = "README.md"
 dependencies = [
     "pydantic>=2.6,<3",
     "pyyaml>=6,<7",

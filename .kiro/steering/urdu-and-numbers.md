@@ -1,6 +1,6 @@
 ---
 inclusion: fileMatch
-fileMatchPattern: ["**/parsing/**", "**/*parse*", "**/*ocr*"]
+fileMatchPattern: ["**/parsing/**", "**/*parse*", "**/*ocr*", "ghost_reader/src/ghost_reader/**", "backend/app/queries/**", "backend/tests/reader_regressions/**"]
 ---
 
 # Urdu, Roman Urdu and number rules
@@ -21,7 +21,8 @@ Apply these whenever code reads or writes ledger text.
 جنوری=01, فروری=02, مارچ=03, اپریل=04, مئی=05, جون=06, جولائی=07, اگست=08, ستمبر=09, اکتوبر=10, نومبر=11, دسمبر=12
 
 ## Dates
-- Shopkeepers often write `12/10` (day/month) without a year. Use the page header year if present, otherwise the current year, and mark the date confidence "medium".
+- Shopkeepers often write `12/10` (day/month) without a year. Use the page year sent with the upload if present; otherwise leave the date unclear (ghost-reader Requirement 6.6). Never assume a year.
+- `D/M/YY` and `D-M-YY` mean year 2000 + YY (for example `1/9/26` is 2026-09-01). Any other two-digit year is unclear.
 - Never assume month/day order is American.
 
 ## Corrections

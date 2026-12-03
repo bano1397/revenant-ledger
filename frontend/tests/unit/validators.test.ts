@@ -21,7 +21,7 @@ describe("parseAmountInput", () => {
   });
 
   it("rejects text that is not a plain amount as invalid", () => {
-    for (const text of ["", " ", "abc", "1.2.3", "1.234", "-5", "1,500", ".5", "12."]) {
+    for (const text of ["", " ", "abc", "1.2.3", "1.234", "-5", "1,5000", "15,00", ",500", "1,,500", "1,500,00", ".5", "12."]) {
       expect(parseAmountInput(text), text).toMatchObject({ ok: false, reason: "invalid" });
     }
   });

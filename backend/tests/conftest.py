@@ -13,8 +13,10 @@ from hypothesis import settings
 # Hypothesis does NOT read pyproject.toml; the effective example count lives here.
 # Individual tests must not hard-code max_examples so this profile applies.
 # Keep in sync with [tool.hypothesis] max_examples in pyproject.toml (documentation only).
+# CI=true loads the smaller "ci" profile so the GitHub Actions job stays fast.
 settings.register_profile("ghost-khata", max_examples=500, deadline=None)
-settings.load_profile("ghost-khata")
+settings.register_profile("ci", max_examples=25, deadline=None)
+settings.load_profile("ci" if os.environ.get("CI", "").lower() == "true" else "ghost-khata")
 
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
@@ -67,7 +69,17 @@ _SCRUBBED_ENV = (
     "QUERY_USE_GEMINI",
     "QUERY_GEMINI_TIMEOUT_SECONDS",
     "GEMINI_QUERY_MODEL",
+    "APP_ACCESS_TOKEN",
+    "SHOP_TIMEZONE",
 )
+
+
+@pytest.fixture(autouse=True)
+def unlimited_reader_rate(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Most tests upload many pages; tests of the limit install their own limiter."""
+    from app import rate_limit
+
+    monkeypatch.setattr(rate_limit, "_reader_limiter", rate_limit.SlidingWindowLimiter(10**9))
 
 
 @pytest.fixture(autouse=True)
@@ -133,7 +145,7 @@ class AppClient:
     corrections_logger: CorrectionsLogger
     session_factory: sessionmaker
     db: object
-    clock: SteppingClock
+    clock: "SteppingClock"  # defined below; quoted for Python 3.12
     runner: object
 
     def __getattr__(self, name: str):

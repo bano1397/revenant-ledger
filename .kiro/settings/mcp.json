@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ghost-reader-mcp": {
+      "command": "ghost-reader-mcp",
+      "args": [],
+      "env": {
+        "GEMINI_API_KEY": "${GEMINI_API_KEY}"
+      },
+      "disabled": false
+    }
+  }
+}

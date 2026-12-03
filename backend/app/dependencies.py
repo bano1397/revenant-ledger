@@ -13,6 +13,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from typing import Annotated, Any
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import Depends, Query
 from sqlalchemy.orm import Session, sessionmaker
@@ -107,9 +108,22 @@ def get_import_runner(
         return _runner
 
 
+SHOP_TIMEZONE_ENV_VAR = "SHOP_TIMEZONE"
+DEFAULT_SHOP_TIMEZONE = "Asia/Karachi"
+
+
+def shop_zone() -> ZoneInfo:
+    """The shop's time zone from SHOP_TIMEZONE; an unknown name falls back to Karachi."""
+    name = os.environ.get(SHOP_TIMEZONE_ENV_VAR, DEFAULT_SHOP_TIMEZONE).strip() or DEFAULT_SHOP_TIMEZONE
+    try:
+        return ZoneInfo(name)
+    except (ZoneInfoNotFoundError, ValueError):
+        return ZoneInfo(DEFAULT_SHOP_TIMEZONE)
+
+
 def get_today() -> date:
-    """Today's date; same clock as /balances. Tests override this."""
-    return date.today()
+    """Today's date in the shop's time zone, not the server's. Tests override this."""
+    return datetime.now(shop_zone()).date()
 
 
 ExtractorProvider = Callable[[], Any]

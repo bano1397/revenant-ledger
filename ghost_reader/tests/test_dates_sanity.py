@@ -19,6 +19,8 @@ from ghost_reader.dates import DateParse, format_iso, parse_date_text
         ("November 12, 2024", "2024-11-12"),
         ("12 navambar 2024", "2024-11-12"),
         ("29 Feb 2024", "2024-02-29"),
+        ("12/11/24", "2024-11-12"),  # D/M/YY means 2000 + YY (Req 6.11)
+        ("12-11-24", "2024-11-12"),
     ],
 )
 def test_parses_to_iso(text, expected):
@@ -26,7 +28,7 @@ def test_parses_to_iso(text, expected):
 
 
 @pytest.mark.parametrize(
-    "text", ["", "   ", "12 Foo 2024", "31 Nov 2024", "29 Feb 2023", "12/11/24", "12 نومبر", "abc", "1/2/3/4"]
+    "text", ["", "   ", "12 Foo 2024", "31 Nov 2024", "29 Feb 2023", "12.11.24", "12 Nov 24", "31/2/26", "12 نومبر", "abc", "1/2/3/4"]
 )
 def test_unclear(text):
     result = parse_date_text(text)

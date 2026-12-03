@@ -14,6 +14,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app import dependencies
+from app.access import TOKEN_HEADER, AccessTokenMiddleware
 from app.config import BODY_SLACK_BYTES, MAX_IMAGE_BYTES, MAX_IMPORT_BYTES
 from app.middleware import BodySizeLimitMiddleware, MediaTypeGuardMiddleware
 from app.services import import_service
@@ -69,6 +70,16 @@ app.add_middleware(
     slack_bytes=BODY_SLACK_BYTES,
 )
 app.add_middleware(MediaTypeGuardMiddleware)
+# Before CORS is added, so a 401 still carries CORS headers.
+app.add_middleware(AccessTokenMiddleware)
+
+
+@app.get("/health", include_in_schema=False)
+def health() -> dict[str, bool]:
+    """Liveness check for the host; needs no access token and touches no database."""
+    return {"ok": True}
+
+
 app.include_router(pages.router)
 app.include_router(imports.router)
 app.include_router(matches.router)
@@ -83,10 +94,17 @@ app.include_router(queries.router)
 
 
 def parse_cors_origins(raw: str | None) -> list[str]:
-    """Comma separated origins; unset means the local frontend, empty means none."""
+    """Comma separated origins; unset means the local frontend, empty means none.
+
+    A wildcard ``*`` is refused: the API holds private ledger data, so every
+    allowed frontend origin must be named.
+    """
     if raw is None:
         raw = "http://localhost:3000"
-    return [o.strip() for o in raw.split(",") if o.strip()]
+    origins = [o.strip() for o in raw.split(",") if o.strip()]
+    if "*" in origins:
+        raise ValueError("CORS_ALLOW_ORIGINS must list origins by name; '*' is not allowed")
+    return origins
 
 
 def add_cors(target: FastAPI, raw: str | None) -> None:
@@ -94,7 +112,7 @@ def add_cors(target: FastAPI, raw: str | None) -> None:
         CORSMiddleware,
         allow_origins=parse_cors_origins(raw),
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-        allow_headers=["Content-Type"],
+        allow_headers=["Content-Type", TOKEN_HEADER],
         expose_headers=["Content-Disposition", "Content-Type"],
     )
 
